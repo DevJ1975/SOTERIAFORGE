@@ -143,7 +143,7 @@ class Command(ForkliftDemoCommand):
     def adapt_course(self, source: Path, course: dict, *, au_url: str) -> dict:
         self._retired = set()
         if not au_url or not getattr(self, "_games_url", ""):
-            return course
+            return self.without_3d_games(course)
         if not rules_take_games():
             self.stdout.write(
                 self.style.WARNING(
@@ -151,7 +151,7 @@ class Command(ForkliftDemoCommand):
                     "version 3, see rust-wheels.lock). The games stay web activities."
                 )
             )
-            return course
+            return self.without_3d_games(course)
         # The procedure's own lessons (its run and its text version) give way to the
         # Procedure Bench game, so note their keys before the procedure is replaced.
         before = compile_procedures(course)
@@ -181,6 +181,25 @@ class Command(ForkliftDemoCommand):
                     "name with a Unity screen. Its games stay web activities."
                 )
             )
+        return course
+
+    def without_3d_games(self, course: dict) -> dict:
+        """Drop the Unity-only 3D game lessons a course lists itself (HazCom's Chemical
+        Storeroom, Glove Locker...). They have no web version to fall back to, so without
+        the games build they simply aren't offered yet. This is a note, not a warning: the
+        rest of the course is complete, and a later load with --games-url adds them (a
+        load without it takes them away again, see after_lessons)."""
+        dropped = []
+        for module in course["modules"]:
+            keep = []
+            for spec in module["lessons"]:
+                if spec["type"] == "unity" and spec.get("key", "").startswith(GAME_KEY):
+                    dropped.append(spec["title"])
+                else:
+                    keep.append(spec)
+            module["lessons"] = keep
+        if dropped:
+            self.stdout.write(f"3D games wait for --games-url: {', '.join(dropped)}")
         return course
 
     def after_lessons(self, tenant, course, course_data) -> None:

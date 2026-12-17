@@ -21,6 +21,14 @@ export interface CardAsset {
   imageUrl?: string;
   /** `'contain'` shows the whole picture (a symbol); default crops it like a photo. */
   imageFit?: 'cover' | 'contain';
+  /** What the picture shows, for screen readers. Defaults to `label`. */
+  imageAlt?: string;
+  /**
+   * Show the picture alone, without the word under it, for learners who don't read.
+   * `label` is still the card's spoken name (screen readers and read-aloud). Needs
+   * `imageUrl`.
+   */
+  pictureOnly?: boolean;
 }
 
 export interface BucketDef {
@@ -28,6 +36,10 @@ export interface BucketDef {
   label: string;
   /** Card ids that belong in this bucket (correct answer key). */
   correctCardIds: string[];
+  /** A picture on the box (the bin, the cabinet, the sign) so it reads without words. */
+  imageUrl?: string;
+  /** What the box's picture shows; required with `imageUrl`. */
+  imageAlt?: string;
   /**
    * `layout: 'label'` only: where this bucket sits on the drawn label, as a zone of a
    * 6-row label. `'off'` is the tray beside the label for cards that don't belong on it.
@@ -55,6 +67,16 @@ export interface ScenarioCard {
   imageUrl?: string;
   /** `mode: 'story'`: the picture's description for screen readers. */
   imageAlt?: string;
+  /**
+   * `mode: 'story'`: Coach Ray reading the beat (an `asset:` ref or URL). It plays when
+   * the beat comes up and can be replayed; the prompt text is always on screen too.
+   */
+  audioUrl?: string;
+  /**
+   * `mode: 'story'`: where to practise this moment for real, shown after the right
+   * call (e.g. "Eyewash Drill (3D) in Lesson 7").
+   */
+  practice?: string;
   /** Possible responses the learner can choose from. */
   choices: Array<{
     id: string;
@@ -69,6 +91,12 @@ export interface ScenarioCard {
      * outcome is the consequence; then the story rewinds to the same beat.
      */
     outcome?: string;
+    /**
+     * `mode: 'story'`: Coach Ray reading this choice's outcome and coaching (an `asset:`
+     * ref or URL). It plays when the learner picks the choice, so a learner who reads
+     * little hears why, in the same voice as the beat, not the device's.
+     */
+    audioUrl?: string;
   }>;
 }
 
@@ -215,7 +243,15 @@ export type CardGameConfig = (
    * completes it. The server applies it when it grades (forge_deck `grade_activity`).
    */
   passMark?: number;
+  /**
+   * A recorded Coach Ray clip reading the title and instructions (an `asset:` ref or an
+   * https URL). Without one, the Listen button uses the device's own voice.
+   */
+  audioUrl?: string;
 };
+
+/** Where a read-aloud clip may live: an uploaded file or an https link. */
+export const MEDIA_REF = /^(asset:[0-9a-f-]{36}|https:\/\/\S+)$/i;
 
 /**
  * Result emitted when a card game is completed. `score` is a 0–100 percentage
@@ -298,6 +334,8 @@ function validateSortBuckets(cfg: SortBucketsConfig): string[] {
     cfg.buckets?.forEach((b, i) => {
       if (!isNonEmptyString(b.id)) errors.push(`sort_buckets.buckets[${i}]: id is required`);
       if (!isNonEmptyString(b.label)) errors.push(`sort_buckets.buckets[${i}]: label is required`);
+      if (b.imageUrl && !isNonEmptyString(b.imageAlt))
+        errors.push(`sort_buckets.buckets[${i}]: a bucket picture needs imageAlt`);
       b.correctCardIds?.forEach((cid) => {
         if (!cardIds.has(cid))
           errors.push(`sort_buckets.buckets[${i}]: correctCardId "${cid}" not found in cards`);
@@ -306,6 +344,10 @@ function validateSortBuckets(cfg: SortBucketsConfig): string[] {
     const cardIdArr = cfg.cards.map((c) => c.id);
     if (new Set(cardIdArr).size !== cardIdArr.length)
       errors.push('sort_buckets: card ids must be unique');
+    cfg.cards.forEach((c, i) => {
+      if (c.pictureOnly && !isNonEmptyString(c.imageUrl))
+        errors.push(`sort_buckets.cards[${i}]: pictureOnly needs imageUrl`);
+    });
   }
   if (cfg.layout === 'label') {
     const zones = (cfg.buckets ?? []).map((b) => b.zone);
@@ -415,7 +457,10 @@ export function validateCardGameConfig(
   ) {
     return [`${config.kind}: passMark must be a whole number from 0 to 100`];
   }
-  return validateKind(config, requireAnswerKey);
+  const errors = validateKind(config, requireAnswerKey);
+  if (config.audioUrl !== undefined && !MEDIA_REF.test(config.audioUrl))
+    errors.push(`${config.kind}: audioUrl must be an uploaded file (asset:<id>) or an https link`);
+  return errors;
 }
 
 function validateKind(config: CardGameConfig, requireAnswerKey: boolean): string[] {

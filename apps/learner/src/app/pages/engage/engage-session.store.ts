@@ -6,7 +6,9 @@ import {
   type AttendanceRow,
   type Heatmap,
   type ModerationAction,
+  type ModerationDetail,
   type NewActivityInput,
+  type RoomAction,
   type SessionPing,
   type SessionState,
 } from './engage-session.model';
@@ -59,6 +61,11 @@ export class EngageSessionStore implements OnDestroy {
 
   readonly live = computed(() => this.state()?.status === 'live');
   readonly isHost = computed(() => this.state()?.me.isHost ?? false);
+  /** Host or co-host: runs the room (older servers: hosts only). */
+  readonly canRun = computed(() => {
+    const me = this.state()?.me;
+    return me ? (me.canRun ?? me.isHost) : false;
+  });
 
   private url(path: string): string {
     if (!this.base) throw new Error('Configure the Forge API to use video classrooms.');
@@ -218,7 +225,19 @@ export class EngageSessionStore implements OnDestroy {
     );
   }
 
-  async moderate(memberId: string, action: ModerationAction): Promise<boolean> {
+  /** A room-wide trainer action (mute all, lock, lobby, timer, spotlight, call on...). */
+  control(body: RoomAction): Promise<boolean> {
+    return this.session(
+      (id) => this.http.post<SessionState>(this.url(`sessions/${id}/room`), body),
+      'That room change did not go through.',
+    );
+  }
+
+  async moderate(
+    memberId: string,
+    action: ModerationAction,
+    extra: ModerationDetail = {},
+  ): Promise<boolean> {
     const id = this.sessionId();
     if (!id) return false;
     const generation = this.generation;
@@ -227,6 +246,7 @@ export class EngageSessionStore implements OnDestroy {
       await firstValueFrom(
         this.http.post<void>(this.url(`sessions/${id}/participants/${memberId}/moderate`), {
           action,
+          ...extra,
         }),
       );
       if (generation === this.generation) void this.refresh();

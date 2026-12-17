@@ -256,6 +256,21 @@ def test_cors_trusts_only_app_hosts(origin, allowed):
     assert (res.headers.get("Access-Control-Allow-Origin") == origin) is allowed
 
 
+def test_cors_preflight_allows_every_header_the_web_apps_send():
+    """The learner app sends these cross-origin to api.<domain>. A header missing from
+    CORS_ALLOW_HEADERS fails the browser's preflight, so the request is never sent:
+    that is how "Submit quiz" broke on the web when Idempotency-Key was added."""
+    for header in ("idempotency-key", "x-forge-tenant", "x-forge-client", "authorization"):
+        res = Client().options(
+            "/api/lessons/00000000-0000-0000-0000-000000000000/attempts",
+            HTTP_ORIGIN="https://acme.soteriaforge.com",
+            HTTP_ACCESS_CONTROL_REQUEST_METHOD="POST",
+            HTTP_ACCESS_CONTROL_REQUEST_HEADERS=f"content-type,{header}",
+        )
+        allowed = res.headers.get("Access-Control-Allow-Headers", "").lower()
+        assert header in allowed, header
+
+
 # --- admin screens --------------------------------------------------------------------
 def test_pin_results_say_where_to_sign_in_and_the_list_flags_locks(admin):
     res = admin.post(

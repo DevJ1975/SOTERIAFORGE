@@ -1,7 +1,7 @@
 {
   "format": 1,
   "pack": "forge-manufacturing",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "category": "general-industry",
   "assetPrefix": "forge-mfg-l10-",
   "title": "Forge Manufacturing · Lesson 10: Materials Handling",
@@ -90,6 +90,29 @@
         "notes": "Coach Ray's story is fictional. Ask: who do we report rack damage to here, and how fast does a damaged bay get closed?"
       },
       {
+        "id": "goals",
+        "title": "What you'll be able to do",
+        "layout": "title",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "bullets",
+            "id": "goals-b",
+            "items": [
+              "Stack and store it so it can't fall.",
+              "Respect rack ratings and report damage.",
+              "Stay safe at conveyors, hoists and slings.",
+              "Plan the lift, use help, and lift it right."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "By the end of this lesson you'll be able to stack and store things so they can't fall. You'll respect rack ratings and report damage before it fails. You'll stay safe around conveyors, hoists and slings. And you'll plan a lift, get help or equipment when you need it, and lift it right.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "notes": "The lesson's goals in plain words. In a class, ask who has done this job and what went wrong; start from their answers."
+      },
+      {
         "id": "a2",
         "title": "Stack it stable",
         "layout": "media_right",
@@ -110,18 +133,13 @@
               "Limit the height so it can't tip.",
               "Leaning stack? Fix it first."
             ]
-          },
-          {
-            "type": "callout",
-            "id": "a2-c",
-            "tone": "rule",
-            "text": "29 CFR 1910.176(b)."
           }
         ],
         "narration": {
           "script": "Anything stored in tiers has to be stacked, blocked, or interlocked, and kept to a height where it can't slide or fall over. Heavy items go on the bottom. Boxes get cross-stacked like bricks, and the stack stays square and straight. If a stack leans, it gets fixed before anything else goes on it.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Source: 29 CFR 1910.176(b).\n\nShow a well-built pallet stack on the floor and a poor one if you can find it."
       },
       {
         "id": "a3",
@@ -143,18 +161,13 @@
               "Aisles clear and marked.",
               "18 inches clear below sprinkler heads."
             ]
-          },
-          {
-            "type": "callout",
-            "id": "a3-c",
-            "tone": "rule",
-            "text": "29 CFR 1910.176(a), (c) and 1910.159(c)(10)."
           }
         ],
         "narration": {
           "script": "Storage areas stay free of trash and loose material that can trip you, burn, or hide pests. Aisles stay clear and marked so trucks and people can get through. And keep storage at least eighteen inches below the sprinkler heads, so the water can reach a fire.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Source: 29 CFR 1910.176(a), (c) and 1910.159(c)(10).\n\nPoint to a sprinkler head and estimate 18 inches below it together."
       },
       {
         "id": "a4",
@@ -175,7 +188,8 @@
         "background": {
           "kind": "color",
           "color": "#1B1E23"
-        }
+        },
+        "notes": "Transition to the storeroom walk. Untimed; retries allowed."
       }
     ],
     "b": [
@@ -205,7 +219,8 @@
         "narration": {
           "script": "Every pallet rack is built to hold a certain weight per level. That rating is posted on a plaque on the rack. Never put more on a level than it's rated for, and don't move beams or change the setup without an engineer. Pallets sit squarely on both beams, with nothing hanging over the front.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Find a rack load plaque on site and read it together."
       },
       {
         "id": "b2",
@@ -233,7 +248,8 @@
         "narration": {
           "script": "Racks get hit. A bent upright, a twisted beam, a missing safety clip, or a loose anchor can let the whole bay come down. If you see damage, don't load it and don't unload it yourself. Tell your supervisor right away, so the bay can be closed and checked.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Name who inspects racks here and how damage gets reported."
       },
       {
         "id": "b3",
@@ -261,7 +277,8 @@
         "narration": {
           "script": "Conveyors move fast and have nip points everywhere a belt or roller turns. Know where the emergency stop is before you work on a line. Keep guards in place. Never ride, climb or cross over a conveyor except where a crossover is built. To clear a jam, stop it and lock it out.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Point out the nearest conveyor e-stop and pull cord."
       },
       {
         "id": "b4",
@@ -284,18 +301,13 @@
               "Never under a suspended load.",
               "Guide loads with a tag line."
             ]
-          },
-          {
-            "type": "callout",
-            "id": "b4-c",
-            "tone": "rule",
-            "text": "29 CFR 1910.179 and 1910.184(c)."
           }
         ],
         "narration": {
           "script": "Only trained, designated people run cranes and hoists. The rated load is marked on the crane, and it's never exceeded. Stay clear of any load that's about to be lifted or hanging in the air. Never walk or work under a suspended load. If you're guiding a load, use a tag line, not your hands.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Source: 29 CFR 1910.179 and 1910.184(c).\n\nOnly trained, designated people run cranes and hoists here. Name them."
       },
       {
         "id": "b5",
@@ -318,18 +330,13 @@
               "No tag? Don't use it.",
               "Hands clear as it tightens."
             ]
-          },
-          {
-            "type": "callout",
-            "id": "b5-c",
-            "tone": "rule",
-            "text": "29 CFR 1910.184(d)."
           }
         ],
         "narration": {
           "script": "Slings get inspected every day before use. Look for cuts, frays, burns, crushed or kinked spots, stretched hooks, and a missing capacity tag. If a sling is damaged or has no tag, take it out of service. Keep your hands and fingers out from between the sling and the load as it tightens.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Source: 29 CFR 1910.184(d).\n\nShow a sling's tag and what to look for."
       },
       {
         "id": "b6",
@@ -357,7 +364,8 @@
         "narration": {
           "script": "Before you lift anything by hand, stop and size it up. How heavy is it? Tip a corner to check. Where's it going, and is the path clear? Can a cart, a pallet jack or a hoist do it instead? Is it too heavy or awkward for one person? Plan first, and you'll lift less.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Ask: what's the heaviest thing you lift by hand here? What equipment exists for it?"
       }
     ],
     "c": [
@@ -387,7 +395,8 @@
         "narration": {
           "script": "When you do lift by hand: feet shoulder-width apart, get close to the load, bend your knees, and keep your back straight. Lift with your legs, keep the load close to your body, and don't twist. Turn with your feet. The closer and lower the strain, the less it costs your back.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Practice the lift with an empty box."
       },
       {
         "id": "c2",
@@ -414,7 +423,8 @@
         "narration": {
           "script": "For long, heavy or awkward loads, lift as a team. Pick one leader, agree on the path, and lift and set down together on a count. Better yet, use the equipment: carts, hand trucks, pallet jacks and lift tables are there so your back doesn't have to be.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Practice a team lift on a count."
       },
       {
         "id": "c3",
@@ -442,7 +452,8 @@
         "narration": {
           "script": "There's no one magic weight. Researchers at NIOSH use fifty-one pounds as the starting limit for a perfect lift: close to the body, at waist height, no twisting. Every time you reach out, bend to the floor, twist, or lift fast and often, that safe limit drops. So a twenty-pound box from the floor, at arm's length, can be harder on your back than a forty-pound box at your waist.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "51 lb is the NIOSH lifting equation's starting weight for ideal conditions, not an OSHA limit."
       },
       {
         "id": "c4",
@@ -463,7 +474,8 @@
         "background": {
           "kind": "color",
           "color": "#1B1E23"
-        }
+        },
+        "notes": "Close the story: what should have happened when the upright was first dented?"
       }
     ]
   },
@@ -720,11 +732,11 @@
         "options": [
           {
             "id": "a",
-            "text": "Stacked as high as possible"
+            "text": "Stacked as high as the forklift can reach so space isn't wasted"
           },
           {
             "id": "b",
-            "text": "Stacked, blocked or interlocked, and limited in height so they're stable",
+            "text": "Stacked, blocked or interlocked",
             "isCorrect": true
           },
           {
@@ -754,7 +766,7 @@
           },
           {
             "id": "b",
-            "text": "Report it right away and stay out of that bay",
+            "text": "Report it and stay out of the bay",
             "isCorrect": true
           },
           {
@@ -763,7 +775,7 @@
           },
           {
             "id": "d",
-            "text": "Ignore it if it's still standing"
+            "text": "Ignore it as long as it's still standing and holding its load"
           }
         ],
         "answerKey": [],
@@ -800,7 +812,8 @@
         "feedback": {
           "correct": "Never under a suspended load.",
           "incorrect": "Keep clear of loads about to be lifted and suspended loads. [1910.184(c)]"
-        }
+        },
+        "critical": true
       },
       {
         "id": "k4",
@@ -840,11 +853,11 @@
         "options": [
           {
             "id": "a",
-            "text": "From the floor, at arm's length, twisting"
+            "text": "From the floor, at arm's length, twisting to set it down"
           },
           {
             "id": "b",
-            "text": "Close to your body, at waist height, no twisting",
+            "text": "Close, at waist height, no twisting",
             "isCorrect": true
           },
           {
@@ -861,8 +874,172 @@
           "correct": "Close, at waist height, no twisting.",
           "incorrect": "Reaching, bending and twisting all raise the strain on your back."
         }
+      },
+      {
+        "id": "k6",
+        "type": "mcq",
+        "prompt": "What makes this pallet stack stable?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "It's tall"
+          },
+          {
+            "id": "b",
+            "text": "Cross-stacked in a brick pattern and wrapped",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "It's on the floor"
+          },
+          {
+            "id": "d",
+            "text": "The boxes are all the same color, so they're easy to count"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. Interlocking and wrapping keep the stack square and stable.",
+          "incorrect": "Stability comes from the brick pattern and the wrap, not height or color."
+        },
+        "image": {
+          "src": "picture:stacking",
+          "alt": "Boxes cross-stacked in a brick pattern on a pallet, stretch-wrapped and square."
+        }
+      },
+      {
+        "id": "k7",
+        "type": "mcq",
+        "prompt": "What should happen with this rack bay?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Keep the tape and keep loading"
+          },
+          {
+            "id": "b",
+            "text": "Load it lighter"
+          },
+          {
+            "id": "c",
+            "text": "Stop using it and report it",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Straighten the upright with a bar so the tape can come off"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. A damaged upright can let the rack collapse. Stay out and report it.",
+          "incorrect": "Tape doesn't fix a bent upright. Stop using the bay and report it."
+        },
+        "image": {
+          "src": "picture:rack_damage",
+          "alt": "The bent, dented base of a rack upright with caution tape around it."
+        },
+        "critical": true
+      },
+      {
+        "id": "k8",
+        "type": "mcq",
+        "prompt": "What is this worker reaching for?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "A rag to clean the belt while it runs"
+          },
+          {
+            "id": "b",
+            "text": "A box on the belt"
+          },
+          {
+            "id": "c",
+            "text": "The guard"
+          },
+          {
+            "id": "d",
+            "text": "The e-stop pull cord",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. Know where the e-stop is before you need it.",
+          "incorrect": "That red cord is the emergency stop. Know where it is before you need it."
+        },
+        "image": {
+          "src": "picture:conveyor",
+          "alt": "A worker reaching for the red emergency stop pull cord along a belt conveyor."
+        }
+      },
+      {
+        "id": "k9",
+        "type": "mcq",
+        "prompt": "A box feels much heavier than you expected when you tip it. What do you do?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Get a cart or a second person",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Lift it fast"
+          },
+          {
+            "id": "c",
+            "text": "Twist to get it up"
+          },
+          {
+            "id": "d",
+            "text": "Lift it anyway; the first feel is often heavier than it really is"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. Use equipment or get help.",
+          "incorrect": "Don't push through it. Get a cart, a jack or a second person."
+        }
+      },
+      {
+        "id": "k10",
+        "type": "mcq",
+        "prompt": "Who calls the lift when two people carry a long crate?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "One leader",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Whoever is stronger"
+          },
+          {
+            "id": "c",
+            "text": "Nobody; just go"
+          },
+          {
+            "id": "d",
+            "text": "Both people at the same time"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. One leader counts it off so you lift and set down together.",
+          "incorrect": "One person leads and counts, so you lift and set down together."
+        }
       }
-    ]
+    ],
+    "drawCount": 8
   },
   "modules": [
     {
@@ -872,7 +1049,7 @@
           "type": "slides",
           "title": "The bent upright: stack and store it safe",
           "deck": "a",
-          "minutes": 5,
+          "minutes": 4,
           "tags": ["GI.MH.1", "29 CFR 1910.176"],
           "xp": 20
         },
@@ -888,7 +1065,7 @@
           "type": "slides",
           "title": "Racks, conveyors, hoists, slings and planning the lift",
           "deck": "b",
-          "minutes": 11,
+          "minutes": 4,
           "tags": ["GI.MH.2", "GI.MH.3", "GI.MH.4", "29 CFR 1910.179", "29 CFR 1910.184"],
           "xp": 20
         },
@@ -912,7 +1089,7 @@
           "type": "slides",
           "title": "Lift it right, or don't lift it",
           "deck": "c",
-          "minutes": 4,
+          "minutes": 3,
           "tags": ["GI.MH.4"],
           "xp": 20
         },
@@ -927,11 +1104,30 @@
         {
           "type": "quiz",
           "title": "Lesson 10: Materials Handling check",
-          "minutes": 4,
+          "minutes": 5,
           "tags": ["GI.MH"],
           "xp": 50
         }
       ]
     }
-  ]
+  ],
+  "objectives": [
+    {
+      "tag": "GI.MH.1",
+      "text": "Stack and store materials so they are stable, with heavy items low and 18 inches clear below sprinkler heads."
+    },
+    {
+      "tag": "GI.MH.2",
+      "text": "Read a rack's posted load rating, place pallets square on both beams, and report rack damage and close the bay."
+    },
+    {
+      "tag": "GI.MH.3",
+      "text": "Work safely around conveyors, hoists and slings: know the e-stop, lock out to clear jams, inspect slings daily and stay out from under suspended loads."
+    },
+    {
+      "tag": "GI.MH.4",
+      "text": "Size up a manual lift, use equipment or a team when needed, and lift with the load close, knees bent and no twisting."
+    }
+  ],
+  "validForMonths": 12
 }

@@ -113,3 +113,17 @@ def test_learners_see_their_plants_values_in_the_deck(lakewood):
     Tenant.objects.filter(pk=lakewood.pk).update(site_profile={"assembly_point": "the flagpole"})
     played = learner.get(f"{base}/published").json()["deck"]["slides"][0]["blocks"][0]["text"]
     assert played == "Meet at the flagpole."
+
+
+def test_site_state_is_two_letters_and_upper_cased():
+    assert site_profile.problems({"site_state": "California"})
+    assert site_profile.clean({"site_state": " ca "}) == {"site_state": "CA"}
+    assert site_profile.clean({"site_state": ""}) == {}
+
+
+def test_hospitality_slots_fall_back_to_safe_wording():
+    # A property that hasn't filled these in still gets a safe instruction, never a blank:
+    # "don't touch it yourself" matters most for needles.
+    for key in ("sharps_contact", "panic_button", "safety_committee", "eyewash_location"):
+        assert site_profile.SLOTS[key][1]
+    assert "don't touch" in site_profile.fill("{{site.sharps_contact}}", {})

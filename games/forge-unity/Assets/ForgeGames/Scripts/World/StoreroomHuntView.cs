@@ -84,9 +84,17 @@ namespace SoteriaForge.Games
             if (_rig != null && _world.Stands.Count > 0) _rig.Stand(_world.Stands[0], true);
         }
 
+        /// <summary>
+        /// Ray's clip for a moment of the hunt. The view can name its own clips under
+        /// config.voice (Label Check does: "intro": "ray-labels-intro"); anything it
+        /// leaves out falls back to the storeroom's lines, so the storeroom needs no map.
+        /// </summary>
+        private string Line(string moment) =>
+            (string)(Session.Config["voice"] as JObject)?[moment] ?? "ray-store-" + moment;
+
         protected override void OnBegin()
         {
-            ForgeGameAudio.Instance.Voice("ray-store-intro");
+            ForgeGameAudio.Instance.Voice(Line("intro"));
             if (_world != null && !string.IsNullOrEmpty(_world.RoomTone)) ForgeGameAudio.Instance.Loop(_world.RoomTone, 0.35f);
             ForgeGameAudio.Instance.SetIntensity(0);
         }
@@ -94,7 +102,7 @@ namespace SoteriaForge.Games
         protected override void OnEnded(GameOutcome outcome)
         {
             ForgeGameAudio.Instance.Loop(null);
-            ForgeGameAudio.Instance.Voice(outcome.Critical != null ? "ray-store-critical" : outcome.Passed ? "ray-store-pass" : "ray-store-not-yet");
+            ForgeGameAudio.Instance.Voice(Line(outcome.Critical != null ? "critical" : outcome.Passed ? "pass" : "not-yet"));
         }
 
         protected override void DrawPlay(Rect canvas)
@@ -295,7 +303,7 @@ namespace SoteriaForge.Games
             if (_opened == 3 && !_saidUgly)
             {
                 _saidUgly = true;
-                ForgeGameAudio.Instance.Voice("ray-store-ugly");
+                ForgeGameAudio.Instance.Voice(Line("ugly"));
             }
         }
 
@@ -321,11 +329,11 @@ namespace SoteriaForge.Games
             ForgeGameAudio.Instance.Play("tag-zip", 0.9f);
             ForgeGameAudio.Instance.SetIntensity(TagsLeft <= 2 ? 1 : 0);
             Close();
-            if (TagsLeft == 0) ForgeGameAudio.Instance.Voice("ray-store-last-tag");
+            if (TagsLeft == 0) ForgeGameAudio.Instance.Voice(Line("last-tag"));
             else if (TagsLeft == 2 && !_saidTwoLeft)
             {
                 _saidTwoLeft = true;
-                ForgeGameAudio.Instance.Voice("ray-store-two-left");
+                ForgeGameAudio.Instance.Voice(Line("two-left"));
             }
         }
 

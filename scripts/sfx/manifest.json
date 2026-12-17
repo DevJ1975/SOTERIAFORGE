@@ -1,5 +1,5 @@
 {
-  "$comment": "Source of truth for the courseware sound-effect library. Prompts are for ElevenLabs eleven_text_to_sound_v2. Tone: subtle, polished, professional with light warmth.",
+  "$comment": "Source of truth for the courseware sound-effect library. Prompts are for ElevenLabs text-to-sound (eleven_text_to_sound_v2 for the first set; the drag-and-drop and quiz set added 2026-12-16 used eleven_text_to_sound_v3, noted per sound). Tone: subtle, polished, professional with light warmth.",
   "model": "eleven_text_to_sound_v2",
   "targetLufs": -20,
   "maxBytesPerFile": 51200,
@@ -117,6 +117,62 @@
       "use": "Assessment not passed",
       "maxSeconds": 2.0,
       "prompt": "Soft sympathetic descending three-note phrase, warm piano, gentle and encouraging"
+    },
+    {
+      "id": "pickup",
+      "use": "Lifting a card in a drag-and-drop game",
+      "maxSeconds": 0.5,
+      "prompt": "Thick card lifted off a felt table, quick light cloth swish with a faint soft tick, close-mic",
+      "model": "eleven_text_to_sound_v3"
+    },
+    {
+      "id": "drop",
+      "use": "Setting a card down in a box (before grading, so it never hints right or wrong)",
+      "maxSeconds": 0.5,
+      "prompt": "Thick laminated card set down on a padded wooden board, soft muted thud, close-mic",
+      "model": "eleven_text_to_sound_v3"
+    },
+    {
+      "id": "snap",
+      "use": "A card or list item locking into its place",
+      "maxSeconds": 0.5,
+      "prompt": "Satisfying magnetic snap of a metal tile locking into a slot, crisp short click, close-mic",
+      "model": "eleven_text_to_sound_v3"
+    },
+    {
+      "id": "hover",
+      "use": "A dragged card entering a drop box",
+      "maxSeconds": 0.25,
+      "prompt": "Tiny soft wooden tick, very short, dry, close-mic",
+      "model": "eleven_text_to_sound_v3"
+    },
+    {
+      "id": "whoosh",
+      "use": "Card flying back to the tray, moving to the next question",
+      "maxSeconds": 0.7,
+      "prompt": "Short soft air whoosh, smooth and quick, gentle",
+      "model": "eleven_text_to_sound_v3"
+    },
+    {
+      "id": "perfect",
+      "use": "Perfect score on a game or quiz (every answer right)",
+      "maxSeconds": 2.5,
+      "prompt": "Premium short success sting, warm grand piano chord with glassy bell shimmer and soft string swell, clean ending",
+      "model": "eleven_text_to_sound_v3"
+    },
+    {
+      "id": "tally",
+      "use": "Score counting up on the results card",
+      "maxSeconds": 1.4,
+      "prompt": "Fast soft mechanical score counter ticking up, rapid small dry clicks",
+      "model": "eleven_text_to_sound_v3"
+    },
+    {
+      "id": "shimmer",
+      "use": "Sparkle under the particle burst on a big moment",
+      "maxSeconds": 1.5,
+      "prompt": "Short airy sparkle shimmer of tiny glass chimes, light and bright",
+      "model": "eleven_text_to_sound_v3"
     }
   ]
 }

@@ -1,0 +1,16 @@
+[package]
+name = "forge-live"
+description = "Live classroom rules for Soteria Forge: who may talk or share, how breakout rooms are filled, and what a trainer's sign-off suggests. No I/O."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde = { version = "1.0.229", features = ["derive"] }
+
+[dev-dependencies]
+serde_json = "1.0.154"

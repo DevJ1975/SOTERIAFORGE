@@ -4,6 +4,8 @@ enforces it again); learners see published courses only."""
 from django.shortcuts import get_object_or_404
 from rest_framework.exceptions import APIException, PermissionDenied
 
+from apps.tenants import site_profile
+
 from .models import Course, Enrollment, Lesson, PublishStatus
 
 
@@ -18,10 +20,24 @@ def acting_tenant(request):
     return request.tenant
 
 
+# Tag on an oil and gas path course, e.g. "energy-path:upstream". The Offshore Core
+# carries no path tag, so everyone in an oil and gas company sees it.
+ENERGY_PATH_TAG = "energy-path:"
+
+
 def visible_courses(request):
-    courses = Course.objects.filter(tenant=acting_tenant(request))
+    tenant = acting_tenant(request)
+    courses = Course.objects.filter(tenant=tenant)
     if not request.user.can_author:
         courses = courses.filter(status=PublishStatus.PUBLISHED)
+        # A company admin picks which oil and gas paths it trains on (site profile
+        # `energy_paths`). Learners don't see the other paths' courses; authors still
+        # do, so they can review everything that was seeded.
+        chosen = site_profile.energy_paths(getattr(tenant, "site_profile", None))
+        if chosen is not None:
+            for path in site_profile.ENERGY_PATHS:
+                if path not in chosen:
+                    courses = courses.exclude(tags__contains=[ENERGY_PATH_TAG + path])
     return courses
 
 

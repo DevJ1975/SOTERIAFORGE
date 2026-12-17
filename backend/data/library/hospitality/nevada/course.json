@@ -1,0 +1,558 @@
+{
+  "format": 1,
+  "pack": "hospitality",
+  "version": "0.2.0",
+  "category": "hospitality",
+  "assetPrefix": "hosp-nv-",
+  "title": "Hospitality Safety: Nevada",
+  "description": "Nevada add-on for hotel, casino and restaurant employees: training in your language, written programs and safety committees (NRS 618.383), fast reporting of serious injuries (NRS 618.378), the Nevada heat rule and the entertainment-industry OSHA 10 card. Assigned automatically at Nevada sites after the core.",
+  "summary": "Ask for training in your language, use your safety committee, tell your supervisor about serious injuries right away.",
+  "tags": ["hospitality", "nevada", "state:NV"],
+  "cover": "cover",
+  "voice": {
+    "provider": "elevenlabs",
+    "id": "1S5D8qkOhodSWhgvRavU",
+    "name": "Coach Ray (Nick - Warm, Smooth & Powerful)",
+    "model": "eleven_v4"
+  },
+  "review": {
+    "status": "draft",
+    "reviewer": "",
+    "credential": "",
+    "reviewedOn": "",
+    "notes": "Drafted by Claude for Jay's technical review (OSHA #501 trainer). Nevada facts checked 2026-12-16 against NRS 618.383, 618.378, R131-24 and the Nevada OSHA programmed inspection plan of 2025-11-18. This course does not issue a DOL OSHA 10 card."
+  },
+  "pictures": {
+    "cover": {
+      "file": "cover.jpg"
+    },
+    "nv_strip": {
+      "file": "nv_strip.jpg"
+    },
+    "nv_training": {
+      "file": "nv_training.jpg"
+    },
+    "committee": {
+      "file": "committee.jpg"
+    },
+    "emergency_call": {
+      "file": "emergency_call.jpg"
+    },
+    "nv_stage": {
+      "file": "nv_stage.jpg"
+    },
+    "hosp-nv-ray-g-nv_calls": {
+      "file": "hosp-nv-ray-g-nv_calls.mp3"
+    },
+    "hosp-nv-ray-b-nv_calls-lang": {
+      "file": "hosp-nv-ray-b-nv_calls-lang.mp3"
+    },
+    "hosp-nv-ray-c-nv_calls-lang-a": {
+      "file": "hosp-nv-ray-c-nv_calls-lang-a.mp3"
+    },
+    "hosp-nv-ray-c-nv_calls-lang-b": {
+      "file": "hosp-nv-ray-c-nv_calls-lang-b.mp3"
+    },
+    "hosp-nv-ray-b-nv_calls-hospital": {
+      "file": "hosp-nv-ray-b-nv_calls-hospital.mp3"
+    },
+    "hosp-nv-ray-c-nv_calls-hospital-a": {
+      "file": "hosp-nv-ray-c-nv_calls-hospital-a.mp3"
+    },
+    "hosp-nv-ray-c-nv_calls-hospital-b": {
+      "file": "hosp-nv-ray-c-nv_calls-hospital-b.mp3"
+    }
+  },
+  "videos": {},
+  "decks": {
+    "nv": [
+      {
+        "id": "nv_1",
+        "title": "Working in Nevada",
+        "layout": "media_right",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "nv_1-p",
+            "assetRef": "picture:nv_strip",
+            "alt": "A Las Vegas resort hotel at dusk seen from the employee entrance."
+          },
+          {
+            "type": "text",
+            "id": "nv_1-c",
+            "text": "Nevada adds a few rules."
+          },
+          {
+            "type": "bullets",
+            "id": "nv_1-b",
+            "items": [
+              "Nevada OSHA runs its own program.",
+              "Hotels and casinos get special attention.",
+              "Five minutes."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "If you work in Nevada, a few more rules apply on top of federal OSHA. Nevada OSHA runs its own program and pays special attention to hotels and casino-hotels. Here's what that means for you, in about five minutes.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "notes": "Trainer: Nevada OSHA's programmed inspection plan (2025-11-18) lists hotels (NAICS 721110) and casino hotels (721120) as local emphasis industries. Inspectors ask for the written safety program, BBP exposure control plan, HazCom program and SDS, emergency plan, and three years of 300 logs."
+      },
+      {
+        "id": "nv_2",
+        "title": "Training you understand, a program on paper",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "nv_2-p",
+            "assetRef": "picture:nv_training",
+            "alt": "A trainer showing a Spanish-language safety slide to hotel housekeepers in a training room."
+          },
+          {
+            "type": "text",
+            "id": "nv_2-c",
+            "text": "Ask in your language."
+          },
+          {
+            "type": "bullets",
+            "id": "nv_2-b",
+            "items": [
+              "Written safety program (over 10 employees).",
+              "Training in a language you understand.",
+              "Ask again if it wasn't clear."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "nv_2-k",
+            "tone": "rule",
+            "text": "NRS 618.383"
+          }
+        ],
+        "narration": {
+          "script": "In Nevada, employers with more than ten employees must have a written safety program, and your training has to be in a language you understand. If something in this course wasn't clear, ask for it again in your language. That's your right, not a favor.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "nv_3",
+        "title": "Safety committee",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "nv_3-p",
+            "assetRef": "picture:committee",
+            "alt": "A safety committee meeting in a hotel training room."
+          },
+          {
+            "type": "text",
+            "id": "nv_3-c",
+            "text": "Your committee. Use it."
+          },
+          {
+            "type": "bullets",
+            "id": "nv_3-b",
+            "items": [
+              "Over 25 employees: a committee.",
+              "Employees on it, paid time.",
+              "Bring hazards to it."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "nv_3-k",
+            "tone": "tip",
+            "text": "Your committee: {{site.safety_committee}}"
+          },
+          {
+            "type": "callout",
+            "id": "nv_3-r",
+            "tone": "rule",
+            "text": "NRS 618.383"
+          }
+        ],
+        "narration": {
+          "script": "Nevada employers with more than twenty-five employees must have a safety committee, with employee members, and the time they spend on it is paid. It's a real way to get a hazard fixed. Who is on your committee is on your screen.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "nv_4",
+        "title": "Serious injuries: tell right away",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "nv_4-p",
+            "assetRef": "picture:emergency_call",
+            "alt": "A supervisor on the phone while a security officer helps an injured worker."
+          },
+          {
+            "type": "text",
+            "id": "nv_4-c",
+            "text": "Serious injury? Tell now."
+          },
+          {
+            "type": "bullets",
+            "id": "nv_4-b",
+            "items": [
+              "Death: reported within 8 hours.",
+              "Hospital, amputation, eye loss: 24 hours.",
+              "Tell your supervisor right away."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "nv_4-k",
+            "tone": "rule",
+            "text": "NRS 618.378"
+          }
+        ],
+        "narration": {
+          "script": "If someone is killed, or is hospitalized, loses a limb or loses an eye at work, Nevada OSHA must be told fast: within eight hours for a death and twenty-four hours for the others. That's the company's job, so tell your supervisor the moment it happens. Don't wait for the end of shift.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "nv_5",
+        "title": "Heat and show work",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "nv_5-p",
+            "assetRef": "picture:nv_stage",
+            "alt": "Stagehands rigging lights above a showroom stage."
+          },
+          {
+            "type": "text",
+            "id": "nv_5-c",
+            "text": "Heat plan. Show crew card."
+          },
+          {
+            "type": "bullets",
+            "id": "nv_5-b",
+            "items": [
+              "Nevada heat rule: job hazard review and a plan.",
+              "Show and stage crews: OSHA 10 card in 15 days.",
+              "Ask if that's you."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "nv_5-k",
+            "tone": "rule",
+            "text": "NAC 618 (R131-24); NRS 618 entertainment training (AB 190)"
+          }
+        ],
+        "narration": {
+          "script": "Nevada has its own heat rule. Employers with more than ten employees must look at heat hazards in each job and have a plan, and Nevada OSHA checks hotel heat plans. And if you build or run shows, stages or rigging, you may need an OSHA 10 card within fifteen days of starting. Ask your supervisor if that's you.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "notes": "Trainer: R131-24 heat regulation applies to employers with more than 10 employees; Nevada OSHA adopted the heat NEP 2026-05-21. AB 190 entertainment-industry OSHA 10 GI card: due within 15 days of hire, expires after 5 years; conventions/trade shows are excluded. This course does NOT issue a DOL card; Jay (#501) can teach the card class separately."
+      }
+    ]
+  },
+  "games": {
+    "nv_calls": {
+      "title": "Nevada calls",
+      "config": {
+        "kind": "scenario_cards",
+        "mode": "story",
+        "passMark": 75,
+        "title": "Nevada calls. Make the right move.",
+        "scenarios": [
+          {
+            "id": "lang",
+            "prompt": "A new houseperson didn't understand the English training video.",
+            "imageUrl": "picture:nv_training",
+            "imageAlt": "A trainer with housekeepers in a training room.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Ask for the training again in Spanish.",
+                "isCorrect": true,
+                "outcome": "His supervisor sets up a Spanish session that week.",
+                "feedback": "Right. Nevada requires training in a language you understand.",
+                "audioUrl": "picture:hosp-nv-ray-c-nv_calls-lang-a"
+              },
+              {
+                "id": "b",
+                "text": "Sign the sheet and figure it out on the job.",
+                "isCorrect": false,
+                "outcome": "On day two he mixes two cleaners he didn't understand.",
+                "feedback": "Signing without understanding helps nobody. Ask for it in your language.",
+                "audioUrl": "picture:hosp-nv-ray-c-nv_calls-lang-b"
+              }
+            ],
+            "audioUrl": "picture:hosp-nv-ray-b-nv_calls-lang"
+          },
+          {
+            "id": "hospital",
+            "prompt": "A cook is taken to hospital after a bad burn on Saturday night.",
+            "imageUrl": "picture:emergency_call",
+            "imageAlt": "A supervisor on the phone beside an injured worker.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Tell the supervisor right away.",
+                "isCorrect": true,
+                "outcome": "The manager reports it to Nevada OSHA within the 24 hours.",
+                "feedback": "Right. The clock is short, so the company needs to know now.",
+                "audioUrl": "picture:hosp-nv-ray-c-nv_calls-hospital-a"
+              },
+              {
+                "id": "b",
+                "text": "Mention it at Monday's huddle.",
+                "isCorrect": false,
+                "outcome": "By Monday the reporting deadline has passed.",
+                "feedback": "Hospitalizations must be reported within 24 hours. Tell right away.",
+                "audioUrl": "picture:hosp-nv-ray-c-nv_calls-hospital-b"
+              }
+            ],
+            "audioUrl": "picture:hosp-nv-ray-b-nv_calls-hospital"
+          }
+        ],
+        "audioUrl": "picture:hosp-nv-ray-g-nv_calls"
+      }
+    }
+  },
+  "quiz": {
+    "title": "Nevada check",
+    "passThreshold": 80,
+    "drawCount": 5,
+    "questions": [
+      {
+        "id": "nv01",
+        "objective": "NV.1",
+        "type": "mcq",
+        "prompt": "In Nevada, your safety training must be…",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "In English only"
+          },
+          {
+            "id": "b",
+            "text": "In a language you understand",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Video only, so everyone gets the same"
+          },
+          {
+            "id": "d",
+            "text": "Given once, the first day, and never again"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Nevada law: training in a language each employee understands. [NRS 618.383]",
+          "incorrect": "Video can help, but if you can't understand it, it isn't training. [NRS 618.383]"
+        },
+        "audio": "media:hosp-nv-ray-q-nv01.mp3"
+      },
+      {
+        "id": "nv02",
+        "objective": "NV.1",
+        "type": "mcq",
+        "prompt": "Who sits on a Nevada workplace safety committee?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Managers only"
+          },
+          {
+            "id": "b",
+            "text": "Only Nevada OSHA inspectors"
+          },
+          {
+            "id": "c",
+            "text": "Employees and management",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Only the insurance company and the owner"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Committees include employee members, on paid time. [NRS 618.383]",
+          "incorrect": "Managers are part of it, but employees must be too. [NRS 618.383]"
+        },
+        "audio": "media:hosp-nv-ray-q-nv02.mp3"
+      },
+      {
+        "id": "nv03",
+        "objective": "NV.2",
+        "type": "mcq",
+        "prompt": "A coworker is hospitalized after an injury at work. When should you tell your supervisor?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "At the end of your shift"
+          },
+          {
+            "id": "b",
+            "text": "At the next safety committee meeting"
+          },
+          {
+            "id": "c",
+            "text": "Only if Nevada OSHA calls and asks about it"
+          },
+          {
+            "id": "d",
+            "text": "Right away",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right away: the company has 24 hours to report it. [NRS 618.378]",
+          "incorrect": "End of shift feels soon, but the clock may already be running. [NRS 618.378]"
+        },
+        "critical": true,
+        "audio": "media:hosp-nv-ray-q-nv03.mp3"
+      },
+      {
+        "id": "nv04",
+        "objective": "NV.2",
+        "type": "mcq",
+        "prompt": "How fast must a work death be reported to Nevada OSHA?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Within 3 days"
+          },
+          {
+            "id": "b",
+            "text": "By the end of the month"
+          },
+          {
+            "id": "c",
+            "text": "At the yearly 300A posting in February"
+          },
+          {
+            "id": "d",
+            "text": "Within 8 hours",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Eight hours for a death. [NRS 618.378]",
+          "incorrect": "Three days sounds quick, but a death must be reported within eight hours. [NRS 618.378]"
+        },
+        "audio": "media:hosp-nv-ray-q-nv04.mp3"
+      },
+      {
+        "id": "nv05",
+        "objective": "NV.3",
+        "type": "mcq",
+        "prompt": "Which Nevada hotel jobs does the heat rule care most about?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Air-conditioned front desk and offices"
+          },
+          {
+            "id": "b",
+            "text": "Only outdoor construction on the property"
+          },
+          {
+            "id": "c",
+            "text": "Laundry, kitchen, pool and valet",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Night shift jobs, after the sun goes down"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Hot indoor jobs count too: laundry, kitchen, dish room, plus outdoor pool and valet.",
+          "incorrect": "Outdoor work matters, but Nevada's rule covers hot indoor jobs as well."
+        },
+        "audio": "media:hosp-nv-ray-q-nv05.mp3"
+      },
+      {
+        "id": "nv06",
+        "objective": "NV.3",
+        "type": "mcq",
+        "prompt": "A new stagehand starts building a showroom set. What may Nevada require?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "An OSHA 10 card within 15 days",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Nothing extra"
+          },
+          {
+            "id": "c",
+            "text": "A forklift license from the city"
+          },
+          {
+            "id": "d",
+            "text": "A gaming license from the state control board"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Entertainment-industry workers need an OSHA 10 card within 15 days.",
+          "incorrect": "A gaming license is a Nevada thing, but not for stage safety. The OSHA 10 card is."
+        },
+        "audio": "media:hosp-nv-ray-q-nv06.mp3"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Nevada",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "Working in Nevada",
+          "deck": "nv",
+          "minutes": 5,
+          "tags": ["NV.1", "NV.2", "NV.3", "NRS 618.383", "NRS 618.378"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Nevada calls",
+          "game": "nv_calls",
+          "minutes": 2,
+          "tags": ["NV.1", "NV.2"],
+          "xp": 25
+        },
+        {
+          "type": "quiz",
+          "title": "Nevada check",
+          "minutes": 3,
+          "tags": ["NV.1", "NV.2", "NV.3"],
+          "xp": 40
+        }
+      ]
+    }
+  ],
+  "validForMonths": 12
+}

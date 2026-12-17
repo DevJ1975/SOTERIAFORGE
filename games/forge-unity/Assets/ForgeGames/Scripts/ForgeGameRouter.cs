@@ -14,6 +14,11 @@ namespace SoteriaForge.Games
     /// on top of this one, this scene's camera is switched off, and the 3D screen for the
     /// template is added. If the build doesn't have the room, the flat screen is used
     /// when the view has what it needs, otherwise the learner is told plainly.
+    ///
+    /// A view can also list `config.sceneVariants`: versions of the same room with the
+    /// machines moved around (Guard Check's machine line). The launch seed picks one, so a
+    /// retake isn't the same walk from memory. A version this build doesn't have falls
+    /// back to `config.scene`, so an older WebGL build still plays.
     /// </summary>
     public sealed class ForgeGameRouter : MonoBehaviour
     {
@@ -28,7 +33,7 @@ namespace SoteriaForge.Games
             var room = string.IsNullOrEmpty(session.Problem) ? (string)session.Config["scene"] : null;
             if (!string.IsNullOrEmpty(room))
             {
-                var scene = SceneName(room);
+                var scene = PickVariant(session, SceneName(room));
                 if (Application.CanStreamedLevelBeLoaded(scene))
                 {
                     _loading = true;
@@ -36,7 +41,8 @@ namespace SoteriaForge.Games
                     return;
                 }
                 Debug.LogWarning($"[Forge] the 3D room {scene} isn't in this build");
-                if (string.IsNullOrEmpty((string)session.Config["imageUrl"])) { _missing = session.Template + " in 3D"; return; }
+                // A procedure still plays without its room: the card deck has every step.
+                if (session.Template != "procedure_bench" && string.IsNullOrEmpty((string)session.Config["imageUrl"])) { _missing = session.Template + " in 3D"; return; }
             }
             switch (session.Template)
             {
@@ -48,6 +54,16 @@ namespace SoteriaForge.Games
                     break;
             }
             enabled = false;
+        }
+
+        /// <summary>The room version for this attempt: config.sceneVariants[seed % count]
+        /// when that scene is in the build, otherwise the plain config.scene.</summary>
+        private static string PickVariant(ForgeGameSession session, string fallback)
+        {
+            if (!(session.Config["sceneVariants"] is Newtonsoft.Json.Linq.JArray variants) || variants.Count == 0)
+                return fallback;
+            var pick = SceneName((string)variants[(int)(session.Seed % (ulong)variants.Count)] ?? "");
+            return Application.CanStreamedLevelBeLoaded(pick) ? pick : fallback;
         }
 
         /// <summary>"hazcom-glove-locker" is the scene HazcomGloveLocker.</summary>
@@ -76,6 +92,15 @@ namespace SoteriaForge.Games
             {
                 case "hazard_hunt": gameObject.AddComponent<StoreroomHuntView>(); break;
                 case "switchboard": gameObject.AddComponent<GloveLockerView>(); break;
+                // The bench finds the room itself (ForgeWorld.Current) and plays its beats.
+                // In "hands" mode (Lockout Breakout) the learner works the devices in the
+                // room instead of a card deck; same rulebook, same score.
+                case "procedure_bench":
+                    if ((string)ForgeGameSession.Current.Config["mode"] == "hands") gameObject.AddComponent<ProcedureHandsView>();
+                    else gameObject.AddComponent<ProcedureBenchView>();
+                    break;
+                // Shift Call only plays in a room so far (HazCom Spill Bay 1).
+                case "shift_call": gameObject.AddComponent<ShiftCallRoomView>(); break;
                 default: _missing = template + " in 3D"; _loading = false; yield break;
             }
             enabled = false;

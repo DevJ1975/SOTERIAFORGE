@@ -16,7 +16,7 @@
         },
         {
           "id": "b",
-          "text": "Administrative controls"
+          "text": "Administrative controls like rotation and written procedures"
         },
         {
           "id": "c",
@@ -30,7 +30,7 @@
       "answerKey": [],
       "feedback": {
         "correct": "Eliminate the hazard first. PPE is the last line of defense.",
-        "incorrect": "Eliminate the hazard first. PPE is the last line of defense."
+        "incorrect": "Eliminating the hazard comes first. Admin controls and PPE are near the bottom because they depend on people."
       }
     },
     {
@@ -51,7 +51,7 @@
         },
         {
           "id": "c",
-          "text": "Job rotation"
+          "text": "Job rotation so no one does the task for too long"
         },
         {
           "id": "d",
@@ -61,7 +61,7 @@
       "answerKey": [],
       "feedback": {
         "correct": "Guards, ventilation and barriers are engineering controls. They work without relying on the worker.",
-        "incorrect": "Guards, ventilation and barriers are engineering controls. They work without relying on the worker."
+        "incorrect": "Earplugs and glasses are PPE, and rotation is an admin control. A guard is engineering: it works without the worker doing anything."
       }
     },
     {
@@ -73,7 +73,7 @@
       "options": [
         {
           "id": "a",
-          "text": "It's the most expensive"
+          "text": "It's the most expensive control the company can choose to buy"
         },
         {
           "id": "b",
@@ -81,7 +81,7 @@
         },
         {
           "id": "c",
-          "text": "It only protects the wearer, and only when worn right",
+          "text": "It only protects the wearer, if worn right",
           "isCorrect": true
         },
         {
@@ -92,7 +92,7 @@
       "answerKey": [],
       "feedback": {
         "correct": "PPE leaves the hazard in place and depends on correct, constant use.",
-        "incorrect": "PPE leaves the hazard in place and depends on correct, constant use."
+        "incorrect": "It's not about cost or rules. PPE leaves the hazard in place and only works if it's worn right, every time."
       }
     },
     {
@@ -112,18 +112,18 @@
         },
         {
           "id": "c",
-          "text": "Let each worker decide"
+          "text": "Let each worker decide what they want to wear for each job"
         },
         {
           "id": "d",
-          "text": "Assess the workplace for hazards and certify it in writing",
+          "text": "Assess hazards and certify it in writing",
           "isCorrect": true
         }
       ],
       "answerKey": [],
       "feedback": {
         "correct": "The employer assesses hazards, selects PPE and certifies the assessment in writing. [1910.132(d)]",
-        "incorrect": "The employer assesses hazards, selects PPE and certifies the assessment in writing. [1910.132(d)]"
+        "incorrect": "Price and personal choice don't pick PPE. The employer assesses hazards and certifies it in writing. [1910.132(d)]"
       }
     },
     {
@@ -144,7 +144,7 @@
         },
         {
           "id": "c",
-          "text": "A face shield alone"
+          "text": "A face shield worn alone over bare eyes"
         },
         {
           "id": "d",
@@ -154,7 +154,7 @@
       "answerKey": [],
       "feedback": {
         "correct": "Goggles seal against splash. A face shield is worn over goggles, not instead. [1910.133(a)]",
-        "incorrect": "Goggles seal against splash. A face shield is worn over goggles, not instead. [1910.133(a)]"
+        "incorrect": "Sunglasses don't seal and a face shield alone lets splash in under it. Use chemical splash goggles. [1910.133(a)]"
       }
     },
     {
@@ -185,7 +185,7 @@
       "answerKey": [],
       "feedback": {
         "correct": "The action level is an 8-hour time-weighted average of 85 dBA. [1910.95(c)]",
-        "incorrect": "The action level is an 8-hour time-weighted average of 85 dBA. [1910.95(c)]"
+        "incorrect": "The action level is 85 dBA averaged over 8 hours. [1910.95(c)]"
       }
     },
     {
@@ -205,18 +205,18 @@
         },
         {
           "id": "c",
-          "text": "At least every year",
+          "text": "At least yearly",
           "isCorrect": true
         },
         {
           "id": "d",
-          "text": "Only when you change jobs"
+          "text": "Only when you change jobs or move to a different department"
         }
       ],
       "answerKey": [],
       "feedback": {
         "correct": "Fit testing happens before first use and at least annually. [1910.134(f)(2)]",
-        "incorrect": "Fit testing happens before first use and at least annually. [1910.134(f)(2)]"
+        "incorrect": "Fit tests aren't one-time. Before first use, then at least every year. [1910.134(f)(2)]"
       }
     },
     {
@@ -247,8 +247,9 @@
       "answerKey": [],
       "feedback": {
         "correct": "Do a user seal check every time you put it on. [1910.134(g)(1)(iii)]",
-        "incorrect": "Do a user seal check every time you put it on. [1910.134(g)(1)(iii)]"
-      }
+        "incorrect": "A fit test is yearly and a medical exam comes first, but each time you put it on, do a user seal check. [1910.134(g)(1)(iii)]"
+      },
+      "critical": true
     },
     {
       "id": "ppe-09",
@@ -259,7 +260,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Facial hair where the facepiece seals prevents a tight-fitting respirator from sealing",
+          "text": "Hair where it seals stops a tight seal",
           "isCorrect": true
         },
         {
@@ -268,7 +269,7 @@
         },
         {
           "id": "c",
-          "text": "Facial hair only matters for dust masks"
+          "text": "Facial hair only matters for paper dust masks, not real respirators"
         },
         {
           "id": "d",
@@ -278,8 +279,9 @@
       "answerKey": [],
       "feedback": {
         "correct": "Facial hair between the skin and the sealing surface isn't allowed with tight-fitting respirators. [1910.134(g)(1)(i)(A)]",
-        "incorrect": "Facial hair between the skin and the sealing surface isn't allowed with tight-fitting respirators. [1910.134(g)(1)(i)(A)]"
-      }
+        "incorrect": "Facial hair where the facepiece meets the skin breaks the seal. [1910.134(g)(1)(i)(A)]"
+      },
+      "critical": true
     },
     {
       "id": "ppe-10",
@@ -294,7 +296,7 @@
         },
         {
           "id": "b",
-          "text": "When and what PPE is needed, how to wear and adjust it, its limits, and its care",
+          "text": "When, what, how to wear it, limits, care",
           "isCorrect": true
         },
         {
@@ -303,13 +305,13 @@
         },
         {
           "id": "d",
-          "text": "Only how to throw it away"
+          "text": "Only how and where to throw it away when it's worn out"
         }
       ],
       "answerKey": [],
       "feedback": {
         "correct": "Training covers when, what, how to don, doff, adjust and wear, limits, and care and useful life. [1910.132(f)(1)]",
-        "incorrect": "Training covers when, what, how to don, doff, adjust and wear, limits, and care and useful life. [1910.132(f)(1)]"
+        "incorrect": "Training covers when and what PPE is needed, how to wear and adjust it, its limits, and its care and life. [1910.132(f)(1)]"
       }
     },
     {
@@ -340,7 +342,7 @@
       "answerKey": [],
       "feedback": {
         "correct": "Defective or damaged PPE shall not be used. [1910.132(e)]",
-        "incorrect": "Defective or damaged PPE shall not be used. [1910.132(e)]"
+        "incorrect": "A hole means it no longer protects. Replace it before you work; tape or doubling up isn't a fix. [1910.132(e)]"
       }
     },
     {
@@ -352,7 +354,7 @@
       "options": [
         {
           "id": "a",
-          "text": "The worker"
+          "text": "The worker, out of their own pay, for anything they wear on the job"
         },
         {
           "id": "b",
@@ -364,14 +366,282 @@
         },
         {
           "id": "d",
-          "text": "The employer, with limited exceptions such as everyday safety-toe shoes",
+          "text": "The employer, with a few exceptions",
           "isCorrect": true
         }
       ],
       "answerKey": [],
       "feedback": {
         "correct": "Employers generally pay for required PPE, with limited exceptions. [1910.132(h)]",
-        "incorrect": "Employers generally pay for required PPE, with limited exceptions. [1910.132(h)]"
+        "incorrect": "Required PPE is generally employer-paid, with a few exceptions like everyday safety-toe shoes. [1910.132(h)]"
+      }
+    },
+    {
+      "id": "ppe-13",
+      "objective": "GI.PPE.2",
+      "type": "mcq",
+      "prompt": "Look at the gear on this bench. Which one is the best match for chemical splash?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "The face shield by itself"
+        },
+        {
+          "id": "b",
+          "text": "The safety glasses with side shields"
+        },
+        {
+          "id": "c",
+          "text": "The splash goggles",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "None, since all three protect the eyes from splash about the same"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Goggles seal against splash. A face shield goes over them.",
+        "incorrect": "Glasses and shields leave gaps. Splash goggles seal. [1910.133(a)]"
+      },
+      "image": {
+        "src": "picture:eye_face",
+        "alt": "Safety glasses with side shields, splash goggles and a full face shield laid out on a bench."
+      }
+    },
+    {
+      "id": "ppe-14",
+      "objective": "GI.PPE.4",
+      "type": "mcq",
+      "prompt": "What's the worker checking on this hard hat?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Whether it has enough stickers on it to show your crew"
+        },
+        {
+          "id": "b",
+          "text": "The color"
+        },
+        {
+          "id": "c",
+          "text": "The brand"
+        },
+        {
+          "id": "d",
+          "text": "The shell and suspension for damage",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Check the shell and suspension every time. Stickers and paint can hide cracks.",
+        "incorrect": "The check is for damage to the shell and suspension, not looks."
+      },
+      "image": {
+        "src": "picture:head",
+        "alt": "A worker holding a hard hat up to the light to check its shell and suspension."
+      }
+    },
+    {
+      "id": "ppe-15",
+      "objective": "GI.PPE.2",
+      "type": "mcq",
+      "prompt": "These boots have metatarsal guards. When are they needed?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Where heavy parts can drop on the top of your foot",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Only in wet areas"
+        },
+        {
+          "id": "c",
+          "text": "Only for welders"
+        },
+        {
+          "id": "d",
+          "text": "Never, if your regular boots have a safety toe"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Metatarsal guards protect the top of the foot from drops.",
+        "incorrect": "A safety toe covers the toes only. Metatarsal guards cover the top of the foot where heavy parts drop."
+      },
+      "image": {
+        "src": "picture:feet",
+        "alt": "Leather safety-toe boots with metatarsal guards on a plant floor near a pallet jack."
+      }
+    },
+    {
+      "id": "ppe-16",
+      "objective": "GI.PPE.4",
+      "type": "mcq",
+      "prompt": "What should happen to the gear by this red bin?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "It's cleaned and reused"
+        },
+        {
+          "id": "b",
+          "text": "It's thrown out and replaced",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "It's given to visitors"
+        },
+        {
+          "id": "d",
+          "text": "It's kept as backup gear in your locker for days when you forget yours"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Damaged PPE comes out of service and gets replaced. [1910.132(e)]",
+        "incorrect": "Cracked, scratched and torn PPE doesn't protect. Replace it. [1910.132(e)]"
+      },
+      "image": {
+        "src": "picture:worn_out",
+        "alt": "A cracked hard hat, scratched glasses and torn gloves next to a red discard bin."
+      }
+    },
+    {
+      "id": "ppe-17",
+      "objective": "GI.PPE.2",
+      "type": "mcq",
+      "prompt": "Which of these is a fit test?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Reading the respirator label"
+        },
+        {
+          "id": "b",
+          "text": "Covering the cartridges and breathing in"
+        },
+        {
+          "id": "c",
+          "text": "A technician checking the seal under a hood",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Wearing the respirator for one shift to see if it's comfortable enough"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. A fit test is done by a trained person on your exact respirator, then yearly. [1910.134(f)]",
+        "incorrect": "Covering the cartridges is the seal check. A fit test is a formal test on your exact model. [1910.134(f)]"
+      },
+      "image": {
+        "src": "picture:fit_test",
+        "alt": "A worker in a respirator sitting under a fit-test hood while a technician runs the test."
+      }
+    },
+    {
+      "id": "ppe-18",
+      "objective": "GI.PPE.3",
+      "type": "mcq",
+      "prompt": "Earplugs hang around your neck during a noisy job. How well do they protect you?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Fine, as long as the noise only lasts an hour or two"
+        },
+        {
+          "id": "b",
+          "text": "Partly"
+        },
+        {
+          "id": "c",
+          "text": "Fully, as long as they're close"
+        },
+        {
+          "id": "d",
+          "text": "Not at all",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Plugs protect only when they're in your ears the whole time it's loud.",
+        "incorrect": "Plugs around your neck protect nothing. Wear them in your ears the whole time it's loud."
+      }
+    },
+    {
+      "id": "ppe-19",
+      "objective": "GI.PPE.2",
+      "type": "mcq",
+      "prompt": "You're shouting to be heard by someone an arm's length away. What does that suggest?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "It's likely loud enough to need hearing protection",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "It's normal and safe"
+        },
+        {
+          "id": "c",
+          "text": "The other person can't hear well"
+        },
+        {
+          "id": "d",
+          "text": "You should move closer"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Shouting at arm's length is a sign the noise is about 85 dBA or more.",
+        "incorrect": "If you must shout at arm's length, the noise is likely loud enough to need hearing protection."
+      }
+    },
+    {
+      "id": "ppe-20",
+      "objective": "GI.PPE.3",
+      "type": "mcq",
+      "prompt": "Your glasses keep fogging so you push them up on your hard hat. What's the better fix?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Ask for anti-fog or a different style that fits",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Keep them on the hard hat"
+        },
+        {
+          "id": "c",
+          "text": "Work without them when it's humid"
+        },
+        {
+          "id": "d",
+          "text": "Wipe them only at break and wear them the rest of the time as they are"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. PPE that doesn't work for you is a reason to speak up, not to go without.",
+        "incorrect": "Going without isn't the fix. Ask for anti-fog or a style that fits you."
       }
     }
   ]

@@ -1,0 +1,199 @@
+{
+  "id": "hazcom_right_to_know.spillbay",
+  "lang": "en",
+  "title": "Spill Bay 1",
+  "kind": "shift_call",
+  "config": {
+    "scene": "hazcom-spill-bay",
+    "title": "Spill Bay 1",
+    "briefing": "One shift in the chemical storeroom, six moments. Each one plays out in the room. Hit STOP (or the space bar) the moment you see the problem, then make the call and bet 1 to 3 hard hats on it. A sharp STOP earns an extra hat. Two of the calls are life-safety: get those wrong and the shift fails.",
+    "beats": [
+      {
+        "id": "s1",
+        "name": "Leak with a sharp smell",
+        "scene": "Start of shift. You step into the storeroom to grab a case of gloves.",
+        "question": "Something on the back shelf is leaking, there's a sharp smell, and Luis is coughing. What's the call?",
+        "moments": [
+          {
+            "at": 2500,
+            "beat": "s1-a"
+          },
+          {
+            "at": 4000,
+            "beat": "s1-b"
+          }
+        ],
+        "askAt": 12000,
+        "choices": [
+          {
+            "id": "look",
+            "text": "Walk over and find which container it is, so you can tell the spill team"
+          },
+          {
+            "id": "out",
+            "text": "Get yourself and Luis out, keep others out, and call it in from a safe spot"
+          },
+          {
+            "id": "fan",
+            "text": "Prop the door, turn on a fan, then start cleaning up"
+          }
+        ],
+        "lesson": "Unknown, fuming, or someone already feeling it: that's not a spill you handle. Get out, keep people out, and call it in from somewhere safe. Tell them what you saw and smelled. Walking closer just puts a second person in it."
+      },
+      {
+        "id": "s2",
+        "name": "Walking into the spill",
+        "scene": "Mid-shift. A gallon of Industrial Degreaser fell off a cart and split open. You know what it is, and nobody is hurt.",
+        "question": "Someone is walking straight toward the puddle, eyes on her phone. What's the call?",
+        "moments": [
+          {
+            "at": 3000,
+            "beat": "s2-a"
+          },
+          {
+            "at": 5500,
+            "beat": "s2-b"
+          }
+        ],
+        "askAt": 9000,
+        "choices": [
+          {
+            "id": "wave",
+            "text": "Let her through. It's a small puddle, she can step around it"
+          },
+          {
+            "id": "block",
+            "text": "Stop her, keep people out and block the area off, then call it in"
+          },
+          {
+            "id": "cardboard",
+            "text": "Throw cardboard over it so nobody slips"
+          }
+        ],
+        "lesson": "Warn and isolate comes first: keep people and traffic out so nobody slips in it or tracks a corrosive through the plant. Signs, cones or tape, then call it in. Cardboard just hides it and soaks it up."
+      },
+      {
+        "id": "s3",
+        "name": "Heading for the drain",
+        "scene": "The degreaser is creeping across the floor. There's a floor drain about two meters away.",
+        "question": "The edge of the spill is heading for the drain. What's the call?",
+        "moments": [
+          {
+            "at": 3000,
+            "beat": "s3-a"
+          },
+          {
+            "at": 6000,
+            "beat": "s3-b"
+          }
+        ],
+        "askAt": 9000,
+        "choices": [
+          {
+            "id": "sweep",
+            "text": "Sweep it toward the drain to get it off the floor fast"
+          },
+          {
+            "id": "drain",
+            "text": "Cover the drain first with the cover from the spill kit (if you're trained and it's safe), then ring the spill with absorbent socks"
+          },
+          {
+            "id": "hose",
+            "text": "Hose the floor down to dilute it"
+          }
+        ],
+        "lesson": "Drains first. A floor drain can run to the sewer or straight outside, and once it's in there you can't get it back. Cover it, then contain the spill. If you're not trained to, tell the spill team about the drain right away."
+      },
+      {
+        "id": "s4",
+        "name": "Paper towels, no gloves",
+        "scene": "The area is blocked off and the spill team is on the way. Mike from the next line wants to help.",
+        "question": "Mike grabs a roll of paper towels to wipe it up. Short sleeves, no gloves. What's the call?",
+        "moments": [
+          {
+            "at": 2500,
+            "beat": "s4-a"
+          }
+        ],
+        "askAt": 9000,
+        "choices": [
+          {
+            "id": "let",
+            "text": "Let him. The faster it's gone, the better"
+          },
+          {
+            "id": "trained",
+            "text": "Stop him. Clean up only if you're trained, allowed and wearing the spill PPE from SDS section 6. Otherwise keep it blocked and wait for the spill team"
+          },
+          {
+            "id": "cotton",
+            "text": "Hand him a pair of cotton work gloves first"
+          }
+        ],
+        "lesson": "This degreaser burns skin. Section 6 of the SDS says clean-up is for trained people and points to the PPE they need. Cotton gloves soak it up and hold it against the skin. Wanting to help is good: helping means keeping it blocked off."
+      },
+      {
+        "id": "s5",
+        "name": "Acid to neutralize it",
+        "scene": "The spill is ringed with socks. Jordan from maintenance comes over with a jug of acid descaler: \"This'll neutralize it.\"",
+        "question": "Jordan tips the jug over the spill. What's the call?",
+        "moments": [
+          {
+            "at": 2000,
+            "beat": "s5-a"
+          },
+          {
+            "at": 5000,
+            "beat": "s5-b"
+          }
+        ],
+        "askAt": 8000,
+        "choices": [
+          {
+            "id": "pour",
+            "text": "Let him pour. Neutralizing makes it safe"
+          },
+          {
+            "id": "stop",
+            "text": "Stop him. Never add another chemical to a spill. The degreaser's SDS lists acids as incompatible"
+          },
+          {
+            "id": "dilute",
+            "text": "Tell him to cut the descaler with water first"
+          }
+        ],
+        "lesson": "Acid on a strong alkaline cleaner can boil, spatter and throw off heat. Never add another chemical to a spill. Only the spill team uses a neutralizer, and only when the spill procedure says to. SDS section 10 lists what not to mix."
+      },
+      {
+        "id": "s6",
+        "name": "A bottle for 2nd shift",
+        "scene": "The spill team has cleaned up. On the cart is a squeeze bottle someone filled from the degreaser jug.",
+        "question": "The bottle has no label, just a note: \"for 2nd shift\". What's the call?",
+        "moments": [],
+        "askAt": 10000,
+        "choices": [
+          {
+            "id": "leave",
+            "text": "Leave it. Second shift will know what it is"
+          },
+          {
+            "id": "label",
+            "text": "Put a workplace label on it (product name and hazards) before anyone else uses it, or hand it to your lead"
+          },
+          {
+            "id": "trash",
+            "text": "Tip it into the trash can so it's gone"
+          }
+        ],
+        "lesson": "A container that goes to another person or shift needs a workplace label. An unlabeled corrosive in a squeeze bottle is how the next person gets hurt. Never pour chemicals in the trash."
+      }
+    ],
+    "voice": {
+      "intro": "ray-spill-intro",
+      "pass": "ray-spill-pass",
+      "critical": "ray-spill-critical",
+      "not-yet": "ray-spill-not-yet"
+    }
+  },
+  "pictures": {}
+}

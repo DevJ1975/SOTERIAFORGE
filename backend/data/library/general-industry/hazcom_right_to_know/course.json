@@ -1,7 +1,7 @@
 {
   "format": 1,
   "pack": "hazcom",
-  "version": "0.1.0",
+  "version": "0.5.0",
   "category": "general-industry",
   "assetPrefix": "hazcom-rtk-",
   "title": "Hazard Communication: Your Right to Know",
@@ -139,6 +139,24 @@
     },
     "story_b6": {
       "file": "story_b6.jpg"
+    },
+    "story_b1_ray": {
+      "file": "story_b1_ray.mp3"
+    },
+    "story_b2_ray": {
+      "file": "story_b2_ray.mp3"
+    },
+    "story_b3_ray": {
+      "file": "story_b3_ray.mp3"
+    },
+    "story_b4_ray": {
+      "file": "story_b4_ray.mp3"
+    },
+    "story_b5_ray": {
+      "file": "story_b5_ray.mp3"
+    },
+    "story_b6_ray": {
+      "file": "story_b6_ray.mp3"
     }
   },
   "videos": {},
@@ -183,10 +201,12 @@
             "type": "bullets",
             "id": "l0_2-b",
             "items": [
-              "Read any label and safety data sheet.",
-              "Know the hazards at your workstation.",
-              "Spot a leak and know what to do.",
-              "Protect yourself, every shift."
+              "Ask for the SDS before you use a new product.",
+              "Read a label: signal word, hazard, precaution.",
+              "Find the SDS section that answers your question.",
+              "Smell, hiss or frost? Leave, warn, report.",
+              "Flush the full 15 minutes at the eyewash.",
+              "Show your supervisor at your own workstation."
             ]
           },
           {
@@ -456,8 +476,8 @@
             "id": "l2_3-b",
             "items": [
               "Label: rinse several minutes.",
-              "Our rule: eyewash, full 15 minutes.",
-              "Follow the longer, safer one."
+              "SDS section 4: at least 15 minutes.",
+              "Follow the longer one, at the eyewash."
             ]
           },
           {
@@ -469,7 +489,7 @@
           {
             "type": "question",
             "id": "l2_3-q",
-            "prompt": "The label says rinse eyes 'for several minutes.' Our rule says a full 15 minutes at the eyewash. Which do you follow?",
+            "prompt": "The label says rinse eyes 'for several minutes.' SDS section 4 says at least 15 minutes. Which do you follow?",
             "choices": [
               {
                 "id": "a",
@@ -485,12 +505,12 @@
               }
             ],
             "correct": ["b"],
-            "explain": "The label gives the minimum. When the label and your site's rule differ, follow the longer, safer one, and tell your supervisor.",
+            "explain": "The label gives the minimum. When the label and the SDS or your site's procedure differ, follow the longer, safer one.",
             "xp": 10
           }
         ],
         "narration": {
-          "script": "Look at this label's first aid line: rinse cautiously with water for several minutes. That's the standard label wording. Our rule is stronger: get to the eyewash and flush a full fifteen minutes, eyelids open, while someone else pulls section four of the SDS. When the label and your site's procedure differ, follow the longer, safer one, and tell your supervisor.",
+          "script": "Look at this label's first aid line: rinse cautiously with water for several minutes. That's the standard label wording. Section four of the SDS usually says at least fifteen minutes, and fifteen minutes is the eyewash standard too. Get to the eyewash and flush the full fifteen, eyelids open, while someone else pulls the sheet. When the label and the SDS or your site's procedure differ, follow the longer, safer one.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
         }
       },
@@ -623,7 +643,7 @@
             "type": "bullets",
             "id": "l3_3-b",
             "items": [
-              "Simple asphyxiant: no smell, no warning.",
+              "Simple asphyxiant: no smell, no pictogram. The words warn you.",
               "Combustible dust: a cloud plus a spark.",
               "Read the words, not just the pictures."
             ]
@@ -653,7 +673,7 @@
               }
             ],
             "correct": ["a"],
-            "explain": "Nitrogen pushes the oxygen out of a room with no smell and no warning. The cylinder shows the gas-under-pressure symbol, but nothing on it says 'this can suffocate you'. Read the words.",
+            "explain": "Nitrogen pushes the oxygen out of a room with no smell and no warning signs in your body. There's no pictogram for it, so look for the words on the cylinder label: \"May displace oxygen and cause rapid suffocation.\" Read the words, not just the pictures.",
             "xp": 10
           }
         ],
@@ -774,7 +794,7 @@
             "id": "l4_3-b",
             "items": [
               "Know where the SDS live.",
-              "Swallowed: call for help and Poison Control, then section 4.",
+              "Swallowed: 911 if they're struggling, else Poison Control, SDS section 4.",
               "Eyes: eyewash first, someone else pulls the SDS."
             ]
           },
@@ -808,7 +828,7 @@
           }
         ],
         "narration": {
-          "script": "Practice finding a safety data sheet before you need one. If someone swallows a cleaner, call for help and Poison Control at 1-800-222-1222, then go to section four. Don't make them vomit unless section four or Poison Control tells you to. If someone is splashed in the eyes, the eyewash comes first, and someone else pulls the sheet.",
+          "script": "Practice finding a safety data sheet before you need one. If someone swallows a cleaner and is hard to wake, struggling to breathe or having a seizure, call 911 or your site emergency number. Otherwise call Poison Control at 1-800-222-1222, with section four of the SDS in hand. Don't make them vomit unless section four or Poison Control tells you to. If someone is splashed in the eyes, the eyewash comes first, and someone else pulls the sheet.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
         }
       }
@@ -949,7 +969,7 @@
             "type": "callout",
             "id": "l5_3-c",
             "tone": "rule",
-            "text": "29 CFR 1910.1200(f)(6); 49 CFR 172 Subpart F."
+            "text": "29 CFR 1910.1200(f)(7); 49 CFR 172 Subpart F."
           }
         ],
         "narration": {
@@ -1059,7 +1079,13 @@
           {
             "type": "bullets",
             "id": "l6_3-b",
-            "items": ["Leave.", "Warn others.", "Report it.", "Never go find the source."]
+            "items": [
+              "Leave.",
+              "Warn others.",
+              "Report it.",
+              "Never go find the source.",
+              "Someone down in there? Don't go in. Call for help."
+            ]
           },
           {
             "type": "callout",
@@ -1174,7 +1200,8 @@
               "Acids away from bleach and oxidizers.",
               "Flammables in the cabinet, doors shut.",
               "Heavy low, floors clear, lids on.",
-              "Shelf full? Ask. Never 'for now'."
+              "Shelf full? Ask. Never 'for now'.",
+              "Never mix cleaners: bleach with ammonia or acid makes toxic gas."
             ]
           },
           {
@@ -1206,9 +1233,9 @@
             "id": "l7_4-b",
             "items": [
               "Small, known, trained, equipped, allowed: clean it up.",
-              "PPE from SDS section 6.",
+              "PPE: start at SDS section 6 (it may send you to 8).",
               "Any doubt: leave, keep people back, call it in.",
-              "Protect the drain."
+              "Drain nearby? Call it in. Cover it only if trained and safe."
             ]
           },
           {
@@ -1232,7 +1259,7 @@
               },
               {
                 "id": "c",
-                "text": "It's spreading toward a floor drain"
+                "text": "It's heading for a floor drain and you can't cover it safely"
               },
               {
                 "id": "d",
@@ -1240,13 +1267,13 @@
               }
             ],
             "correct": ["a", "b", "c"],
-            "explain": "Unknown, fuming, heading for a drain, or anyone hurt: leave, keep people back, and call it in. Only a small, known spill you're trained, equipped and allowed to handle is yours to clean up.",
+            "explain": "Unknown, fuming, anyone hurt, or a drain you can't safely cover: leave, keep people back, and call it in. Only a small, known spill you're trained, equipped and allowed to handle is yours to clean up.",
             "xp": 10,
             "multiple": true
           }
         ],
         "narration": {
-          "script": "You may clean up a spill only if it's small, you know what it is, you're trained, you have the PPE from section six of the SDS, and your site allows it. If any answer is no, or it's fuming, spreading toward a drain, or anyone is hurt, leave, keep people away, and call it in. Bigger releases are handled by a trained response team under a different OSHA standard, not by you with a mop.",
+          "script": "You may clean up a spill only if it's small, you know what it is, you're trained, you have the PPE from section six of the SDS, and your site allows it. If any answer is no, or it's fuming or anyone is hurt, leave, keep people away, and call it in. Heading for a drain? Call it in first, and cover the drain only if you're trained and can do it without stepping in it. Bigger releases are handled by a trained response team under a different OSHA standard, not by you with a mop.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
         }
       }
@@ -1357,7 +1384,7 @@
           }
         ],
         "narration": {
-          "script": "Marco didn't need chemistry. He needed three things: read the label before the job, wear what it says, and know the way to the eyewash before he needed it. That's your right to know, and it only works if you use it. Read it. Label it. Never guess. And if something's wrong, say so.",
+          "script": "Marco didn't need chemistry. He needed three things: read the label before the job, wear what it says, and know the way to the eyewash before he needed it. That's your right to know, and it only works if you use it. Read it. Label it. Never guess. And if something's wrong, say so. If someone's about to get hurt, skip the polite version. Say stop.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
         },
         "background": {
@@ -1377,7 +1404,7 @@
         "cards": [
           {
             "id": "fa",
-            "label": "First aid for a splash"
+            "label": "The full first-aid steps to give the medic"
           },
           {
             "id": "pp",
@@ -1433,11 +1460,11 @@
         "kind": "sort_buckets",
         "layout": "label",
         "passMark": 80,
-        "title": "Build the shipping label for Ecolab Industrial Degreaser. Drag each piece to its place on the label. What doesn't belong goes in the tray.",
+        "title": "Build the shipping label for Northgate Industrial Degreaser. Drag each piece to its place on the label. What doesn't belong goes in the tray.",
         "cards": [
           {
             "id": "name",
-            "label": "Ecolab Industrial Degreaser"
+            "label": "Northgate Industrial Degreaser"
           },
           {
             "id": "danger",
@@ -1467,7 +1494,7 @@
           },
           {
             "id": "co",
-            "label": "Ecolab Inc. · 4050 Corporate Dr., #100, Grapevine, Texas 76051 · 1-866-999-7484"
+            "label": "Northgate Chemical Co. · 100 Example Way, Springfield, IL 62701 · (312) 555-0100"
           },
           {
             "id": "caution",
@@ -2296,6 +2323,11 @@
             "imageUrl": "picture:ghs_excl"
           },
           {
+            "id": "corr",
+            "label": "Corrosion",
+            "imageUrl": "picture:ghs_corr"
+          },
+          {
             "id": "env",
             "label": "Environment",
             "imageUrl": "picture:ghs_env"
@@ -2310,7 +2342,7 @@
           {
             "id": "body",
             "label": "Harms your body: follow the label and SDS for PPE",
-            "correctCardIds": ["skull", "health", "excl"]
+            "correctCardIds": ["skull", "health", "excl", "corr"]
           },
           {
             "id": "envr",
@@ -2417,13 +2449,13 @@
         "scenarios": [
           {
             "id": "frost",
-            "prompt": "On a warm afternoon you see frost building up on a fitting of a gas line.",
+            "prompt": "On a warm afternoon you see frost building on one fitting of the cylinder manifold, where there's never been frost before.",
             "choices": [
               {
                 "id": "a",
                 "text": "It's normal for gas lines.",
                 "isCorrect": false,
-                "feedback": "Frost on a warm day means gas is escaping and chilling the fitting."
+                "feedback": "Frost where there normally isn't any can mean gas escaping and chilling the fitting. Treat it as a leak."
               },
               {
                 "id": "b",
@@ -2555,7 +2587,7 @@
             "x": 36,
             "y": 17,
             "defect": true,
-            "finding": "Frost on a fitting in a warm room means gas is escaping. Nitrogen has no smell. Don't go in: warn others and report it."
+            "finding": "Frost on a fitting in a warm room can mean gas is escaping. Nitrogen has no smell. Don't go in: warn others and report it."
           },
           {
             "id": "chains",
@@ -2706,8 +2738,8 @@
         "passMark": 75,
         "title": "Someone needs an answer from this SDS. Tap the section that has it.",
         "document": {
-          "title": "SAFETY DATA SHEET: Ecolab Industrial Degreaser",
-          "subtitle": "Ecolab Inc. · Issued 04/16/2026 · Shortened for training. Use your site's current copy.",
+          "title": "SAFETY DATA SHEET: Northgate Industrial Degreaser",
+          "subtitle": "Training SDS based on a real industrial degreaser, shortened. Use your site's current copy.",
           "sections": [
             {
               "id": "s1",
@@ -2715,8 +2747,8 @@
               "title": "Product and company identification",
               "lines": [
                 "Product name: INDUSTRIAL DEGREASER. Recommended use: degreaser. Reserved for industrial and professional use.",
-                "Company: Ecolab Inc., 4050 Corporate Dr., #100, Grapevine, Texas 76051. 1-866-999-7484.",
-                "Emergency health information: 1-866-897-8061 (US/Canada).",
+                "Company: Northgate Chemical Co., 100 Example Way, Springfield, IL 62701. (312) 555-0100.",
+                "Emergency health information: (312) 555-0199 (24 hours).",
                 "Issuing date: 04/16/2026."
               ]
             },
@@ -3217,7 +3249,7 @@
                 "id": "s1",
                 "text": "Section 1",
                 "isCorrect": true,
-                "feedback": "Section 1 lists the emergency health information line: 1-866-897-8061."
+                "feedback": "Section 1 lists the maker's emergency number. For the products at your site, it's on each SDS at {{site.sds_location}}."
               },
               {
                 "id": "s2",
@@ -3567,11 +3599,11 @@
         "kind": "sort_buckets",
         "layout": "label",
         "passMark": 80,
-        "title": "You poured Ecolab Industrial Degreaser into a spray bottle for second shift. Build its workplace label.",
+        "title": "You poured Northgate Industrial Degreaser into a spray bottle for second shift. Build its workplace label.",
         "cards": [
           {
             "id": "name",
-            "label": "Ecolab Industrial Degreaser"
+            "label": "Northgate Industrial Degreaser"
           },
           {
             "id": "corr",
@@ -3653,7 +3685,8 @@
                 "outcome": "A sharp sting in his nose and throat. Smell tells you nothing about how strong it is.",
                 "feedback": "Never sniff a chemical to identify it. Read the label."
               }
-            ]
+            ],
+            "audioUrl": "picture:story_b1_ray"
           },
           {
             "id": "b2",
@@ -3682,7 +3715,8 @@
                 "outcome": "A splash runs down his forehead and in around the side of the lens.",
                 "feedback": "Safety glasses have gaps. A corrosive needs splash goggles, and this label adds a face shield."
               }
-            ]
+            ],
+            "audioUrl": "picture:story_b2_ray"
           },
           {
             "id": "b3",
@@ -3711,7 +3745,8 @@
                 "outcome": "The binder is good to know, but in a splash the eyewash is what saves the eye.",
                 "feedback": "Eyewash first. The SDS comes after someone is flushing."
               }
-            ]
+            ],
+            "audioUrl": "picture:story_b3_ray"
           },
           {
             "id": "b4",
@@ -3740,7 +3775,9 @@
                 "outcome": "Second shift reads 'Industrial Degreaser, causes severe skin and eye burns' and grabs goggles and gloves.",
                 "feedback": "Right. Someone else will use it, so it gets a workplace label."
               }
-            ]
+            ],
+            "audioUrl": "picture:story_b4_ray",
+            "practice": "Label the spray bottle, in Lesson 5."
           },
           {
             "id": "b5",
@@ -3769,7 +3806,9 @@
                 "outcome": "Wiping grinds the chemical in. Her eye is still burning.",
                 "feedback": "Never wipe or rub. Only the eyewash flushes it out."
               }
-            ]
+            ],
+            "audioUrl": "picture:story_b5_ray",
+            "practice": "Eyewash Drill (3D), in Lesson 7."
           },
           {
             "id": "b6",
@@ -3798,7 +3837,9 @@
                 "outcome": "It reaches the drain overnight, and someone slips in it at 6 a.m.",
                 "feedback": "A spill doesn't wait for the next shift. Call it in now."
               }
-            ]
+            ],
+            "audioUrl": "picture:story_b6_ray",
+            "practice": "Spill Bay 1 (3D), in Lesson 7."
           }
         ]
       }
@@ -3875,7 +3916,7 @@
         "id": "f03",
         "objective": "HAZCOM.2",
         "type": "mcq",
-        "prompt": "A jug on the shelf says CAUTION and nothing else you recognize. What's your next step?",
+        "prompt": "A jug of hand-soap concentrate says CAUTION under its product name. What's your next step?",
         "points": 1,
         "options": [
           {
@@ -3884,7 +3925,7 @@
           },
           {
             "id": "b",
-            "text": "Check the SDS: it's probably an old or consumer label",
+            "text": "Look up its SDS by the product name; it's probably an old or consumer label",
             "isCorrect": true
           },
           {
@@ -4013,7 +4054,7 @@
           },
           {
             "id": "c",
-            "text": "Call for help and Poison Control, then check SDS section 4",
+            "text": "Call for help (911 if they're struggling), then Poison Control with SDS section 4",
             "isCorrect": true
           },
           {
@@ -4023,8 +4064,8 @@
         ],
         "answerKey": [],
         "feedback": {
-          "correct": "Don't induce vomiting unless section 4 or Poison Control (1-800-222-1222) says to.",
-          "incorrect": "Don't induce vomiting unless section 4 or Poison Control (1-800-222-1222) says to."
+          "correct": "Call 911 if they're hard to wake, struggling to breathe or seizing. Don't induce vomiting unless section 4 or Poison Control (1-800-222-1222) says to.",
+          "incorrect": "Call 911 if they're hard to wake, struggling to breathe or seizing. Don't induce vomiting unless section 4 or Poison Control (1-800-222-1222) says to."
         }
       },
       {
@@ -4471,7 +4512,7 @@
         "id": "n07",
         "objective": "HAZCOM.6",
         "type": "mcq",
-        "prompt": "You're spraying degreaser inside a tank and start to cough. What do you do first?",
+        "prompt": "You're spraying degreaser in the parts-washer booth and start to cough. What do you do first?",
         "points": 1,
         "options": [
           {
@@ -4489,7 +4530,7 @@
           },
           {
             "id": "d",
-            "text": "Open the tank drain to let it air out"
+            "text": "Turn the booth fan off so the mist settles"
           }
         ],
         "answerKey": [],
@@ -4623,6 +4664,17 @@
           "minutes": 4,
           "tags": ["HAZCOM.2"],
           "xp": 25
+        },
+        {
+          "type": "unity",
+          "title": "Label Check (3D)",
+          "run": "hazcom_right_to_know.labelcheck",
+          "key": "forge-games/hazcom_right_to_know.labelcheck",
+          "scenario": "games/labelcheck.game.json",
+          "view": "games/labelcheck.view.json",
+          "minutes": 5,
+          "xp": 50,
+          "tags": ["HAZCOM.2"]
         },
         {
           "type": "game",
@@ -4821,6 +4873,17 @@
           "tags": ["HAZCOM.7"]
         },
         {
+          "type": "unity",
+          "title": "Eyewash Drill (3D)",
+          "run": "hazcom_right_to_know.eyewash",
+          "key": "forge-games/hazcom_right_to_know.eyewash",
+          "scenario": "games/eyewash.game.json",
+          "view": "games/eyewash.view.json",
+          "minutes": 5,
+          "xp": 50,
+          "tags": ["HAZCOM.7"]
+        },
+        {
           "type": "game",
           "title": "Spill calls",
           "game": "spill",
@@ -4836,6 +4899,17 @@
           "scenario": "games/storeroom.game.json",
           "view": "games/storeroom.view.json",
           "minutes": 7,
+          "xp": 50,
+          "tags": ["HAZCOM.7"]
+        },
+        {
+          "type": "unity",
+          "title": "Spill Bay 1 (3D)",
+          "run": "hazcom_right_to_know.spillbay",
+          "key": "forge-games/hazcom_right_to_know.spillbay",
+          "scenario": "games/spillbay.game.json",
+          "view": "games/spillbay.view.json",
+          "minutes": 6,
           "xp": 50,
           "tags": ["HAZCOM.7"]
         }
@@ -4879,8 +4953,87 @@
           "minutes": 10,
           "tags": ["HAZCOM"],
           "xp": 50
+        },
+        {
+          "type": "signoff",
+          "title": "Supervisor floor check",
+          "minutes": 15,
+          "tags": ["HAZCOM.9", "29 CFR 1910.1200(h)(3)"],
+          "xp": 50,
+          "keyPoints": [
+            {
+              "title": "Finds the SDS for three chemicals used in this area",
+              "body": "Shows where the sheets are kept and opens each one. Write the three names in the note."
+            },
+            {
+              "title": "Explains one real container label",
+              "body": "The signal word, one pictogram and one precautionary statement, in their own words."
+            },
+            {
+              "title": "Walks to the nearest eyewash and says how to use it",
+              "body": "Push the paddle, hold the eyelids open, flush for at least 15 minutes (or longer if the SDS says so), then get checked."
+            },
+            {
+              "title": "Walks to the spill kit and says when to use it and when to leave",
+              "body": "Only spills they are trained and allowed to clean up here. Unknown, fuming, big, or anyone hurt: leave, warn others, report. Near a drain: call it in, and cover the drain only if trained and it's safe."
+            },
+            {
+              "title": "Names one way a release would be noticed in this area",
+              "body": "A smell, a sound, a puddle, a cloud, a symptom."
+            },
+            {
+              "title": "Says who to ask about a chemical",
+              "body": "The program contact or supervisor for this area."
+            }
+          ]
         }
       ]
+    }
+  ],
+  "validForMonths": 12,
+  "alsoCompletes": ["Forge Manufacturing · Lesson 6: Hazard Communication"],
+  "followUps": [
+    {
+      "course": "Hazard Communication: California",
+      "whenState": "CA"
+    }
+  ],
+  "objectives": [
+    {
+      "tag": "HAZCOM.1",
+      "text": "When handed a product you have not used, ask for its SDS and a briefing before using it."
+    },
+    {
+      "tag": "HAZCOM.2",
+      "text": "Given a container label, name its signal word, one hazard and one precaution, and refuse a container whose label is missing, unreadable or wrong."
+    },
+    {
+      "tag": "HAZCOM.3",
+      "text": "Given a pictogram, choose the precaution it calls for; given a gas or dust situation, name the hazard that has no pictogram."
+    },
+    {
+      "tag": "HAZCOM.4",
+      "text": "Given an SDS and a question (first aid, spill PPE, normal-use PPE, what it reacts with), find the section that answers it."
+    },
+    {
+      "tag": "HAZCOM.5",
+      "text": "Decide whether a filled container needs a workplace label, and read a 4 on an NFPA or HMIS rating as the most severe."
+    },
+    {
+      "tag": "HAZCOM.6",
+      "text": "Given a sign of a release (a fading smell, frost, a hiss, coworker symptoms, an alarm), leave, warn and report instead of investigating."
+    },
+    {
+      "tag": "HAZCOM.7",
+      "text": "Choose the glove and eye protection an SDS names, do the eyewash steps in order, and decide whether a spill is yours to clean up."
+    },
+    {
+      "tag": "HAZCOM.8",
+      "text": "Given a very small container with a short label, find the full label and keep it."
+    },
+    {
+      "tag": "HAZCOM.9",
+      "text": "In your own area, find the SDS for three chemicals you use, read one label aloud, and walk to the eyewash and spill kit."
     }
   ]
 }

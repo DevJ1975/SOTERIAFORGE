@@ -20,6 +20,12 @@ namespace SoteriaForge.Games
         [Tooltip("Half the spot's size, so a close-up frames all of it.")]
         public float Radius = 0.3f;
 
+        [Tooltip("Close-up distance in meters; 0 uses the default (0.9 m or more for big spots). Label Check sets about 0.35 m so a bottle label is readable.")]
+        public float Close = 0f;
+
+        [Tooltip("Turn the close-up this many degrees around the spot (about y) from the line to the stand. Guard Check sets it so a grinder's work rest gap is seen from the side, where the gap shows.")]
+        public float Angle = 0f;
+
         /// <summary>
         /// The close-up: from the spot, 0.9 m back toward its stand (on the level) and a
         /// little up, looking at the middle. Far enough to read a label, near enough
@@ -30,7 +36,8 @@ namespace SoteriaForge.Games
             var back = standPosition - Center;
             back.y = 0f;
             if (back.sqrMagnitude < 0.0001f) back = Vector3.back;
-            var distance = Mathf.Max(0.9f, Radius * 2.4f);
+            if (Angle != 0f) back = Quaternion.Euler(0f, Angle, 0f) * back;
+            var distance = Close > 0f ? Close : Mathf.Max(0.9f, Radius * 2.4f);
             var eye = Center + back.normalized * distance + Vector3.up * 0.15f;
             return new Pose(eye, Quaternion.LookRotation(Center - eye, Vector3.up));
         }

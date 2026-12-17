@@ -52,7 +52,7 @@ from webauthn.helpers.structs import (
 from apps.audit.models import record
 from apps.tenants import rls
 
-from .auth_views import TokenResponseSerializer, _Public, _signed_in
+from .auth_views import TokenResponseSerializer, _Public, _signed_in, _tenant_closed
 from .authentication import TENANT_HEADER
 from .models import Member, Passkey, PasskeyChallenge
 from .permissions import IsActiveMember
@@ -317,7 +317,11 @@ def verify_sign_in(
         if not tenant_id and member.tenant_id is not None and not any_tenant:
             # The platform console (no tenant) only signs in platform admins.
             return None, "wrong_tenant"
-        if member.status == Member.Status.DEACTIVATED or member.access_expired:
+        if (
+            member.status == Member.Status.DEACTIVATED
+            or member.access_expired
+            or _tenant_closed(member)
+        ):
             return None, "inactive"
         passkey.sign_count = verified.new_sign_count
         passkey.backed_up = verified.credential_backed_up
@@ -486,7 +490,36 @@ class PasskeyRegisterView(_Self):
                 name=passkey.name,
                 synced=passkey.backed_up,
             )
+            _tell_owner(member, passkey.name, added=True)
         return Response(_summary(passkey), status=status.HTTP_201_CREATED)
+
+
+def _tell_owner(member, device: str, *, added: bool) -> None:
+    """Security notice to the account's own address, after the commit.
+
+    A new way to sign in is exactly what someone with a stolen password would add, so
+    the owner hears about every add and remove (urgent: it skips the hourly reserve).
+    """
+    if not member.email:
+        return
+    from apps.accounts.emails import _base_url
+    from apps.mailer import content, outbox
+    from apps.mailer.i18n import lang_for
+
+    message = content.passkey_changed(
+        member.label, device, added, _base_url(member) + "/", lang=lang_for(member)
+    )
+    kind = "passkey_added" if added else "passkey_removed"
+
+    def go() -> None:
+        try:
+            outbox.send(
+                kind, member.email, message, tenant=member.tenant, member=member, urgent=True
+            )
+        except Exception:  # noqa: BLE001 - the passkey change itself already happened
+            log.warning("passkey notice not queued", exc_info=True)
+
+    transaction.on_commit(go)
 
 
 class PasskeyDetailView(_Self):
@@ -529,5 +562,6 @@ class PasskeyDetailView(_Self):
                 target=passkey,
                 name=passkey.name,
             )
+            _tell_owner(member, passkey.name, added=False)
             passkey.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)

@@ -1,0 +1,406 @@
+{
+  "lesson": "Hospitality Safety: Housekeeping and Laundry",
+  "status": "draft for Jay's review",
+  "items": [
+    {
+      "id": "hk01",
+      "objective": "HK.1",
+      "type": "mcq",
+      "prompt": "Which way should a room attendant make the far side of a king bed?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Reach across from the near side"
+        },
+        {
+          "id": "b",
+          "text": "Kneel on the mattress and stretch over it"
+        },
+        {
+          "id": "c",
+          "text": "Walk around and make it from that side",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Skip the far side tuck when rooms run late"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Walk around so your back stays straight.",
+        "incorrect": "Reaching across saves steps, but it twists your back with the load at arm's length."
+      }
+    },
+    {
+      "id": "hk02",
+      "objective": "HK.1",
+      "type": "mcq",
+      "prompt": "Which tool cuts the strain of cleaning a shower floor?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A small hand sponge and a kneeling pad",
+          "image": {
+            "src": "picture:q_sponge",
+            "alt": "A small yellow hand sponge."
+          }
+        },
+        {
+          "id": "b",
+          "text": "A spray bottle",
+          "image": {
+            "src": "picture:prod_water",
+            "alt": "A spray bottle."
+          }
+        },
+        {
+          "id": "c",
+          "text": "A bucket of hot water",
+          "image": {
+            "src": "picture:q_bucket",
+            "alt": "A bucket of hot water."
+          }
+        },
+        {
+          "id": "d",
+          "text": "A long-handled scrubber",
+          "isCorrect": true,
+          "image": {
+            "src": "picture:long_handle",
+            "alt": "A long-handled scrubber."
+          }
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Long handles cut the bending and reaching.",
+        "incorrect": "A sponge works, but it puts you on your knees. The long handle does the reaching."
+      }
+    },
+    {
+      "id": "hk03",
+      "objective": "HK.1",
+      "type": "mcq",
+      "prompt": "Why switch between beds and bathrooms instead of doing all the beds first?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Guests like it better"
+        },
+        {
+          "id": "b",
+          "text": "It is required by the cleaning chemicals' labels"
+        },
+        {
+          "id": "c",
+          "text": "So the cart stays balanced and easier to steer"
+        },
+        {
+          "id": "d",
+          "text": "Different tasks give tired muscles a rest",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Switching tasks rests the muscles you just used.",
+        "incorrect": "A balanced cart helps, but the reason is your body: same motion over and over is what injures."
+      }
+    },
+    {
+      "id": "hk04",
+      "objective": "HK.2",
+      "type": "mcq",
+      "prompt": "How should a housekeeping cart be loaded?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Heaviest items on top so they're easy to reach"
+        },
+        {
+          "id": "b",
+          "text": "Heavy items low, nothing above eye line",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Piled as high as it goes to save trips back"
+        },
+        {
+          "id": "d",
+          "text": "Linen on top, chemicals hanging off the side rail"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Heavy low keeps it stable and keeps you seeing where you're going.",
+        "incorrect": "Easy reach is tempting, but heavy items up top make the cart tip and block your view."
+      }
+    },
+    {
+      "id": "hk05",
+      "objective": "HK.2",
+      "type": "mcq",
+      "prompt": "The linen bag is full. What next?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Push the linen down with your hands"
+        },
+        {
+          "id": "b",
+          "text": "Stand on the bag to pack it down"
+        },
+        {
+          "id": "c",
+          "text": "Tie it off and start a new bag",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Keep adding and carry the overflow under one arm"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Two light bags, and hands never press linen.",
+        "incorrect": "Packing it saves a trip, but needles and glass hide in linen."
+      },
+      "critical": true
+    },
+    {
+      "id": "hk06",
+      "objective": "HK.2",
+      "type": "mcq",
+      "prompt": "Your cart pulls to one side and is hard to push. What do you do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Pull it instead of pushing"
+        },
+        {
+          "id": "b",
+          "text": "Unload half and make two trips all week long"
+        },
+        {
+          "id": "c",
+          "text": "Report the wheel and swap carts if you can",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Put up with it, it'll loosen up"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Report it. A bad wheel doubles the force every push.",
+        "incorrect": "Unloading helps a bit, but the wheel is the problem. Get it fixed."
+      }
+    },
+    {
+      "id": "hk07",
+      "objective": "HK.3",
+      "type": "mcq",
+      "prompt": "A towel is wrapped around a moving dryer drum seal. What's safe?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Grab it while the drum turns slowly"
+        },
+        {
+          "id": "b",
+          "text": "Open the door a little and pull it free"
+        },
+        {
+          "id": "c",
+          "text": "Use a broom handle to hook it out while it spins"
+        },
+        {
+          "id": "d",
+          "text": "Stop the dryer and wait until it fully stops",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Fully stopped before any reach.",
+        "incorrect": "Slow drums still catch hands and sleeves. Stop it first."
+      },
+      "critical": true
+    },
+    {
+      "id": "hk08",
+      "objective": "HK.3",
+      "type": "mcq",
+      "prompt": "The ironer jams. Who clears it?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "The person trained to lock it out",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Whoever is closest"
+        },
+        {
+          "id": "c",
+          "text": "The fastest worker on the line, to keep it moving"
+        },
+        {
+          "id": "d",
+          "text": "Anyone, as long as it's on low speed"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Jams get cleared by someone trained, with the ironer locked out. [29 CFR 1910.147]",
+        "incorrect": "Being closest feels efficient, but ironers cause amputations. Locked out, trained person. [29 CFR 1910.147]"
+      },
+      "critical": true,
+      "image": {
+        "src": "picture:laundry",
+        "alt": "A flatwork ironer in a hotel laundry."
+      }
+    },
+    {
+      "id": "hk09",
+      "objective": "HK.3",
+      "type": "mcq",
+      "prompt": "Why do dryer lint traps get cleaned on schedule?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "So towels come out softer"
+        },
+        {
+          "id": "b",
+          "text": "Built-up lint can catch fire",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Guests can see the lint in the room"
+        },
+        {
+          "id": "d",
+          "text": "It makes the dryer run quieter for the night shift"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Lint is fuel. Clean traps prevent laundry fires.",
+        "incorrect": "Soft towels are a bonus. The reason is fire."
+      }
+    },
+    {
+      "id": "hk10",
+      "objective": "HK.4",
+      "type": "mcq",
+      "prompt": "You're changing a laundry detergent drum. The label shows the corrosion picture. What do you wear?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Goggles and chemical gloves",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Nothing, since it goes straight into the machine"
+        },
+        {
+          "id": "c",
+          "text": "Just gloves, because the drum is closed"
+        },
+        {
+          "id": "d",
+          "text": "A paper dust mask"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Corrosion: goggles and gloves, even for a closed swap.",
+        "incorrect": "The drum is closed most of the time, but the swap is when splashes happen."
+      },
+      "critical": true,
+      "image": {
+        "src": "picture:laundry_chem",
+        "alt": "A laundry worker changing a detergent drum on a dosing system."
+      }
+    },
+    {
+      "id": "hk11",
+      "objective": "HK.4",
+      "type": "mcq",
+      "prompt": "Detergent splashes on a laundry worker's arm and it starts to burn. What first?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Rinse with lots of water, then report it",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Wipe it with a dry towel"
+        },
+        {
+          "id": "c",
+          "text": "Finish the load and then wash at break"
+        },
+        {
+          "id": "d",
+          "text": "Put lotion on it to stop the sting and keep going"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Rinse with plenty of water right away, then report it.",
+        "incorrect": "Wiping removes some, but the chemical keeps burning. Water, lots of it."
+      }
+    },
+    {
+      "id": "hk12",
+      "objective": "HK.4",
+      "type": "mcq",
+      "prompt": "A coworker fills a spray bottle from the dilution station and hands it to you. It has no label yet.",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Use it, since you watched her fill it"
+        },
+        {
+          "id": "b",
+          "text": "Label it before it goes on your cart",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Write your initials on it so people know it's yours"
+        },
+        {
+          "id": "d",
+          "text": "Smell it once to make sure it's the right one"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Every bottle is labeled before it leaves the closet.",
+        "incorrect": "You know what's in it today, but the next person won't. Label it before it goes on the cart."
+      }
+    }
+  ]
+}

@@ -33,12 +33,20 @@ const ASSET_REF = /^asset:([0-9a-f-]{36})$/i;
   imports: [GamePlayerComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
+    <!-- data-report-*: which game this is, for the Report a problem button. -->
+    <span
+      hidden
+      data-report-ctx
+      [attr.data-report-game-id]="gameId()"
+      [attr.data-report-game-title]="gameTitle()"
+    ></span>
     @if (config(); as c) {
       @for (run of [round()]; track run) {
         <assurance-game-player
           [config]="c"
           [imageUrl]="imageUrl()"
           [cardImages]="cardImages()"
+          [clipUrl]="clipUrl()"
           [grader]="grader"
           (completed)="finish($event)"
         />
@@ -93,6 +101,8 @@ export class GameLessonComponent {
   /** The lesson's `assetRef`: the id of its game. */
   readonly gameId = input.required<string>();
   readonly completed = output<ApiCompletion>();
+  /** The game's name, sent with a problem report so support knows which activity. */
+  protected readonly gameTitle = signal<string | null>(null);
 
   private readonly api = inject(LearningApi);
 
@@ -100,6 +110,8 @@ export class GameLessonComponent {
   protected readonly imageUrl = signal<string | null>(null);
   /** Picture cards on a sort board: card id -> resolved picture URL. */
   protected readonly cardImages = signal<Record<string, string>>({});
+  /** The game's recorded read-aloud clip, resolved to a playable link. */
+  protected readonly clipUrl = signal<string | null>(null);
   protected readonly error = signal<string | null>(null);
   protected readonly result = signal<GameResult | null>(null);
   protected readonly saveError = signal<string | null>(null);
@@ -129,6 +141,7 @@ export class GameLessonComponent {
     this.config.set(null);
     this.imageUrl.set(null);
     this.cardImages.set({});
+    this.clipUrl.set(null);
     this.error.set(null);
     this.result.set(null);
     this.saveError.set(null);
@@ -141,6 +154,7 @@ export class GameLessonComponent {
     try {
       const game = await this.api.game(gameId);
       if (gameId !== this.gameId()) return;
+      this.gameTitle.set(game.title);
       const config = game.config as unknown as CardGameConfig;
       if (!config || typeof config.kind !== 'string') {
         this.error.set('This activity is not set up yet.');
@@ -152,6 +166,7 @@ export class GameLessonComponent {
       }
       this.config.set(config);
       void this.loadCardPictures(gameId, config);
+      void this.loadClip(gameId, config.audioUrl);
     } catch (e) {
       this.error.set(
         e instanceof HttpErrorResponse && e.status === 404
@@ -178,6 +193,21 @@ export class GameLessonComponent {
     );
     if (gameId !== this.gameId()) return;
     this.cardImages.set(Object.fromEntries(pictures.filter((p) => p !== null)));
+  }
+
+  /** The read-aloud clip; without it the Listen button uses the device's voice. */
+  private async loadClip(gameId: string, ref: string | undefined): Promise<void> {
+    if (!ref) return;
+    let url: string | null = ref.startsWith('https://') ? ref : null;
+    const asset = ASSET_REF.exec(ref);
+    if (asset) {
+      try {
+        url = (await this.api.assetUrl(asset[1])).url;
+      } catch {
+        url = null;
+      }
+    }
+    if (gameId === this.gameId()) this.clipUrl.set(url);
   }
 
   protected finish(result: GameResult): void {
@@ -227,12 +257,23 @@ function pictureRefs(config: CardGameConfig): Array<readonly [string, string]> {
   const add = (id: string, ref: string | undefined) => {
     if (ref) refs.push([id, ref] as const);
   };
-  if (config.kind === 'sort_buckets') config.cards.forEach((c) => add(c.id, c.imageUrl));
+  if (config.kind === 'sort_buckets') {
+    config.cards.forEach((c) => add(c.id, c.imageUrl));
+    // Boxes can carry pictures too; their ids share a map with the cards, so prefix them.
+    config.buckets.forEach((b) => add(`bucket:${b.id}`, b.imageUrl));
+  }
   if (config.kind === 'match_pairs')
     config.pairs.forEach((p) => {
       add(p.question.id, p.question.imageUrl);
       add(p.answer.id, p.answer.imageUrl);
     });
-  if (config.kind === 'scenario_cards') config.scenarios.forEach((s) => add(s.id, s.imageUrl));
+  if (config.kind === 'scenario_cards')
+    config.scenarios.forEach((s) => {
+      add(s.id, s.imageUrl);
+      // A story beat's narration rides in the same map, keyed apart from its picture.
+      add(`audio:${s.id}`, s.audioUrl);
+      // Each choice's coaching clip, keyed by beat and choice.
+      s.choices.forEach((c) => add(`audio:${s.id}:${c.id}`, c.audioUrl));
+    });
   return refs;
 }

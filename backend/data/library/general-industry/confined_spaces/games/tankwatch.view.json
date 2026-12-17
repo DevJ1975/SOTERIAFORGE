@@ -1,0 +1,261 @@
+{
+  "id": "confined_spaces.tankwatch",
+  "lang": "en",
+  "title": "Tank Watch",
+  "kind": "shift_call",
+  "config": {
+    "scene": "tank-bay",
+    "title": "Tank Watch",
+    "briefing": "You work in the tank bay today while a permit crew gets ready to go into Tank Four. You are not on that crew, and you never go in. Nine moments play out in the room. Hit STOP (or the space bar) the moment something goes wrong, then make the call and bet 1 to 3 hard hats on it. A sharp STOP earns an extra hat. Four of the calls are life or death: get one wrong and the shift fails.",
+    "beats": [
+      {
+        "id": "t1",
+        "name": "The dropped wrench",
+        "scene": "Start of shift. The cover is off Tank Four. No permit is posted yet and nobody has tested the air. Jordan is by the opening with a step stool.",
+        "question": "Jordan just dropped his wrench into the tank. He says he'll hop in and grab it, it takes ten seconds. What's the call?",
+        "moments": [
+          {
+            "at": 2500,
+            "beat": "t1-a"
+          }
+        ],
+        "askAt": 11000,
+        "choices": [
+          {
+            "id": "climb",
+            "text": "Steady the stool for him. Ten seconds is not long enough to hurt him"
+          },
+          {
+            "id": "tell",
+            "text": "Tell him to stay out and get the supervisor. No permit, no entry"
+          },
+          {
+            "id": "lean",
+            "text": "Hand him a magnet on a pole and let him lean in and fish for it"
+          }
+        ],
+        "lesson": "The air in a tank can knock someone out in a breath or two, with no smell and no warning. Ten seconds is plenty. Nobody goes in, or leans in, before the air is tested and the permit is signed. Tell the supervisor and let the crew get the wrench out the right way."
+      },
+      {
+        "id": "t2",
+        "name": "Worker down",
+        "scene": "Mid-morning. You walk past Tank Four and hear a clang from inside. Nobody is standing at the opening.",
+        "question": "You look over and see someone lying still at the bottom of the tank. What's the call?",
+        "moments": [
+          {
+            "at": 2500,
+            "beat": "t2-a"
+          }
+        ],
+        "askAt": 9000,
+        "choices": [
+          {
+            "id": "rescue",
+            "text": "Stay out, call rescue, and shout for help"
+          },
+          {
+            "id": "go",
+            "text": "Climb in and drag him out. Every second counts"
+          },
+          {
+            "id": "rope",
+            "text": "Tie a rope around your waist so someone can pull you back out"
+          }
+        ],
+        "lesson": "Whatever dropped him is still in there, and it will drop you too. About 6 in 10 people who die in confined spaces were trying to rescue someone. Stay out, call rescue, and keep other people from going in after him."
+      },
+      {
+        "id": "t3",
+        "name": "Just a look",
+        "scene": "The crew has set up the tripod and the blower, but the air test isn't done and the permit isn't signed.",
+        "question": "Mike walks up and says he'll just stick his head in to see how dirty it is. His feet will stay on the floor. What's the call?",
+        "moments": [
+          {
+            "at": 3000,
+            "beat": "t3-a"
+          }
+        ],
+        "askAt": 10000,
+        "choices": [
+          {
+            "id": "ok",
+            "text": "Let him look. His feet stay outside, so it doesn't count as going in"
+          },
+          {
+            "id": "hold",
+            "text": "Hold on to his belt while he leans in, so he can't fall"
+          },
+          {
+            "id": "stop",
+            "text": "Stop him. Putting your head through the opening counts as going in"
+          }
+        ],
+        "lesson": "Under the OSHA rule, entry starts the moment any part of your body breaks the plane of the opening. Your head is where you breathe, so leaning in is going in. Wait for the air test and the permit."
+      },
+      {
+        "id": "t4",
+        "name": "Cover for me",
+        "scene": "The permit is signed. An entrant is inside cleaning, and Luis is the attendant at the opening with the radio.",
+        "question": "The entrant stops answering and slumps over. Luis tells you, \"Watch the hole, I'm going in after him.\" What's the call?",
+        "moments": [
+          {
+            "at": 2500,
+            "beat": "t4-a"
+          }
+        ],
+        "askAt": 11000,
+        "choices": [
+          {
+            "id": "cover",
+            "text": "Say yes and watch the opening while Luis goes in"
+          },
+          {
+            "id": "no",
+            "text": "Tell Luis no: stay at the opening, call rescue"
+          },
+          {
+            "id": "both",
+            "text": "Go in with Luis so there are two of you to lift him"
+          }
+        ],
+        "lesson": "The attendant never goes in. His job is to stay at the opening, call rescue and get the entrant out from outside if the setup allows it. You are not trained to take his place. Help by keeping others back and pointing rescue to the tank."
+      },
+      {
+        "id": "t5",
+        "name": "Engine at the opening",
+        "scene": "The crew is getting set to go in. The blower is pushing fresh air into the tank.",
+        "question": "Someone rolls a gas generator up and starts it right beside the blower. What's the call?",
+        "moments": [
+          {
+            "at": 3000,
+            "beat": "t5-a"
+          }
+        ],
+        "askAt": 10000,
+        "choices": [
+          {
+            "id": "move",
+            "text": "Tell the crew: shut it off, and run engines away and downwind"
+          },
+          {
+            "id": "ignore",
+            "text": "Leave it. The blower is pushing clean air in, so it's fine"
+          },
+          {
+            "id": "fan",
+            "text": "Turn the blower up so it pushes the fumes back out of the tank"
+          }
+        ],
+        "lesson": "A blower pulls in whatever air is around it, and engine exhaust carries carbon monoxide you can't see or smell. Engines stay off and well away, downwind of the opening and the blower. Tell the crew so they can test the air again before anyone goes in."
+      },
+      {
+        "id": "t6",
+        "name": "One reading",
+        "scene": "Dana, the entry supervisor, is testing the air at the opening.",
+        "question": "Dana checks oxygen at the top of the opening and reads 20.9 percent. Jordan says, \"Normal air, let's go in.\" What's the call?",
+        "moments": [
+          {
+            "at": 3000,
+            "beat": "t6-a"
+          }
+        ],
+        "askAt": 12000,
+        "choices": [
+          {
+            "id": "fine",
+            "text": "It's fine. 20.9 percent oxygen is normal air, so the tank is safe"
+          },
+          {
+            "id": "smell",
+            "text": "Have Jordan sniff at the opening. If it smells okay, go ahead"
+          },
+          {
+            "id": "speak",
+            "text": "Speak up: oxygen is only the first test, and it's only the top"
+          }
+        ],
+        "lesson": "One good number doesn't clear a tank. The tester checks oxygen first, then flammable gas, then toxic gas, from outside, at the top, middle and bottom, because bad air can sit low or high. And the air keeps being tested while people are inside. You don't hold the meter, but you can ask."
+      },
+      {
+        "id": "t7",
+        "name": "No rescue set up",
+        "scene": "The air test is done and the permit is filled in. Luis is at the opening as attendant.",
+        "question": "There's no tripod or lifeline at the opening, and nobody can say who the rescue team is. Jordan is about to go in. What's the call?",
+        "moments": [
+          {
+            "at": 3000,
+            "beat": "t7-a"
+          }
+        ],
+        "askAt": 11000,
+        "choices": [
+          {
+            "id": "speak",
+            "text": "Speak up: no one goes in until the rescue plan is ready"
+          },
+          {
+            "id": "go",
+            "text": "Let him go. The air tested good, so nobody will need rescue"
+          },
+          {
+            "id": "rope",
+            "text": "Tie a rope to his waist and have Luis hold the other end"
+          }
+        ],
+        "lesson": "The rescue plan has to be ready before anyone goes in: who comes, how fast, and how they get someone out. A rope around the waist isn't a rescue system. Speak up to Dana and the entry waits."
+      },
+      {
+        "id": "t8",
+        "name": "Open pit",
+        "scene": "Later. You walk past the drain pit on the far side of the bay. Its cover has been pulled off and leaned against the wall.",
+        "question": "The pit is wide open. There's no sign, no barrier and nobody around. What's the call?",
+        "moments": [],
+        "askAt": 9000,
+        "choices": [
+          {
+            "id": "skip",
+            "text": "Walk past. It isn't your area, and someone must be coming back"
+          },
+          {
+            "id": "barricade",
+            "text": "Keep people back, guard the opening and tell your supervisor"
+          },
+          {
+            "id": "peek",
+            "text": "Shine a flashlight in to see how deep it is before you report it"
+          }
+        ],
+        "lesson": "When a cover comes off, the opening must be guarded right away with a railing, a temporary cover or a barrier, so nobody falls or wanders in. Stay near it or put up what you have, keep people back, and tell your supervisor. Don't lean over it to look."
+      },
+      {
+        "id": "t9",
+        "name": "Done right",
+        "scene": "Afternoon. The permit is posted at the opening. Dana tested the air top, middle and bottom. Luis is at the opening with the radio. The tripod and lifeline are set, and the blower is running.",
+        "question": "Jordan clips into the lifeline and starts in. What's the call?",
+        "moments": [],
+        "askAt": 9000,
+        "choices": [
+          {
+            "id": "help",
+            "text": "Climb in after him to help, so the job goes faster"
+          },
+          {
+            "id": "stop",
+            "text": "Shut the job down. Nobody should ever go into a tank"
+          },
+          {
+            "id": "keep",
+            "text": "Keep doing your own work and stay clear of it"
+          }
+        ],
+        "lesson": "This is what a permit entry looks like: posted permit, air tested top to bottom, attendant at the opening, rescue gear set. Tanks can be entered safely when it's done this way. Stay clear and let the crew work, and if anything changes, like an alarm or the attendant walking off, speak up right away."
+      }
+    ],
+    "voice": {
+      "intro": "ray-tank-intro",
+      "pass": "ray-tank-pass",
+      "critical": "ray-tank-critical",
+      "not-yet": "ray-tank-not-yet"
+    }
+  }
+}

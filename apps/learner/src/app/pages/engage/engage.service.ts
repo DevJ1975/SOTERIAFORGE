@@ -15,9 +15,11 @@ import {
 import { firstValueFrom } from 'rxjs';
 import {
   ENGAGE_TOPIC,
+  type SeatRole,
   type SessionPing,
   type VideoProvider,
   parsePing,
+  roleFromMetadata,
 } from './engage-session.model';
 
 export interface Classroom {
@@ -42,10 +44,26 @@ interface JoinCredentials {
   token?: string;
   canScreenShare: boolean;
   sessionId?: string | null;
+  /** The class lobby is holding us: no credentials yet, ask again shortly. */
+  waiting?: boolean;
 }
 
-/** `TrackSource.SCREEN_SHARE` in a participant's published-source grants. */
+/** LiveKit's `TrackSource` numbers in a participant's published-source grants. */
+const CAMERA_SOURCE = 1;
+const MICROPHONE_SOURCE = 2;
 const SCREEN_SHARE_SOURCE = 3;
+
+/** How often a learner in the lobby asks whether the trainer has let them in. */
+export const LOBBY_POLL_MS = 4_000;
+
+/** Waits between lobby asks. A token so tests can step through the lobby at once. */
+export const ENGAGE_LOBBY_WAIT = new InjectionToken<(ms: number) => Promise<void>>(
+  'ENGAGE_LOBBY_WAIT',
+  {
+    providedIn: 'root',
+    factory: () => (ms: number) => new Promise((resolve) => setTimeout(resolve, ms)),
+  },
+);
 
 export const CLASSROOM_ROOM_FACTORY = new InjectionToken<() => Room>('CLASSROOM_ROOM_FACTORY', {
   providedIn: 'root',
@@ -80,8 +98,10 @@ export interface ClassroomTile {
   participantId: string;
   name: string;
   local: boolean;
-  /** May share a screen, which only instructors and admins are granted. */
+  /** A trainer (host or co-host): their tiles come first and carry a badge. */
   staff: boolean;
+  /** The participant's part in the class, from their media-server metadata. */
+  role?: SeatRole | null;
   screen: boolean;
   video?: Track;
   audio?: Track;
@@ -126,6 +146,7 @@ export class EngageService implements OnDestroy {
   private readonly http = inject(HttpClient);
   private readonly base = inject(ASSURANCE_ENV).apiBaseUrl;
   private readonly makeRoom = inject(CLASSROOM_ROOM_FACTORY);
+  private readonly lobbyWait = inject(ENGAGE_LOBBY_WAIT);
   private room?: Room;
   private generation = 0;
   private destroyed = false;
@@ -141,6 +162,15 @@ export class EngageService implements OnDestroy {
   readonly cameraEnabled = signal(false);
   readonly screenShareEnabled = signal(false);
   readonly canScreenShare = signal(false);
+  /**
+   * What the trainer's rules let me publish right now. The media server enforces these
+   * (it refuses a track that is not allowed and stops one whose right is taken away);
+   * the buttons only follow them so nobody presses a control that cannot work.
+   */
+  readonly canUseMicrophone = signal(true);
+  readonly canUseCamera = signal(true);
+  /** The classroom whose lobby we are waiting in, until a trainer admits us. */
+  readonly waitingIn = signal<Classroom | null>(null);
   readonly needsAudioStart = signal(false);
   /** The live session in the joined classroom when the learner joined, if any. */
   readonly sessionId = signal<string | null>(null);
@@ -206,10 +236,20 @@ export class EngageService implements OnDestroy {
       if (globalThis.isSecureContext === false) {
         throw new Error('Open the classroom over HTTPS (or localhost) in Chrome.');
       }
-      const credentials = await firstValueFrom(
-        this.http.post<JoinCredentials>(this.url(`/${classroom.id}/join`), {}),
-      );
+      const ask = () =>
+        firstValueFrom(this.http.post<JoinCredentials>(this.url(`/${classroom.id}/join`), {}));
+      let credentials = await ask();
       if (generation !== this.generation) return;
+      // The lobby: wait here, asking again every few seconds, until a trainer admits us
+      // (credentials arrive) or turns us away (403, shown below). Leaving stops it.
+      while (credentials.waiting) {
+        this.waitingIn.set(classroom);
+        await this.lobbyWait(LOBBY_POLL_MS);
+        if (generation !== this.generation) return;
+        credentials = await ask();
+        if (generation !== this.generation) return;
+      }
+      this.waitingIn.set(null);
       if (credentials.provider === 'zoom') {
         // Joined the Forge classroom; the Zoom meeting itself is joined once a session
         // is live, from the session view.
@@ -340,6 +380,9 @@ export class EngageService implements OnDestroy {
       .on(RoomEvent.LocalTrackUnpublished, refresh)
       .on(RoomEvent.AudioPlaybackStatusChanged, refresh)
       .on(RoomEvent.ConnectionStateChanged, refresh)
+      // The trainer changed someone's rights or role: buttons and badges follow.
+      .on(RoomEvent.ParticipantPermissionsChanged, refresh)
+      .on(RoomEvent.ParticipantMetadataChanged, refresh)
       .on(RoomEvent.ActiveSpeakersChanged, (speakers) => {
         if (this.room === room) this.speakingIds.set(new Set(speakers.map((s) => s.identity)));
       })
@@ -366,16 +409,22 @@ export class EngageService implements OnDestroy {
     for (const participant of participants) {
       const local = participant === room.localParticipant;
       const camera = participant.getTrackPublication(Track.Source.Camera);
-      // Only instructors and admins are granted screen sharing, and grants are visible
-      // to the room, so this marks staff without the server sending a roster.
+      // Forge puts each person's part in the class in their token's metadata, which
+      // the whole room can read, so trainers get their badge without a roster. Tokens
+      // from older servers have none: there only trainers could share a screen, so the
+      // share grant still marks them.
+      const role = roleFromMetadata(participant.metadata);
       const sources = participant.permissions?.canPublishSources ?? [];
-      const staff = local
-        ? this.canScreenShare()
-        : sources.some((source) => Number(source) === SCREEN_SHARE_SOURCE);
+      const staff = role
+        ? role === 'host' || role === 'cohost'
+        : local
+          ? this.canScreenShare()
+          : sources.some((source) => Number(source) === SCREEN_SHARE_SOURCE);
       tiles.push({
         id: participant.identity,
         participantId: participant.identity,
         staff,
+        role,
         screen: false,
         name: `${participant.name || 'Class participant'}${local ? ' (you)' : ''}`,
         local,
@@ -388,6 +437,7 @@ export class EngageService implements OnDestroy {
           id: `${participant.identity}-screen`,
           participantId: participant.identity,
           staff,
+          role,
           screen: true,
           name: `${participant.name || 'Instructor'} - screen`,
           local,
@@ -400,6 +450,14 @@ export class EngageService implements OnDestroy {
     }
     this.tiles.set(tiles);
     this.state.set(room.state);
+    // My own grants, as the media server last set them (missing before connecting).
+    const mine = room.localParticipant.permissions?.canPublishSources;
+    if (mine) {
+      const allowed = new Set(mine.map(Number));
+      this.canUseMicrophone.set(allowed.has(MICROPHONE_SOURCE));
+      this.canUseCamera.set(allowed.has(CAMERA_SOURCE));
+      this.canScreenShare.set(allowed.has(SCREEN_SHARE_SOURCE));
+    }
     this.microphoneEnabled.set(room.localParticipant.isMicrophoneEnabled);
     this.cameraEnabled.set(room.localParticipant.isCameraEnabled);
     this.screenShareEnabled.set(room.localParticipant.isScreenShareEnabled);
@@ -416,6 +474,9 @@ export class EngageService implements OnDestroy {
     this.cameraEnabled.set(false);
     this.screenShareEnabled.set(false);
     this.canScreenShare.set(false);
+    this.canUseMicrophone.set(true);
+    this.canUseCamera.set(true);
+    this.waitingIn.set(null);
     this.needsAudioStart.set(false);
     this.sessionId.set(null);
     this.sessionPing.set(null);

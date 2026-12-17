@@ -1,0 +1,261 @@
+{
+  "id": "confined_spaces.tankwatch",
+  "lang": "es",
+  "title": "Vigilancia del tanque",
+  "kind": "shift_call",
+  "config": {
+    "scene": "tank-bay",
+    "title": "Vigilancia del tanque",
+    "briefing": "Hoy usted trabaja en el área de tanques mientras un equipo con permiso se prepara para entrar al Tanque Cuatro. Usted no es parte de ese equipo y nunca entra. Nueve momentos pasan en el cuarto. Oprima ALTO (o la barra espaciadora) en cuanto algo salga mal, luego tome la decisión y apueste de 1 a 3 cascos. Un ALTO a tiempo gana un casco extra. Cuatro de las decisiones son de vida o muerte: si falla una, el turno no se aprueba.",
+    "beats": [
+      {
+        "id": "t1",
+        "name": "La llave que se cayó",
+        "scene": "Inicio del turno. La tapa del Tanque Cuatro está quitada. Todavía no hay permiso a la vista y nadie ha medido el aire. Jordan está junto a la abertura con un banquito.",
+        "question": "A Jordan se le acaba de caer la llave dentro del tanque. Dice que se mete y la saca, que son diez segundos. ¿Qué decide?",
+        "moments": [
+          {
+            "at": 2500,
+            "beat": "t1-a"
+          }
+        ],
+        "askAt": 11000,
+        "choices": [
+          {
+            "id": "climb",
+            "text": "Detenerle el banquito. Diez segundos no alcanzan para hacerle daño"
+          },
+          {
+            "id": "tell",
+            "text": "Que no entre, y llamar al supervisor. Sin permiso, nadie entra"
+          },
+          {
+            "id": "lean",
+            "text": "Darle un imán con palo para que se asome y la pesque desde arriba"
+          }
+        ],
+        "lesson": "El aire de un tanque puede desmayar a alguien en una o dos respiraciones, sin olor y sin aviso. Diez segundos sobran. Nadie entra, ni se asoma, antes de medir el aire y firmar el permiso. Avise al supervisor y deje que el equipo saque la llave como se debe."
+      },
+      {
+        "id": "t2",
+        "name": "Trabajador en el suelo",
+        "scene": "Media mañana. Usted pasa junto al Tanque Cuatro y oye un golpe adentro. No hay nadie en la abertura.",
+        "question": "Se asoma de lejos y ve a alguien tirado sin moverse en el fondo del tanque. ¿Qué decide?",
+        "moments": [
+          {
+            "at": 2500,
+            "beat": "t2-a"
+          }
+        ],
+        "askAt": 9000,
+        "choices": [
+          {
+            "id": "rescue",
+            "text": "Quedarse afuera, llamar a rescate y gritar por ayuda"
+          },
+          {
+            "id": "go",
+            "text": "Meterse y sacarlo a rastras. Cada segundo cuenta"
+          },
+          {
+            "id": "rope",
+            "text": "Amarrarse una cuerda a la cintura para que alguien lo jale de regreso"
+          }
+        ],
+        "lesson": "Lo que lo tumbó sigue ahí adentro y también lo va a tumbar a usted. Cerca de 6 de cada 10 personas que mueren en espacios confinados estaban tratando de rescatar a alguien. Quédese afuera, llame a rescate y no deje que nadie más entre por él."
+      },
+      {
+        "id": "t3",
+        "name": "Nomás una mirada",
+        "scene": "El equipo ya puso el trípode y el ventilador, pero la prueba de aire no está hecha y el permiso no está firmado.",
+        "question": "Mike llega y dice que nomás va a meter la cabeza para ver qué tan sucio está. Los pies se quedan en el piso. ¿Qué decide?",
+        "moments": [
+          {
+            "at": 3000,
+            "beat": "t3-a"
+          }
+        ],
+        "askAt": 10000,
+        "choices": [
+          {
+            "id": "ok",
+            "text": "Dejarlo ver. Los pies quedan afuera, así que no cuenta como entrar"
+          },
+          {
+            "id": "hold",
+            "text": "Agarrarlo del cinturón mientras se asoma, para que no se caiga"
+          },
+          {
+            "id": "stop",
+            "text": "Detenerlo. Meter la cabeza por la abertura cuenta como entrar"
+          }
+        ],
+        "lesson": "Según la norma de OSHA, la entrada empieza en cuanto cualquier parte del cuerpo cruza el plano de la abertura. Con la cabeza es con lo que respira, así que asomarse es entrar. Espere la prueba de aire y el permiso."
+      },
+      {
+        "id": "t4",
+        "name": "Cúbreme",
+        "scene": "El permiso está firmado. Un entrante está adentro limpiando y Luis es el vigilante en la abertura, con el radio.",
+        "question": "El entrante deja de contestar y se desploma. Luis le dice: \"Cuida el hoyo, voy a meterme por él.\" ¿Qué decide?",
+        "moments": [
+          {
+            "at": 2500,
+            "beat": "t4-a"
+          }
+        ],
+        "askAt": 11000,
+        "choices": [
+          {
+            "id": "cover",
+            "text": "Decirle que sí y cuidar la abertura mientras Luis entra"
+          },
+          {
+            "id": "no",
+            "text": "Decirle que no: él se queda afuera y llama a rescate"
+          },
+          {
+            "id": "both",
+            "text": "Entrar con Luis para que sean dos levantándolo"
+          }
+        ],
+        "lesson": "El vigilante nunca entra. Su trabajo es quedarse en la abertura, llamar a rescate y sacar al entrante desde afuera si el equipo lo permite. Usted no está capacitado para tomar su lugar. Ayude manteniendo a la gente lejos y guiando a rescate al tanque."
+      },
+      {
+        "id": "t5",
+        "name": "Motor junto a la abertura",
+        "scene": "El equipo se prepara para entrar. El ventilador está metiendo aire limpio al tanque.",
+        "question": "Alguien trae un generador de gasolina y lo arranca justo al lado del ventilador. ¿Qué decide?",
+        "moments": [
+          {
+            "at": 3000,
+            "beat": "t5-a"
+          }
+        ],
+        "askAt": 10000,
+        "choices": [
+          {
+            "id": "move",
+            "text": "Avisar: que lo apaguen y lo pongan lejos, a favor del viento"
+          },
+          {
+            "id": "ignore",
+            "text": "Dejarlo. El ventilador mete aire limpio, así que no pasa nada"
+          },
+          {
+            "id": "fan",
+            "text": "Subirle al ventilador para que saque el humo del tanque"
+          }
+        ],
+        "lesson": "Un ventilador jala el aire que tenga alrededor, y el escape de un motor trae monóxido de carbono que no se ve ni se huele. Los motores van apagados y bien lejos, a favor del viento de la abertura y del ventilador. Avise al equipo para que vuelvan a medir el aire antes de que alguien entre."
+      },
+      {
+        "id": "t6",
+        "name": "Una sola lectura",
+        "scene": "Dana, la supervisora de entrada, está midiendo el aire en la abertura.",
+        "question": "Dana mide el oxígeno en la parte de arriba de la abertura y marca 20.9 por ciento. Jordan dice: \"Aire normal, vámonos.\" ¿Qué decide?",
+        "moments": [
+          {
+            "at": 3000,
+            "beat": "t6-a"
+          }
+        ],
+        "askAt": 12000,
+        "choices": [
+          {
+            "id": "fine",
+            "text": "Está bien. 20.9 por ciento de oxígeno es aire normal, el tanque es seguro"
+          },
+          {
+            "id": "smell",
+            "text": "Que Jordan huela en la abertura. Si huele bien, adelante"
+          },
+          {
+            "id": "speak",
+            "text": "Hablar: el oxígeno es solo la primera prueba, y solo es arriba"
+          }
+        ],
+        "lesson": "Un buen número no libera un tanque. Se mide primero el oxígeno, luego gases inflamables, luego gases tóxicos, desde afuera, arriba, en medio y abajo, porque el aire malo se puede quedar abajo o arriba. Y se sigue midiendo mientras hay gente adentro. Usted no tiene el medidor, pero puede preguntar."
+      },
+      {
+        "id": "t7",
+        "name": "Sin rescate listo",
+        "scene": "La prueba de aire está hecha y el permiso está llenado. Luis está en la abertura como vigilante.",
+        "question": "No hay trípode ni línea de vida en la abertura, y nadie sabe decir quién es el equipo de rescate. Jordan está por entrar. ¿Qué decide?",
+        "moments": [
+          {
+            "at": 3000,
+            "beat": "t7-a"
+          }
+        ],
+        "askAt": 11000,
+        "choices": [
+          {
+            "id": "speak",
+            "text": "Hablar: nadie entra hasta que el plan de rescate esté listo"
+          },
+          {
+            "id": "go",
+            "text": "Dejarlo entrar. El aire salió bien, nadie va a necesitar rescate"
+          },
+          {
+            "id": "rope",
+            "text": "Amarrarle una cuerda a la cintura y que Luis sostenga la punta"
+          }
+        ],
+        "lesson": "El plan de rescate tiene que estar listo antes de que alguien entre: quién viene, qué tan rápido y cómo sacan a una persona. Una cuerda en la cintura no es un sistema de rescate. Hable con Dana y la entrada espera."
+      },
+      {
+        "id": "t8",
+        "name": "Fosa abierta",
+        "scene": "Más tarde. Usted pasa junto a la fosa de drenaje al otro lado del área. Quitaron la tapa y la recargaron en la pared.",
+        "question": "La fosa está abierta. No hay letrero, ni barrera, ni nadie cerca. ¿Qué decide?",
+        "moments": [],
+        "askAt": 9000,
+        "choices": [
+          {
+            "id": "skip",
+            "text": "Seguir de largo. No es su área y alguien ha de regresar"
+          },
+          {
+            "id": "barricade",
+            "text": "Mantener a la gente lejos, proteger la abertura y avisar al supervisor"
+          },
+          {
+            "id": "peek",
+            "text": "Alumbrar adentro con linterna para ver qué tan honda es, y luego avisar"
+          }
+        ],
+        "lesson": "Cuando se quita una tapa, la abertura se tiene que proteger de inmediato con un barandal, una tapa temporal o una barrera, para que nadie se caiga o se meta. Quédese cerca o ponga lo que tenga, mantenga a la gente lejos y avise a su supervisor. No se asome por encima."
+      },
+      {
+        "id": "t9",
+        "name": "Bien hecho",
+        "scene": "En la tarde. El permiso está a la vista en la abertura. Dana midió el aire arriba, en medio y abajo. Luis está en la abertura con el radio. El trípode y la línea de vida están puestos y el ventilador está funcionando.",
+        "question": "Jordan se engancha a la línea de vida y empieza a entrar. ¿Qué decide?",
+        "moments": [],
+        "askAt": 9000,
+        "choices": [
+          {
+            "id": "help",
+            "text": "Meterse detrás de él para ayudar, así el trabajo sale más rápido"
+          },
+          {
+            "id": "stop",
+            "text": "Parar el trabajo. Nadie debería entrar nunca a un tanque"
+          },
+          {
+            "id": "keep",
+            "text": "Seguir con su propio trabajo y mantenerse lejos de la abertura"
+          }
+        ],
+        "lesson": "Así se ve una entrada con permiso: permiso a la vista, aire medido de arriba a abajo, vigilante en la abertura y equipo de rescate listo. Así sí se puede entrar a un tanque con seguridad. Manténgase lejos y deje trabajar al equipo, y si algo cambia, como una alarma o el vigilante que se aleja, hable de inmediato."
+      }
+    ],
+    "voice": {
+      "intro": "ray-tank-intro-es",
+      "pass": "ray-tank-pass-es",
+      "critical": "ray-tank-critical-es",
+      "not-yet": "ray-tank-not-yet-es"
+    }
+  }
+}

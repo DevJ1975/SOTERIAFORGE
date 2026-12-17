@@ -29,6 +29,108 @@ written after the fact from the git history.
 
 ### Added
 
+- Live classroom Phase 1, room control: trainer **Room control** panel with class rules for mics (open / hands only / off), cameras and screen sharing that the media server enforces, "Mute everyone" that sticks, per-person mic/camera/share exceptions, lobby (let in / turn away) and lock, co-host and observer roles (role badges from token metadata), call on from the hand queue, spotlight, class timer and eyes up; `POST /api/engage/sessions/<id>/room`, new moderate actions, migration `engage/0011`; Django rules mirror `forge-live` through a shared case table (#164)
+- Live classroom Phase 0: "Check this device" page (`/engage/check`) that tests the class server, live video, the port-443 backup relay, microphone and camera and gives a green/yellow/red answer with a copy-for-IT report; `POST /api/engage/connection-check`; `media.set_publish_rights` for mute-all that sticks; new `rust/forge-live` crate (mic/camera/share policy, breakout room planning, sign-off suggestion); media server on the current VPS for the beta (`deploy/livekit/setup-same-host.sh`, Coolify proxy routes for video./turn., `video` and `turn` reserved as tenant addresses), own-server layout kept for later, how-to in `docs/forge-live-classroom.md` (#164)
+- Lockout Breakout 3D (LOTO lesson 7): a Unity case-packer bay where the learner walks to the real
+  devices (panel, disconnects, HPU, elevator, accumulator, air drop) and picks a picture card for
+  each step. Same scoring rulebook as before, so results are unchanged; the web game stays as the
+  fallback. New hands-on view, moving-part beats (handles, needles, lift) and a list view for
+  keyboard and screen readers. LOTO course 0.4.0. Needs a Unity build on the Mac (#166).
+
+- Oil and Gas Safety: Offshore Core (draft 0.1.0), the first course of the oil and gas module:
+  a 12-part story course (Tasha's first hitch on the Iron Pelican) on Stop Work Authority,
+  helicopter and basket transfers, alarms and muster, man overboard, permits to work and
+  Piper Alpha, dropped objects, hands, H2S, leaks and ESD, and fatigue and weather, with 11
+  games, Coach Ray narration and a 40-item final bank (15 drawn, 80% to pass). New company
+  settings choose which oil and gas paths (Upstream, Midstream, Downstream) learners see, and
+  six new site slots fill in alarms, muster, lifeboat, permit system and stop-work contact.
+  New "Oil and Gas Safety" learner folder. (#165)
+- Guard Check (3D), a new Unity walk in Forge Manufacturing Lesson 8 (machine guarding):
+  the learner walks Line Two before first shift and tags what could take a hand (a
+  bypassed interlock, a belt guard off, gloves at a drill press, grinder gaps, shop air at
+  full pressure) and leaves ugly-but-safe guards alone. The room comes in three versions
+  picked by the launch seed, so a retake moves the machines. Room layouts can now use
+  cylinders, turned and glowing boxes, and side-angle close-ups (`angle`). Needs a new
+  games WebGL build from the Mac. (#167)
+- Tank Watch (3D), a new Unity shift in Forge Manufacturing Lesson 13 (confined spaces):
+  the learner works in a tank bay while a permit crew gets ready to go into Tank Four and
+  makes nine calls (a dropped wrench, a worker down, "just a look", an attendant who wants
+  to go in, an engine at the blower, one gas reading, no rescue set up, an open pit, and
+  one job done right). Awareness only: no right answer ever sends anyone in. The Shift
+  Call room view's "didn't load" message no longer names the spill bay. Needs a new games
+  WebGL build from the Mac. (#168)
+- Public website: a course library section with every course and its trailer (Forge
+  Manufacturing, Forklift and Hazard Communication as available now; Hospitality (until
+  Jay signs off its content), Heat Illness, California Workplace Violence, Warehouse and Construction as coming soon), a
+  "For crews who learn by seeing" section on photo drag-and-drop, picture questions and
+  the Listen button, and a Hazard Communication spotlight, all with real screen recordings
+  of the learner app. The /catalog page now lists the same courses, the header's
+  "Manufacturing" link became "Courses", and the FAQ, sitemap and llms.txt name the new
+  courses. Scripts to re-record the clips are in apps/storefront/scripts/screen-loops. (#158)
+- Coach Ray reads every Listen in the Hospitality Safety courses (game instructions, story
+  moments, the coaching after each choice, final check questions), and a story choice can
+  now carry its own recorded clip. Learners can't press Next on a narrated slide until
+  Coach Ray has finished it (they can pause and rewind, not skip ahead). (#159)
+- Report a problem from any page. A flag in the learner and admin top bars (and on
+  lessons and sims in the iPhone/iPad app) opens six picture buttons (wrong answer,
+  wrong words, video/sound, stuck, broken page, other) with Listen and EN/ES. The
+  report is a support ticket that already knows the page, course with its content
+  version, lesson, slide or question, game, latest sim run and device; the support desk
+  is emailed at once with a "Go to the spot" link that opens the lesson on that slide.
+  How-to in `docs/report-a-problem.md`. Also updates the course-folders test for the new
+  Hospitality folder (from #157), which broke the backend job on main. (#155)
+- Hospitality Safety courses for hotels, casinos, restaurants and venues (draft for review):
+  "Front to Back of House" for everyone, short Housekeeping and Laundry and Kitchen and
+  Stewarding tracks, and a Nevada add-on, in a new "Hospitality Safety" learner folder with
+  a preview trailer. Mostly photo games for learners who read little. New site profile
+  fields for who handles needles and blood, the panic button, the safety committee and the
+  nearest eyewash. The loader now swaps quiz photos and read-aloud clips for stored files.
+  See docs/hospitality-courses.md. (#157)
+- HazCom Label Check (3D) in Lesson 2: find what's wrong on 8 real container labels against
+  an SDS chart (wrong signal word, missing hazard, no label, marker scrawl, torn). (#141)
+- HazCom Eyewash Drill (3D) in Lesson 7: help Dee through a chemical eye splash in order, with a
+  sped-up 15-minute flush that asks to stop early, a handover variant and Coach Ray. (#141)
+- HazCom Spill Bay 1 (3D) in Lesson 7: six spill moments play out in a storeroom bay (a
+  fuming leak, someone walking into it, the drain, paper towels, acid "to neutralize it",
+  an unlabeled bottle). Hit STOP, make the call, bet hard hats; two calls are
+  life-safety. First 3D Shift Call screen. (#141)
+- HazCom: certificate good for 12 months (yearly refresher), finishing it completes Forge
+  Manufacturing Lesson 6, and California sites get the California add-on next. (#141)
+- HazCom: written performance objectives, one per lesson tag (course.json `objectives`), and
+  the opening "What this course gives you" slide now lists things a worker does, not "know".
+- HazCom: "Supervisor floor check" is now the course's last lesson (type signoff, six-item
+  on-the-job checklist); the supervisor's sign-off completes the course. (#141)
+- Marco's Shift: Coach Ray reads every beat (with a "Hear Coach Ray" replay), and the
+  label, eyewash and spill beats end with "Now do it yourself" pointing to the hands-on
+  lesson. Story beats can carry `audioUrl` and `practice`. (#141)
+- Picture quizzes and read-aloud, for learners who read little or not at all. Any quiz
+  question can show a photo, answers can be photos (a big tile grid), and a matching
+  question with photos becomes photo drag-and-drop (drag the word onto the picture, or
+  tap the word then the picture). Every question and every game has a Listen button that
+  plays a recorded Coach Ray clip when the content has one and the device's own voice
+  (English or Mexican Spanish) otherwise. Sort games get picture-only cards and pictured
+  boxes. Works in the learner web app and the iPhone/iPad app; the admin quiz editor
+  uploads pictures, descriptions and clips; the MCP quiz tools and content packs take them
+  too. Pictures must be uploaded files or https links and need a description
+  (`docs/picture-quizzes-and-read-aloud.md`). (#154)
+- Drag-and-drop games and quizzes feel premium: cards you can drag with a finger on phones (lift, tilt, edge scroll), glowing drop boxes, landing sparks, a card-by-card reveal with a climbing chime, a score ring with three.js confetti, and eight new sounds through a Web Audio mixer. Reduced motion turns the movement off (#153)
+- Learner lesson page: "Ask a qualified person" link opens a support ticket to the company's training team with the lesson named in the subject (OSHA expects online training to give access to a qualified person). (#144)
+- Course credits and follow-ups: a course can list other courses it covers (`alsoCompletes`; finishing it marks them finished with their own certificate, audit `learning.course.credited`, no lesson XP) and follow-up courses to enroll the learner in when they finish, optionally only for one US state (`followUps`, using the new site profile field "US state of this site"). HazCom uses them to cover Forge Manufacturing Lesson 6 and to switch on its California add-on. The seeder also reads `validForMonths` (certificate length). Migration learning 0017. (#144)
+- Supervisor floor checks: a new "signoff" lesson type whose key points are an on-the-job checklist. Learners can't finish it themselves; staff tick every item and sign it off from the admin app's new Floor checks page (phone-friendly), which completes the lesson and writes `learning.lesson.signed_off` to the audit log. Learner web and iPad lesson pages show "ask your supervisor" or who signed it and when. Migration learning 0016. (#144)
+- 2027 rule updates, light pass: Forge Manufacturing Lesson 7 (Lockout/Tagout) has a new
+  "What's coming: OSHA's lockout update" slide with a Coach Ray clip, and Lessons 4 and 7 now
+  cite NFPA 70E (2027 edition) for electrical safe work. New `docs/regulatory-watch.md` lists
+  course wording that waits on a rule (lockout update, respirator medical evaluation, Cal/OSHA
+  first aid, NFPA 70E) with ready-to-swap replacement wording. (#146)
+- Every course loaded from Forge's content files (Forklift, Forge Manufacturing lessons and
+  final exam, HazCom Right to Know and California, content packs) now has a version and a
+  plain-language changelog, back-filled from past changes. Forge records the version each
+  learner finished (completions, certificates, certificate check, xAPI, data export).
+  Admins get a Versions panel with "What's changed", finishes by version and "Reopen for
+  retraining" after a major change; learners see "What's new". CI fails when course
+  content changes without a version bump (`scripts/content/version.py`,
+  `docs/course-versioning.md`). (#136)
+- Email for invites and notices: every email in English or Spanish (per person or per organization), invites say "emailed" with the copy-and-paste link folded away, invite email status and Resend in the console and admin People page, a console Email page (log, test send, retry, do-not-send list), passkey change notices, support and Ideas notices through the mail queue, and GoHighLevel bounce checks (#139).
 - Announcements with push: company admins message their people (admin app,
   Announcements) and Soteria Forge messages every company or chosen ones
   (console). The iPhone/iPad app gets a Messages tab with an unread badge, a
@@ -109,7 +211,17 @@ written after the fact from the git history.
   editor, URP stripped the lit shaders and the 3D rooms drew as an empty sky.
   Tank Watch looked the same on WebGPU as on WebGL 2; its wasm went from
   9.3 MB to 8.4 MB, while the data file (103 MB) is nearly all textures. (#169)
-
+- Public website: the languages card and FAQ now say "Spanish" instead of "Mexican
+  Spanish", and list Portuguese and Arabic as coming soon.
+- HazCom (Your Right to Know + California): safety reviewer fixes. Nitrogen lesson now says the
+  cylinder label does warn in words ("May displace oxygen..."); the training degreaser is a
+  fictional brand with 555 numbers (no real company or emergency line); California says
+  retaliation is illegal instead of promising "nobody can punish you"; one rule for spills near
+  a drain (call it in, cover it only if trained and safe) across the slide, quiz and floor check;
+  15-minute flush now comes from SDS section 4, not an assumed site rule; 911 first for a
+  swallowed chemical with serious symptoms; fixed a keyed answer that was also right (first aid
+  is on the label too), the CAUTION and tank questions, frost wording and the (f)(7) citation.
+  Six Coach Ray clips re-recorded. (#141)
 - iPhone app: the sign-in screen no longer offers "Set up a shared iPad" on phones
   (shared mode is for site iPads; MDM-managed phones still work). (#143)
 - iPad and iPhone app: Unity games and other cmi5 lessons fill the screen on iPad with
@@ -140,6 +252,19 @@ written after the fact from the git history.
 
 ### Fixed
 
+- Questions written on a slide now tick. Every click inside a learner's slide was being
+  cancelled, so the answers to a slide question (one answer or "choose all that apply")
+  and the "I understand" box never ticked, on computers and phones, and Enter on "Check
+  my answer" did nothing. Broken since 2026-12-09. (#156)
+- "Submit quiz" works again on graded quizzes and final exams in the web app. The
+  submission carries an Idempotency-Key header that the API's CORS settings didn't
+  allow, so the browser blocked it before it left the device (since 2026-12-10). (#156)
+- Learner Home: the Continue button says "Start" on a course the learner hasn't begun, instead of "Resume" (#150)
+- The header and the access review page show plain role names ("Company admin", "Instructor") instead of codes like "Tenant_admin" (#150)
+- Browser tests: the e2e check on main is green again (the sign-in button is matched by its exact name now that a passkey button sits beside it; the offline media test opens the Forklift folder; the console test signs in at app.localhost) (#150)
+- Loading the HazCom course without `--games-url` no longer reports its 3D games
+  as "Left out": they wait for the games build with a plain note, and the
+  backend seed check is green again. (#142)
 - Forge iPhone/iPad app: answers and completions saved offline are no longer
   lost when someone signs out of a shared iPad without a connection; each
   person's queue is kept separately and sent at their next sign-in. A brief
@@ -149,6 +274,9 @@ written after the fact from the git history.
   eyewash before the SDS, spill PPE comes from SDS section 6, the chemical-area
   scan counts the unlabeled jugs, and the quiz has real distractors (CSP
   review, signed off by Jay). Spanish copy still to update. (#128)
+- Offline sync works on the server: the API image now installs the `forge_sync` Rust module, so lessons finished offline reach the server instead of waiting on the device (#129)
+- People in a suspended or archived company now see "This organization isn't active" at sign-in instead of being signed in to a screen of errors (#129)
+- Training matrix: hover a course column to see its full name when two names start the same way (#129)
 
 ## 2026-12-15
 

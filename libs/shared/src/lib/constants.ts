@@ -25,7 +25,16 @@ export const TENANT_SCOPED_ROLES: readonly Role[] = [
 ];
 
 /** Module content delivery types. */
-export const CONTENT_TYPES = ['video', 'scorm', 'cmi5', 'quiz', 'game', 'unity', 'slides'] as const;
+export const CONTENT_TYPES = [
+  'video',
+  'scorm',
+  'cmi5',
+  'quiz',
+  'game',
+  'unity',
+  'slides',
+  'signoff',
+] as const;
 export type ContentType = (typeof CONTENT_TYPES)[number];
 
 /** Game engines supported by the interactive layer. */
@@ -82,6 +91,9 @@ export const RESERVED_SUBDOMAINS = [
   'assets',
   'staging',
   'content',
+  // Live class media server (docs/forge-live-classroom.md).
+  'video',
+  'turn',
 ] as const;
 
 /** xAPI verbs emitted by the platform (ADL + custom). */

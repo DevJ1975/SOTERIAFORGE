@@ -37,7 +37,7 @@ import { OtisWidgetComponent } from './components/otis-widget.component';
             height="32"
         /></a>
         <nav id="store-nav" class="store-header__nav" aria-label="Primary">
-          <a routerLink="/" fragment="manufacturing" (click)="closeMenu()">Manufacturing</a>
+          <a routerLink="/" fragment="library" (click)="closeMenu()">Courses</a>
           <a routerLink="/" fragment="immersive" (click)="closeMenu()">Immersive</a>
           <a routerLink="/" fragment="immersive-live" (click)="closeMenu()">Live classes</a>
           <a routerLink="/" fragment="prove-it" (click)="closeMenu()">Compliance</a>
@@ -100,7 +100,10 @@ import { OtisWidgetComponent } from './components/otis-widget.component';
         </div>
         <nav aria-label="Product" class="store-footer__col">
           <h2>Product</h2>
+          <a routerLink="/" fragment="library">Course library</a>
           <a routerLink="/" fragment="manufacturing">Forge Manufacturing</a>
+          <a routerLink="/" fragment="hazcom">Hazard Communication</a>
+          <a routerLink="/" fragment="learn-by-seeing">Built for every reader</a>
           <a routerLink="/" fragment="immersive">Forklift simulator</a>
           <a routerLink="/" fragment="fire-trainer">Fire extinguisher trainer</a>
           <a routerLink="/" fragment="immersive-live">Forge Immersive</a>

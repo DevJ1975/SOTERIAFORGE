@@ -4,6 +4,7 @@ import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { ASSURANCE_ENV, AuthService, TenantService } from '@assurance/auth';
 import { UserMenuComponent } from '@assurance/auth-ui';
+import { ReportProblemComponent } from '@assurance/tenant';
 import {
   SfFirstRunTourComponent,
   SfIntroSplashComponent,
@@ -23,6 +24,7 @@ export const ADMIN_SECTIONS: readonly SfSectionLink[] = [
   { label: 'Quizzes', link: '/quizzes' },
   { label: 'Games', link: '/games' },
   { label: 'Practical', link: '/practical' },
+  { label: 'Floor checks', link: '/floor-checks' },
   { label: 'Training matrix', link: '/training-matrix' },
   { label: 'Cohorts', link: '/cohorts' },
   { label: 'Badges', link: '/badges' },
@@ -47,6 +49,7 @@ export const ADMIN_SECTIONS: readonly SfSectionLink[] = [
   imports: [
     RouterOutlet,
     UserMenuComponent,
+    ReportProblemComponent,
     SfIntroSplashComponent,
     SfFirstRunTourComponent,
     SfSectionNavComponent,
@@ -75,6 +78,10 @@ export const ADMIN_SECTIONS: readonly SfSectionLink[] = [
           <span class="assurance-shell__tenant">Admin · {{ tid }}</span>
         }
         <span class="assurance-shell__spacer"></span>
+        <!-- Report a problem with the admin app itself; support gets the page. -->
+        @if (auth.principal() && tenant.tenantId()) {
+          <sf-report-problem app="admin" />
+        }
         <assurance-user-menu redirectTo="/login" />
       </header>
       @if (auth.principal()) {

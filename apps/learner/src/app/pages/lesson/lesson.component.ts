@@ -25,6 +25,7 @@ import {
   type ApiLesson,
   type ApiLessonSummary,
 } from '@assurance/lms-core';
+import { ReportProblemService } from '@assurance/tenant';
 import { SfIconComponent } from '@assurance/ui';
 import { AwardOverlayComponent } from './award-overlay.component';
 import { KnowledgeCheckComponent } from './knowledge-check.component';
@@ -57,7 +58,17 @@ const GAME_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <article class="ls" aria-labelledby="ls-title">
+    <!-- data-report-*: what the Report a problem button sends about this spot
+         (libs/tenant report-context.ts). The server looks up the course from the
+         lesson, with its content version. -->
+    <article
+      class="ls"
+      aria-labelledby="ls-title"
+      data-report-ctx
+      [attr.data-report-course-id]="courseId()"
+      [attr.data-report-lesson-id]="lessonId()"
+      [attr.data-report-page-title]="lesson()?.title ?? null"
+    >
       <a class="sf-btn sf-btn--ghost sf-btn--sm ls__back" [routerLink]="['/courses', courseId()]">
         Back to course
       </a>
@@ -131,6 +142,7 @@ const GAME_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
                 <assurance-slides-lesson
                   [lessonId]="l.id"
                   [questions]="l.quiz?.questions ?? []"
+                  [startAt]="startSlide()"
                   (finished)="markComplete()"
                 />
               }
@@ -163,6 +175,27 @@ const GAME_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
                   </p>
                 }
               }
+              @case ('signoff') {
+                <!-- A supervisor's floor check. The key points below are the checklist;
+                     only the supervisor's sign-off (admin app, Floor checks) completes it. -->
+                @if (signoff(); as s) {
+                  <p class="ls__signed" role="status">
+                    <sf-icon name="check" size="sm" /> Signed off {{ signedOn(s.at) }} by
+                    {{ s.byName || 'your supervisor' }}.
+                  </p>
+                  @if (s.note) {
+                    <p class="sf-sub">“{{ s.note }}”</p>
+                  }
+                } @else if (l.progress?.completedAt) {
+                  <p class="ls__signed" role="status">This floor check is complete.</p>
+                } @else {
+                  <p class="sf-sub">
+                    This one happens on the job, not on screen. Ask your supervisor for your floor
+                    check. They'll watch you do each item under Key points, then sign it off. Your
+                    course finishes when they do.
+                  </p>
+                }
+              }
               @default {
                 @if (externalLink(); as href) {
                   <a
@@ -186,6 +219,28 @@ const GAME_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
             }
           }
         </section>
+
+        <!-- OSHA expects online training to give access to a qualified person for
+             questions (e.g. HazCom letters of interpretation). This opens a ticket to the
+             learner's own training team, with the lesson named in the subject. -->
+        <p class="ls__ask">
+          Question about this lesson?
+          <a
+            routerLink="/support/new"
+            [queryParams]="{ subject: 'Question about: ' + l.title, category: 'lesson' }"
+            >Ask a qualified person</a
+          >
+          at your company.
+        </p>
+        <!-- Something wrong with the content itself (a wrong answer, a video that won't
+             play)? The same sheet as the flag in the top bar, which sends the exact
+             lesson and slide to Soteria Forge support. -->
+        <p class="ls__ask">
+          Something wrong on this page?
+          <button type="button" class="ls__report" (click)="reportProblem.open()">
+            Report a problem
+          </button>
+        </p>
 
         @if (l.keyPoints.length > 0) {
           <section class="sf-card" aria-labelledby="ls-kp">
@@ -362,6 +417,26 @@ const GAME_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
         border-radius: var(--sf-radius-md);
         background: #000;
       }
+      .ls__ask {
+        margin: 0;
+        color: var(--sf-ink-2, inherit);
+      }
+      .ls__report {
+        min-height: 44px;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--sf-link, var(--sf-ember, inherit));
+        font: inherit;
+        text-decoration: underline;
+        cursor: pointer;
+      }
+      .ls__signed {
+        display: flex;
+        align-items: center;
+        gap: var(--sf-space-2);
+        font-weight: 600;
+      }
       .ls__note {
         margin: var(--sf-space-3) 0 0;
       }
@@ -476,6 +551,16 @@ export class LessonComponent {
   /** Route params (withComponentInputBinding). */
   readonly courseId = input.required<string>();
   readonly lessonId = input.required<string>();
+  /**
+   * `?slide=7` opens a slide lesson on slide 7 (1-based). The "go to the spot" link in
+   * a problem report uses it, so support lands on the exact slide that was reported.
+   */
+  readonly slide = input<string | undefined>(undefined);
+  protected readonly startSlide = computed(() => {
+    const n = Number.parseInt(this.slide() ?? '', 10);
+    return Number.isFinite(n) && n > 0 ? n - 1 : 0;
+  });
+  protected readonly reportProblem = inject(ReportProblemService);
   /** `?challenge=daily` from the Arcade: play today's shared daily-challenge run. */
   readonly challenge = input<'daily' | undefined, string | undefined>(undefined, {
     transform: (value) => (value === 'daily' ? 'daily' : undefined),
@@ -608,11 +693,24 @@ export class LessonComponent {
       : mod || 'LESSON';
   });
 
-  /** cmi5 and Unity lessons complete only through what the content reports. */
+  /** cmi5 and Unity lessons complete only through what the content reports; a floor
+   * check only through the supervisor's sign-off. Neither gets a "Mark complete" button. */
   readonly launched = computed(() => {
     const t = this.lesson()?.contentType;
-    return t === 'cmi5' || t === 'unity';
+    return t === 'cmi5' || t === 'unity' || t === 'signoff';
   });
+
+  /** The supervisor's sign-off on a floor check, as the server stored it. */
+  readonly signoff = computed(() => {
+    const s = this.lesson()?.progress?.runtime?.['signoff'];
+    return s && typeof s === 'object' && 'at' in s
+      ? (s as { at: string; byName?: string; note?: string })
+      : null;
+  });
+
+  signedOn(iso: string): string {
+    return new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' }).format(new Date(iso));
+  }
 
   /** The id of the activity a `game` lesson plays here; empty when it only links out. */
   readonly gameId = computed(() => {

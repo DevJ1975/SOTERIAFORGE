@@ -21,6 +21,7 @@ export * from './lib/forge/sf-app-shell.component';
 export * from './lib/forge/sf-avatar-fx.service';
 export * from './lib/forge/sf-progress-ring.component';
 export * from './lib/forge/sf-badge.component';
+export * from './lib/forge/sf-course-changelog.component';
 export * from './lib/forge/sf-streak-strip.component';
 export * from './lib/forge/forge-preset';
 export * from './lib/forge/sf-intro-splash.component';

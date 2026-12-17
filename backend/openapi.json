@@ -3773,6 +3773,100 @@
                 }
             }
         },
+        "/api/courses/{course_id}/retrain": {
+            "post": {
+                "operationId": "courses_retrain_create",
+                "description": "Reopen chosen learners' finished passes so they retake the course's current\nversion, due on `dueOn`. The finished pass is archived first (its certificate and\nCompletionRecord keep the old version), exactly as a refresher does. Only passes\nthat are really due for retraining are reopened; anything else is counted as\nskipped, so a stale list in the browser can't reopen a current pass.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "course_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "courses"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RetrainRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RetrainRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RetrainRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RetrainResult"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/courses/{course_id}/versions": {
+            "get": {
+                "operationId": "courses_versions_retrieve",
+                "description": "A course's version, its changelog, how many learners finished each version, and\nwho should retrain after a major (safety or assessment) change. Staff only: it\nnames learners.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "course_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "courses"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CourseVersions"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/courses/offline": {
             "get": {
                 "operationId": "courses_offline_list",
@@ -4388,6 +4482,7 @@
         "/api/engage/classrooms/{classroom_id}/join": {
             "post": {
                 "operationId": "engage_classrooms_join_create",
+                "description": "Media credentials for one classroom.\n\nWith a live session the room rules apply: a locked class lets nobody new in, a class\nwith the lobby on holds newcomers until a trainer admits them (the reply says\n`waiting` and carries no token), and the token only allows the sources the class\nrules give this person (engage/room.py).",
                 "parameters": [
                     {
                         "in": "path",
@@ -4469,6 +4564,32 @@
                             "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/SessionState"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/engage/connection-check": {
+            "post": {
+                "operationId": "engage_connection_check_create",
+                "description": "Credentials for \"Check this device\": can this network carry a live class?\n\nAny active member of the company may run it (an IT person checking a plant's Wi-Fi\nonly needs a learner login). It joins a private throwaway room of one, never a\nclassroom, so it cannot be used to listen in on a class.",
+                "tags": [
+                    "engage"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConnectionCheck"
                                 }
                             }
                         },
@@ -5764,7 +5885,7 @@
         "/api/engage/sessions/{session_id}/participants/{member_id}/moderate": {
             "post": {
                 "operationId": "engage_sessions_participants_moderate_create",
-                "description": "Host controls: mute a microphone, lower a hand, or remove someone for the session.",
+                "description": "Trainer controls for one person (see ModerateSerializer for the actions).\n\nHosts and this session's co-hosts may use them. Only a host may change someone's\nrole, and nobody can moderate a host: hosting comes from the account, so a trainer\ncan never be muted, demoted or removed by a co-host.",
                 "parameters": [
                     {
                         "in": "path",
@@ -5914,6 +6035,63 @@
                             "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/BeatResults"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/engage/sessions/{session_id}/room": {
+            "post": {
+                "operationId": "engage_sessions_room_create",
+                "description": "Trainer controls for the whole room (see RoomControlSerializer for the actions).\n\nHosts and co-hosts. Media rules, the lock and the lobby belong to Forge's own video;\na Zoom class uses Zoom's host controls for those, and gets the rest (timer, eyes up,\nspotlight, call on) here.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "session_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RoomControlRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RoomControlRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RoomControlRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SessionState"
                                 }
                             }
                         },
@@ -6122,6 +6300,99 @@
                 ],
                 "responses": {
                     "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/floor-checks": {
+            "get": {
+                "operationId": "floor_checks_list",
+                "description": "Everyone enrolled in a course with a floor check, waiting or signed off.\n\n`?status=pending` (the default) lists the checks still to do; `done` lists the ones\nsigned off, newest first; `all` lists both.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "status",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "all",
+                                "done",
+                                "pending"
+                            ]
+                        }
+                    }
+                ],
+                "tags": [
+                    "floor-checks"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/FloorCheckRow"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/floor-checks/{lesson_id}": {
+            "post": {
+                "operationId": "floor_checks_create",
+                "description": "A supervisor signs off one learner's floor check, which completes the lesson.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "lesson_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "floor-checks"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/FloorCheckSignOffRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/FloorCheckSignOffRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/FloorCheckSignOffRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "201": {
                         "description": "No response body"
                     }
                 }
@@ -7266,8 +7537,65 @@
                                 "schema": {
                                     "type": "array",
                                     "items": {
-                                        "$ref": "#/components/schemas/Member"
+                                        "$ref": "#/components/schemas/MemberRow"
                                     }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/members/{member_id}/email-language": {
+            "put": {
+                "operationId": "members_email_language_update",
+                "description": "Set the language of the emails Forge sends someone (People page).",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "member_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "members"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/EmailLanguageRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/EmailLanguageRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/EmailLanguageRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Member"
                                 }
                             }
                         },
@@ -7352,6 +7680,43 @@
                 "responses": {
                     "200": {
                         "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/members/{member_id}/invite/resend": {
+            "post": {
+                "operationId": "members_invite_resend_create",
+                "description": "Email someone who hasn't accepted yet a fresh invite link (\"Resend invite\").\n\nThe old link stops working. The answer carries the new link too, for when the\nemail doesn't arrive (a typo in the address, a spam folder).",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "member_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "members"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InviteResult"
+                                }
+                            }
+                        },
+                        "description": ""
                     }
                 }
             }
@@ -7965,6 +8330,181 @@
                             }
                         },
                         "description": ""
+                    }
+                }
+            }
+        },
+        "/api/platform/email": {
+            "get": {
+                "operationId": "platform_email_retrieve",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "kind",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "q",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Part of the address"
+                    },
+                    {
+                        "in": "query",
+                        "name": "status",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "tenant",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "tags": [
+                    "platform"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EmailLog"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/platform/email/{email_id}/retry": {
+            "post": {
+                "operationId": "platform_email_retry_create",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "email_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "platform"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EmailRow"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/platform/email/test": {
+            "post": {
+                "operationId": "platform_email_test_create",
+                "tags": [
+                    "platform"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TestEmailRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TestEmailRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TestEmailRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EmailRow"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/platform/email/unsuppress": {
+            "post": {
+                "operationId": "platform_email_unsuppress_create",
+                "tags": [
+                    "platform"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AddressRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AddressRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AddressRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
                     }
                 }
             }
@@ -11151,6 +11691,53 @@
                 }
             }
         },
+        "/api/support/problems": {
+            "post": {
+                "operationId": "support_problems_create",
+                "description": "Report a problem from the page the learner is on (see problems.py).\n\nFiles a normal support ticket in the \"Problem on a page\" category, so it shows in\nthe learner's own ticket list and in the support inbox, gets a tenant-prefixed\nnumber, and emails the support desk at once with the spot and a link to it.",
+                "tags": [
+                    "support"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ProblemRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ProblemRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ProblemRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/support/tickets": {
             "get": {
                 "operationId": "support_tickets_list",
@@ -11814,7 +12401,7 @@
         "/api/tenants/{tenant_id}/invites/{member_id}/link": {
             "post": {
                 "operationId": "tenants_invites_link_create",
-                "description": "A new invite link for someone who hasn't accepted yet (the old one stops).",
+                "description": "A new invite link for someone who hasn't accepted yet (the old one stops).\n\nWith `sendEmail` the new link is emailed too: the console's \"Resend email\".",
                 "parameters": [
                     {
                         "in": "path",
@@ -11837,6 +12424,25 @@
                 "tags": [
                     "tenants"
                 ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/NewLinkRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/NewLinkRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/NewLinkRequest"
+                            }
+                        }
+                    }
+                },
                 "security": [
                     {
                         "accessToken": []
@@ -12654,15 +13260,6 @@
                     "username"
                 ]
             },
-            "ActionEnum": {
-                "enum": [
-                    "mute",
-                    "remove",
-                    "lower_hand"
-                ],
-                "type": "string",
-                "description": "* `mute` - mute\n* `remove` - remove\n* `lower_hand` - lower_hand"
-            },
             "ActivityCreateKindEnum": {
                 "enum": [
                     "poll",
@@ -12810,6 +13407,19 @@
                 },
                 "required": [
                     "responses"
+                ]
+            },
+            "AddressRequest": {
+                "type": "object",
+                "properties": {
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "minLength": 1
+                    }
+                },
+                "required": [
+                    "email"
                 ]
             },
             "AdvanceRequest": {
@@ -14463,8 +15073,26 @@
                     "emailFromName": {
                         "type": "string",
                         "maxLength": 100
+                    },
+                    "emailLanguage": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/EmailLanguageEnum"
+                            },
+                            {
+                                "$ref": "#/components/schemas/BlankEnum"
+                            }
+                        ]
                     }
                 }
+            },
+            "CameraPolicyEnum": {
+                "enum": [
+                    "allowed",
+                    "off"
+                ],
+                "type": "string",
+                "description": "* `allowed` - allowed\n* `off` - off"
             },
             "CategoryEnum": {
                 "enum": [
@@ -14473,10 +15101,11 @@
                     "app",
                     "live_class",
                     "certificates",
+                    "problem",
                     "other"
                 ],
                 "type": "string",
-                "description": "* `signing_in` - Signing in\n* `lesson` - A lesson or the simulator\n* `app` - iPhone or iPad app\n* `live_class` - Live class or Zoom\n* `certificates` - Reports or certificates\n* `other` - Something else"
+                "description": "* `signing_in` - Signing in\n* `lesson` - A lesson or the simulator\n* `app` - iPhone or iPad app\n* `live_class` - Live class or Zoom\n* `certificates` - Reports or certificates\n* `problem` - Problem on a page\n* `other` - Something else"
             },
             "CertificateCheck": {
                 "type": "object",
@@ -14491,6 +15120,9 @@
                         "type": "string"
                     },
                     "course": {
+                        "type": "string"
+                    },
+                    "courseVersion": {
                         "type": "string"
                     },
                     "issuer": {
@@ -14515,6 +15147,7 @@
                     "code",
                     "completedOn",
                     "course",
+                    "courseVersion",
                     "expiresOn",
                     "issuer",
                     "recipient",
@@ -14531,6 +15164,24 @@
                 ],
                 "type": "string",
                 "description": "* `current` - current\n* `expired` - expired\n* `revoked` - revoked\n* `renewed` - renewed"
+            },
+            "ChangeGroup": {
+                "type": "object",
+                "properties": {
+                    "section": {
+                        "$ref": "#/components/schemas/SectionEnum"
+                    },
+                    "items": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "required": [
+                    "items",
+                    "section"
+                ]
             },
             "CheckAnswerRequest": {
                 "type": "object",
@@ -16012,6 +16663,25 @@
                     "xapiRecordingEnabled"
                 ]
             },
+            "ConnectionCheck": {
+                "type": "object",
+                "description": "Credentials for the site connection check. Zoom classes have nothing to check here.",
+                "properties": {
+                    "provider": {
+                        "$ref": "#/components/schemas/ProviderEnum"
+                    },
+                    "serverUrl": {
+                        "type": "string",
+                        "format": "uri"
+                    },
+                    "token": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "provider"
+                ]
+            },
             "ContentTypeEnum": {
                 "enum": [
                     "video",
@@ -16020,10 +16690,11 @@
                     "quiz",
                     "game",
                     "unity",
-                    "slides"
+                    "slides",
+                    "signoff"
                 ],
                 "type": "string",
-                "description": "* `video` - video\n* `scorm` - scorm\n* `cmi5` - cmi5\n* `quiz` - quiz\n* `game` - game\n* `unity` - unity\n* `slides` - slides"
+                "description": "* `video` - video\n* `scorm` - scorm\n* `cmi5` - cmi5\n* `quiz` - quiz\n* `game` - game\n* `unity` - unity\n* `slides` - slides\n* `signoff` - signoff"
             },
             "Course": {
                 "type": "object",
@@ -16073,6 +16744,10 @@
                         "minimum": 1,
                         "nullable": true
                     },
+                    "version": {
+                        "type": "string",
+                        "readOnly": true
+                    },
                     "createdAt": {
                         "type": "string",
                         "format": "date-time",
@@ -16096,7 +16771,8 @@
                     "tags",
                     "title",
                     "updatedAt",
-                    "validForMonths"
+                    "validForMonths",
+                    "version"
                 ]
             },
             "CourseFolder": {
@@ -16343,6 +17019,10 @@
                         "minimum": 1,
                         "nullable": true
                     },
+                    "version": {
+                        "type": "string",
+                        "readOnly": true
+                    },
                     "createdAt": {
                         "type": "string",
                         "format": "date-time",
@@ -16351,6 +17031,13 @@
                     "updatedAt": {
                         "type": "string",
                         "format": "date-time",
+                        "readOnly": true
+                    },
+                    "changelog": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Release"
+                        },
                         "readOnly": true
                     },
                     "modules": {
@@ -16370,6 +17057,7 @@
                 },
                 "required": [
                     "availableOffline",
+                    "changelog",
                     "coverKind",
                     "coverRef",
                     "createdAt",
@@ -16382,7 +17070,8 @@
                     "tags",
                     "title",
                     "updatedAt",
-                    "validForMonths"
+                    "validForMonths",
+                    "version"
                 ]
             },
             "CourseRef": {
@@ -16445,6 +17134,39 @@
                 },
                 "required": [
                     "title"
+                ]
+            },
+            "CourseVersions": {
+                "type": "object",
+                "description": "The admin app's \"Versions\" panel for one course.",
+                "properties": {
+                    "version": {
+                        "type": "string"
+                    },
+                    "changelog": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Release"
+                        }
+                    },
+                    "completions": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/VersionCount"
+                        }
+                    },
+                    "retrainingDue": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/RetrainLearner"
+                        }
+                    }
+                },
+                "required": [
+                    "changelog",
+                    "completions",
+                    "retrainingDue",
+                    "version"
                 ]
             },
             "CreateRequest": {
@@ -17050,6 +17772,201 @@
                     }
                 }
             },
+            "EmailCounts": {
+                "type": "object",
+                "properties": {
+                    "sentLastHour": {
+                        "type": "integer"
+                    },
+                    "sentToday": {
+                        "type": "integer"
+                    },
+                    "queued": {
+                        "type": "integer"
+                    },
+                    "failedThisWeek": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "failedThisWeek",
+                    "queued",
+                    "sentLastHour",
+                    "sentToday"
+                ]
+            },
+            "EmailLanguageEnum": {
+                "enum": [
+                    "en",
+                    "es"
+                ],
+                "type": "string",
+                "description": "* `` - \n* `en` - en\n* `es` - es"
+            },
+            "EmailLanguageRequest": {
+                "type": "object",
+                "properties": {
+                    "emailLanguage": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/EmailLanguageEnum"
+                            },
+                            {
+                                "$ref": "#/components/schemas/BlankEnum"
+                            }
+                        ]
+                    }
+                },
+                "required": [
+                    "emailLanguage"
+                ]
+            },
+            "EmailLog": {
+                "type": "object",
+                "properties": {
+                    "setup": {
+                        "$ref": "#/components/schemas/EmailSetup"
+                    },
+                    "counts": {
+                        "$ref": "#/components/schemas/EmailCounts"
+                    },
+                    "kinds": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "suppressed": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {}
+                        }
+                    },
+                    "emails": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/EmailRow"
+                        }
+                    }
+                },
+                "required": [
+                    "counts",
+                    "emails",
+                    "kinds",
+                    "setup",
+                    "suppressed"
+                ]
+            },
+            "EmailRow": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "sentAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "tenantId": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "tenantName": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "kind": {
+                        "type": "string"
+                    },
+                    "to": {
+                        "type": "string"
+                    },
+                    "subject": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string"
+                    },
+                    "attempts": {
+                        "type": "integer"
+                    },
+                    "lastError": {
+                        "type": "string"
+                    },
+                    "urgent": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "attempts",
+                    "createdAt",
+                    "id",
+                    "kind",
+                    "lastError",
+                    "sentAt",
+                    "status",
+                    "subject",
+                    "tenantId",
+                    "tenantName",
+                    "to",
+                    "urgent"
+                ]
+            },
+            "EmailSetup": {
+                "type": "object",
+                "properties": {
+                    "transport": {
+                        "type": "string"
+                    },
+                    "host": {
+                        "type": "string"
+                    },
+                    "fromAddress": {
+                        "type": "string"
+                    },
+                    "replyTo": {
+                        "type": "string"
+                    },
+                    "delivers": {
+                        "type": "boolean"
+                    },
+                    "perHour": {
+                        "type": "integer"
+                    },
+                    "perDay": {
+                        "type": "integer"
+                    },
+                    "pausedUntil": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "supportNotify": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "required": [
+                    "delivers",
+                    "fromAddress",
+                    "host",
+                    "pausedUntil",
+                    "perDay",
+                    "perHour",
+                    "replyTo",
+                    "supportNotify",
+                    "transport"
+                ]
+            },
             "Employee": {
                 "type": "object",
                 "properties": {
@@ -17193,6 +18110,10 @@
                         "readOnly": true,
                         "nullable": true
                     },
+                    "completedVersion": {
+                        "type": "string",
+                        "readOnly": true
+                    },
                     "lastActivityAt": {
                         "type": "string",
                         "format": "date-time",
@@ -17208,6 +18129,7 @@
                 "required": [
                     "assigned",
                     "completedAt",
+                    "completedVersion",
                     "courseId",
                     "createdAt",
                     "dueAt",
@@ -17519,6 +18441,78 @@
                     "memberId",
                     "recipient",
                     "verifyUrl"
+                ]
+            },
+            "FloorCheckRow": {
+                "type": "object",
+                "properties": {
+                    "lessonId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "lessonTitle": {
+                        "type": "string"
+                    },
+                    "courseId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "courseTitle": {
+                        "type": "string"
+                    },
+                    "memberId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "memberName": {
+                        "type": "string"
+                    },
+                    "checklist": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {}
+                        }
+                    },
+                    "signoff": {
+                        "type": "object",
+                        "additionalProperties": {},
+                        "nullable": true
+                    }
+                },
+                "required": [
+                    "checklist",
+                    "courseId",
+                    "courseTitle",
+                    "lessonId",
+                    "lessonTitle",
+                    "memberId",
+                    "memberName",
+                    "signoff"
+                ]
+            },
+            "FloorCheckSignOffRequest": {
+                "type": "object",
+                "properties": {
+                    "memberId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "checks": {
+                        "type": "array",
+                        "items": {
+                            "type": "boolean"
+                        }
+                    },
+                    "note": {
+                        "type": "string",
+                        "default": "",
+                        "maxLength": 1000
+                    }
+                },
+                "required": [
+                    "checks",
+                    "memberId"
                 ]
             },
             "FollowModeEnum": {
@@ -18110,6 +19104,27 @@
                     "ok"
                 ]
             },
+            "InviteEmail": {
+                "type": "object",
+                "description": "The newest invite email to someone: queued / sent / failed / suppressed / bounced.",
+                "properties": {
+                    "status": {
+                        "type": "string"
+                    },
+                    "at": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "error": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "at",
+                    "error",
+                    "status"
+                ]
+            },
             "InviteLink": {
                 "type": "object",
                 "properties": {
@@ -18186,6 +19201,17 @@
                     "displayName": {
                         "type": "string",
                         "maxLength": 200
+                    },
+                    "emailLanguage": {
+                        "default": "",
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/EmailLanguageEnum"
+                            },
+                            {
+                                "$ref": "#/components/schemas/BlankEnum"
+                            }
+                        ]
                     }
                 },
                 "required": [
@@ -18201,9 +19227,13 @@
                     },
                     "inviteLink": {
                         "type": "string"
+                    },
+                    "email": {
+                        "type": "string"
                     }
                 },
                 "required": [
+                    "email",
                     "inviteLink",
                     "member"
                 ]
@@ -18276,6 +19306,10 @@
                         "readOnly": true,
                         "nullable": true
                     },
+                    "emailLanguage": {
+                        "type": "string",
+                        "readOnly": true
+                    },
                     "signInUrl": {
                         "type": "string",
                         "readOnly": true
@@ -18283,6 +19317,15 @@
                     "invitedAt": {
                         "type": "string",
                         "format": "date-time",
+                        "readOnly": true
+                    },
+                    "inviteEmail": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/InviteEmail"
+                            }
+                        ],
+                        "nullable": true,
                         "readOnly": true
                     }
                 },
@@ -18292,8 +19335,10 @@
                     "demoTester",
                     "displayName",
                     "email",
+                    "emailLanguage",
                     "hasPin",
                     "id",
+                    "inviteEmail",
                     "invitedAt",
                     "pinLocked",
                     "role",
@@ -18360,6 +19405,9 @@
                         "type": "string",
                         "format": "uuid",
                         "nullable": true
+                    },
+                    "waiting": {
+                        "type": "boolean"
                     }
                 },
                 "required": [
@@ -19174,6 +20222,13 @@
                         "items": {
                             "type": "string"
                         }
+                    },
+                    "images": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "$ref": "#/components/schemas/PublicImage"
+                        },
+                        "description": "Pictures by item text. A pictured left item is a photo to drop a word on."
                     }
                 },
                 "required": [
@@ -19416,6 +20471,10 @@
                         "format": "date-time",
                         "readOnly": true,
                         "nullable": true
+                    },
+                    "emailLanguage": {
+                        "type": "string",
+                        "readOnly": true
                     }
                 },
                 "required": [
@@ -19424,6 +20483,7 @@
                     "demoTester",
                     "displayName",
                     "email",
+                    "emailLanguage",
                     "hasPin",
                     "id",
                     "pinLocked",
@@ -19489,6 +20549,107 @@
                     "name",
                     "progress",
                     "state"
+                ]
+            },
+            "MemberRow": {
+                "type": "object",
+                "description": "A row of the admin People page: adds the invite email's fate for invited people.",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "readOnly": true
+                    },
+                    "uid": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "tenantId": {
+                        "type": "string",
+                        "readOnly": true,
+                        "nullable": true
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "readOnly": true
+                    },
+                    "username": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "hasPin": {
+                        "type": "boolean",
+                        "readOnly": true
+                    },
+                    "pinLocked": {
+                        "type": "boolean",
+                        "readOnly": true
+                    },
+                    "displayName": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "avatar": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "role": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/RoleEnum"
+                            }
+                        ],
+                        "readOnly": true
+                    },
+                    "status": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/MemberStatusEnum"
+                            }
+                        ],
+                        "readOnly": true
+                    },
+                    "demoTester": {
+                        "type": "boolean",
+                        "readOnly": true
+                    },
+                    "accessExpiresAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true,
+                        "nullable": true
+                    },
+                    "emailLanguage": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "inviteEmail": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/InviteEmail"
+                            }
+                        ],
+                        "nullable": true,
+                        "readOnly": true
+                    }
+                },
+                "required": [
+                    "accessExpiresAt",
+                    "avatar",
+                    "demoTester",
+                    "displayName",
+                    "email",
+                    "emailLanguage",
+                    "hasPin",
+                    "id",
+                    "inviteEmail",
+                    "pinLocked",
+                    "role",
+                    "status",
+                    "tenantId",
+                    "uid",
+                    "username"
                 ]
             },
             "MemberStatusEnum": {
@@ -19580,6 +20741,15 @@
                     "code"
                 ]
             },
+            "MicPolicyEnum": {
+                "enum": [
+                    "open",
+                    "hands_only",
+                    "off"
+                ],
+                "type": "string",
+                "description": "* `open` - open\n* `hands_only` - hands_only\n* `off` - off"
+            },
             "ModeEnum": {
                 "enum": [
                     "graded",
@@ -19588,16 +20758,51 @@
                 "type": "string",
                 "description": "* `graded` - graded\n* `check` - check"
             },
+            "ModerateActionEnum": {
+                "enum": [
+                    "mute",
+                    "remove",
+                    "lower_hand",
+                    "admit",
+                    "deny",
+                    "set_role",
+                    "set_rights"
+                ],
+                "type": "string",
+                "description": "* `mute` - mute\n* `remove` - remove\n* `lower_hand` - lower_hand\n* `admit` - admit\n* `deny` - deny\n* `set_role` - set_role\n* `set_rights` - set_rights"
+            },
             "ModerateRequest": {
                 "type": "object",
+                "description": "One trainer action on one person.\n\n- mute / lower_hand / remove: as before.\n- admit / deny: let someone in from the lobby, or turn them away for this session.\n- set_role: host only; `role` is learner, cohost or observer.\n- set_rights: a per-person exception to the class rules. Each of mic, camera and\n  screen is \"allow\", \"block\" or \"class\" (follow the class rule again); leave one\n  out to keep it as it is.",
                 "properties": {
                     "action": {
-                        "$ref": "#/components/schemas/ActionEnum"
+                        "$ref": "#/components/schemas/ModerateActionEnum"
+                    },
+                    "role": {
+                        "$ref": "#/components/schemas/ModerateRoleEnum"
+                    },
+                    "mic": {
+                        "$ref": "#/components/schemas/PersonRightEnum"
+                    },
+                    "camera": {
+                        "$ref": "#/components/schemas/PersonRightEnum"
+                    },
+                    "screen": {
+                        "$ref": "#/components/schemas/PersonRightEnum"
                     }
                 },
                 "required": [
                     "action"
                 ]
+            },
+            "ModerateRoleEnum": {
+                "enum": [
+                    "learner",
+                    "cohost",
+                    "observer"
+                ],
+                "type": "string",
+                "description": "* `learner` - learner\n* `cohost` - cohost\n* `observer` - observer"
             },
             "Module": {
                 "type": "object",
@@ -19784,6 +20989,10 @@
                         "readOnly": true,
                         "nullable": true
                     },
+                    "completedVersion": {
+                        "type": "string",
+                        "readOnly": true
+                    },
                     "lastActivityAt": {
                         "type": "string",
                         "format": "date-time",
@@ -19810,6 +21019,7 @@
                 "required": [
                     "assigned",
                     "completedAt",
+                    "completedVersion",
                     "course",
                     "courseId",
                     "createdAt",
@@ -19820,6 +21030,15 @@
                     "nextLesson",
                     "progressPct"
                 ]
+            },
+            "NewLinkRequest": {
+                "type": "object",
+                "properties": {
+                    "sendEmail": {
+                        "type": "boolean",
+                        "default": false
+                    }
+                }
             },
             "NextLesson": {
                 "type": "object",
@@ -21031,6 +22250,15 @@
                     "id"
                 ]
             },
+            "PersonRightEnum": {
+                "enum": [
+                    "allow",
+                    "block",
+                    "class"
+                ],
+                "type": "string",
+                "description": "* `allow` - allow\n* `block` - block\n* `class` - class"
+            },
             "PinLoginRequest": {
                 "type": "object",
                 "properties": {
@@ -21374,6 +22602,39 @@
                 "type": "string",
                 "description": "* `normal` - Normal\n* `high` - It stops my work"
             },
+            "ProblemReasonEnum": {
+                "enum": [
+                    "wrong_answer",
+                    "words",
+                    "media",
+                    "stuck",
+                    "broken",
+                    "other"
+                ],
+                "type": "string",
+                "description": "* `wrong_answer` - The answer is wrong\n* `words` - Words are wrong or hard to read\n* `media` - Video or sound won't play\n* `stuck` - Stuck: can't go on\n* `broken` - The page looks broken\n* `other` - Something else"
+            },
+            "ProblemRequest": {
+                "type": "object",
+                "properties": {
+                    "reason": {
+                        "$ref": "#/components/schemas/ProblemReasonEnum"
+                    },
+                    "note": {
+                        "type": "string",
+                        "default": "",
+                        "maxLength": 2000
+                    },
+                    "blocking": {
+                        "type": "boolean",
+                        "default": false
+                    },
+                    "context": {}
+                },
+                "required": [
+                    "reason"
+                ]
+            },
             "ProfileRequest": {
                 "type": "object",
                 "properties": {
@@ -21622,6 +22883,22 @@
                     "status"
                 ]
             },
+            "PublicImage": {
+                "type": "object",
+                "description": "A quiz picture: an `asset:` ref (get a signed link from assets/<id>/url) or an\nhttps URL, and what it shows (screen readers and the Listen button say it).",
+                "properties": {
+                    "src": {
+                        "type": "string"
+                    },
+                    "alt": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "alt",
+                    "src"
+                ]
+            },
             "PublicOption": {
                 "type": "object",
                 "properties": {
@@ -21629,7 +22906,11 @@
                         "type": "string"
                     },
                     "text": {
-                        "type": "string"
+                        "type": "string",
+                        "description": "Blank for a picture answer: its image.alt names it."
+                    },
+                    "image": {
+                        "$ref": "#/components/schemas/PublicImage"
                     }
                 },
                 "required": [
@@ -21739,6 +23020,18 @@
                     "critical": {
                         "type": "boolean",
                         "description": "Sent (true) only for a must-know question: missing it fails the attempt."
+                    },
+                    "image": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/PublicImage"
+                            }
+                        ],
+                        "description": "A photo of what it asks about."
+                    },
+                    "audio": {
+                        "type": "string",
+                        "description": "A recorded Coach Ray clip reading the question (asset: ref or https URL)."
                     }
                 },
                 "required": [
@@ -22271,6 +23564,43 @@
                 "type": "string",
                 "description": "* `confirmed` - Confirmed\n* `cancelled` - Cancelled"
             },
+            "Release": {
+                "type": "object",
+                "description": "One version in a course's changelog (versioning.Release.as_json).",
+                "properties": {
+                    "version": {
+                        "type": "string"
+                    },
+                    "date": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "kind": {
+                        "$ref": "#/components/schemas/ReleaseKindEnum"
+                    },
+                    "changes": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ChangeGroup"
+                        }
+                    }
+                },
+                "required": [
+                    "changes",
+                    "date",
+                    "kind",
+                    "version"
+                ]
+            },
+            "ReleaseKindEnum": {
+                "enum": [
+                    "major",
+                    "minor",
+                    "patch"
+                ],
+                "type": "string",
+                "description": "* `major` - major\n* `minor` - minor\n* `patch` - patch"
+            },
             "ReplyRequest": {
                 "type": "object",
                 "properties": {
@@ -22458,6 +23788,74 @@
                     }
                 }
             },
+            "RetrainLearner": {
+                "type": "object",
+                "properties": {
+                    "enrollmentId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "memberId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "completedAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "completedVersion": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "completedAt",
+                    "completedVersion",
+                    "enrollmentId",
+                    "memberId",
+                    "name"
+                ]
+            },
+            "RetrainRequest": {
+                "type": "object",
+                "description": "Reopen finished passes for retraining after a major version.",
+                "properties": {
+                    "enrollmentIds": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "maxItems": 5000,
+                        "minItems": 1
+                    },
+                    "dueOn": {
+                        "type": "string",
+                        "format": "date"
+                    }
+                },
+                "required": [
+                    "dueOn",
+                    "enrollmentIds"
+                ]
+            },
+            "RetrainResult": {
+                "type": "object",
+                "properties": {
+                    "reopened": {
+                        "type": "integer"
+                    },
+                    "skipped": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "reopened",
+                    "skipped"
+                ]
+            },
             "ReviewCitation": {
                 "type": "object",
                 "properties": {
@@ -22644,6 +24042,61 @@
                 "type": "string",
                 "description": "* `superadmin` - Superadmin\n* `tenant_admin` - Tenant Admin\n* `instructor` - Instructor\n* `learner` - Learner\n* `b2c_customer` - B2C Customer"
             },
+            "RoomControlActionEnum": {
+                "enum": [
+                    "policy",
+                    "mute_all",
+                    "lock",
+                    "unlock",
+                    "lobby_on",
+                    "lobby_off",
+                    "eyes_up",
+                    "eyes_down",
+                    "timer",
+                    "clear_timer",
+                    "spotlight",
+                    "clear_spotlight",
+                    "call_on",
+                    "clear_call_on"
+                ],
+                "type": "string",
+                "description": "* `policy` - policy\n* `mute_all` - mute_all\n* `lock` - lock\n* `unlock` - unlock\n* `lobby_on` - lobby_on\n* `lobby_off` - lobby_off\n* `eyes_up` - eyes_up\n* `eyes_down` - eyes_down\n* `timer` - timer\n* `clear_timer` - clear_timer\n* `spotlight` - spotlight\n* `clear_spotlight` - clear_spotlight\n* `call_on` - call_on\n* `clear_call_on` - clear_call_on"
+            },
+            "RoomControlRequest": {
+                "type": "object",
+                "description": "One trainer action on the whole room (POST sessions/<id>/room).\n\n- policy: set any of micPolicy, cameraPolicy, screenPolicy.\n- mute_all: microphones off for every learner and no exceptions (it sticks: the media\n  server refuses to let them unmute until the trainer opens mics again).\n- lock / unlock, lobby_on / lobby_off, eyes_up / eyes_down.\n- timer (seconds, optional label) / clear_timer.\n- spotlight (memberId) / clear_spotlight.\n- call_on (memberId) / clear_call_on: give someone the floor from the hand queue.",
+                "properties": {
+                    "action": {
+                        "$ref": "#/components/schemas/RoomControlActionEnum"
+                    },
+                    "micPolicy": {
+                        "$ref": "#/components/schemas/MicPolicyEnum"
+                    },
+                    "cameraPolicy": {
+                        "$ref": "#/components/schemas/CameraPolicyEnum"
+                    },
+                    "screenPolicy": {
+                        "$ref": "#/components/schemas/ScreenPolicyEnum"
+                    },
+                    "seconds": {
+                        "type": "integer",
+                        "maximum": 3600,
+                        "minimum": 10
+                    },
+                    "label": {
+                        "type": "string",
+                        "default": "",
+                        "maxLength": 60
+                    },
+                    "memberId": {
+                        "type": "string",
+                        "format": "uuid"
+                    }
+                },
+                "required": [
+                    "action"
+                ]
+            },
             "RuleEnum": {
                 "enum": [
                     "lessons_completed",
@@ -22779,6 +24232,14 @@
                 "type": "string",
                 "description": "* `1.2` - 1.2\n* `2004` - 2004"
             },
+            "ScreenPolicyEnum": {
+                "enum": [
+                    "trainers_only",
+                    "everyone"
+                ],
+                "type": "string",
+                "description": "* `trainers_only` - trainers_only\n* `everyone` - everyone"
+            },
             "SeatInviteAnswerRequest": {
                 "type": "object",
                 "properties": {
@@ -22832,6 +24293,16 @@
                     "id",
                     "name"
                 ]
+            },
+            "SectionEnum": {
+                "enum": [
+                    "Added",
+                    "Changed",
+                    "Fixed",
+                    "Removed"
+                ],
+                "type": "string",
+                "description": "* `Added` - Added\n* `Changed` - Changed\n* `Fixed` - Fixed\n* `Removed` - Removed"
             },
             "SectionRequest": {
                 "type": "object",
@@ -22960,6 +24431,24 @@
                             "additionalProperties": {}
                         }
                     },
+                    "room": {
+                        "type": "object",
+                        "additionalProperties": {}
+                    },
+                    "people": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {}
+                        }
+                    },
+                    "lobby": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {}
+                        }
+                    },
                     "joinCode": {
                         "type": "string",
                         "nullable": true
@@ -22999,9 +24488,12 @@
                     "huddle",
                     "id",
                     "joinCode",
+                    "lobby",
                     "me",
+                    "people",
                     "pointer",
                     "provider",
+                    "room",
                     "serverTime",
                     "status",
                     "title",
@@ -23515,6 +25007,17 @@
                             }
                         ],
                         "default": 14
+                    },
+                    "emailLanguage": {
+                        "default": "",
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/EmailLanguageEnum"
+                            },
+                            {
+                                "$ref": "#/components/schemas/BlankEnum"
+                            }
+                        ]
                     }
                 },
                 "required": [
@@ -23935,6 +25438,27 @@
                     "status"
                 ]
             },
+            "TestEmailRequest": {
+                "type": "object",
+                "properties": {
+                    "to": {
+                        "type": "string",
+                        "format": "email",
+                        "minLength": 1
+                    },
+                    "language": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/EmailLanguageEnum"
+                            }
+                        ],
+                        "default": "en"
+                    }
+                },
+                "required": [
+                    "to"
+                ]
+            },
             "TokenResponse": {
                 "type": "object",
                 "properties": {
@@ -24109,6 +25633,21 @@
                     "publishedAt",
                     "publishedBy",
                     "sha256"
+                ]
+            },
+            "VersionCount": {
+                "type": "object",
+                "properties": {
+                    "version": {
+                        "type": "string"
+                    },
+                    "learners": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "learners",
+                    "version"
                 ]
             },
             "Voice": {

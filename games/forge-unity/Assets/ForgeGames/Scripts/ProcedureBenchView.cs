@@ -37,6 +37,22 @@ namespace SoteriaForge.Games
         private string _conditionText = "";
         private Vector2 _scroll, _doneScroll;
 
+        // In a 3D room (the HazCom Eyewash Drill) the deck sits on the right and the room
+        // shows what each step does (ForgeWorld beats). A view can also run a sped-up
+        // clock on one step: config.timer = {step, minutes, seconds, prompts: [{at, text}],
+        // stop}. At each prompt the learner chooses to keep going or to stop (the `stop`
+        // trap, which is how "it feels better, can I stop?" gets scored).
+        private ForgeWorld _world;
+        private JObject _timer;
+        private float _timerStart = -1f;
+        private int _prompt;
+        private string _asking;
+
+        protected override bool ShowsWorld => _world != null;
+
+        private float TimerSeconds => _timer != null ? (float?)_timer["seconds"] ?? 30f : 30f;
+        private float TimerMinutes => _timer != null ? (float?)_timer["minutes"] ?? 15f : 15f;
+
         protected override string BriefingArt => "bench-bg";
 
         protected override string HowToPlay =>
@@ -47,7 +63,10 @@ namespace SoteriaForge.Games
 
         protected override void Prepare()
         {
+            _world = ForgeWorld.Current;
+            if (_world != null && _world.Rig != null && _world.Stands.Count > 0) _world.Rig.Stand(_world.Stands[0], true);
             var config = Session.Config;
+            _timer = config["timer"] as JObject;
             foreach (JObject step in config["steps"] as JArray ?? new JArray())
             {
                 _labels[(string)step["id"]] = (string)step["label"];
@@ -94,6 +113,8 @@ namespace SoteriaForge.Games
                 {
                     var card = _cards.FirstOrDefault(c => c.Id == id);
                     if (card != null) { _cards.Remove(card); _done.Add(card); }
+                    // The room shows last shift's work as done (water on, and so on).
+                    _world?.PlayBeat(id);
                 }
             }
         }
@@ -105,14 +126,33 @@ namespace SoteriaForge.Games
         {
             var intro = (string)Session.Config["briefing"] ?? "";
             if (!string.IsNullOrEmpty(_conditionText)) intro += "\n\n<b>Today:</b> " + _conditionText;
-            if (_inherited.Count > 0) intro += "\n\n<b>Handover:</b> the last shift started this job and left it. Check their work: flag the step they got wrong before you redo it.";
+            if (_inherited.Count > 0)
+            {
+                var handover = (string)Session.Config["handover"] ?? "the last shift started this job and left it.";
+                intro += "\n\n<b>Handover:</b> " + handover + " Check their work: flag the step they got wrong before you redo it.";
+            }
             return intro;
         }
 
-        protected override void OnBegin() => ForgeGameAudio.Instance.Play(ForgeGameAudio.Cue.Whoosh, 0.6f);
+        protected override void OnBegin()
+        {
+            ForgeGameAudio.Instance.Play(ForgeGameAudio.Cue.Whoosh, 0.6f);
+            var line = Line("intro");
+            if (line != null) ForgeGameAudio.Instance.Voice(line);
+        }
+
+        protected override void OnEnded(GameOutcome outcome)
+        {
+            var line = Line(outcome.Critical != null ? "critical" : outcome.Passed ? "pass" : "not-yet");
+            if (line != null) ForgeGameAudio.Instance.Voice(line);
+        }
+
+        /// <summary>Ray's clip for a moment, if the view names one (config.voice).</summary>
+        private string Line(string moment) => (string)(Session.Config["voice"] as JObject)?[moment];
 
         protected override void DrawPlay(Rect canvas)
         {
+            if (_world != null) { DrawRoom(canvas); return; }
             G.Backdrop(canvas, G.ArtTexture("bench-bg"), 0.62f);
 
             // Left: the job so far, in the order it was done.
@@ -152,6 +192,95 @@ namespace SoteriaForge.Games
             GUI.EndScrollView();
         }
 
+        /// <summary>
+        /// The room layout: the job so far as a short strip at the bottom left, the deck
+        /// on the right, the clock at the top when it runs, and the room in between.
+        /// </summary>
+        private void DrawRoom(Rect canvas)
+        {
+            var left = G.Panel(new Rect(16, canvas.height - 236, 420, 220), true);
+            GUI.Label(new Rect(left.x, left.y, left.width, 30), "THE JOB SO FAR", G.Heading);
+            var listArea = new Rect(left.x, left.y + 34, left.width, left.height - 34);
+            var rowH = 40f;
+            _doneScroll = GUI.BeginScrollView(listArea, _doneScroll, new Rect(0, 0, listArea.width - 20, Mathf.Max(listArea.height, _done.Count * rowH)));
+            for (var i = 0; i < _done.Count; i++)
+            {
+                var card = _done[i];
+                var y = i * rowH;
+                var inherited = _inherited.Contains(card.Id) && !_flagged.Contains(card.Id);
+                G.Fill(new Rect(0, y, listArea.width - 20, rowH - 4), new Color(0.1f, 0.12f, 0.1f, 0.9f));
+                G.Lamp(new Vector2(14, y + (rowH - 4) / 2), 7, inherited ? G.Yellow : G.Green);
+                GUI.Label(new Rect(30, y + 2, listArea.width - (inherited ? 140 : 56), rowH - 6), $"{i + 1}. {card.Label}", G.Small);
+                if (inherited && G.Button(new Rect(listArea.width - 104, y + 4, 80, rowH - 12), "FLAG", false))
+                    Flag(card);
+            }
+            GUI.EndScrollView();
+
+            var right = G.Panel(new Rect(canvas.width - 476, 76, 460, canvas.height - 92), false);
+            GUI.Label(new Rect(right.x, right.y, right.width, 30), "WHAT DO YOU DO NEXT?", G.Heading);
+            if (!string.IsNullOrEmpty(_conditionText))
+                GUI.Label(new Rect(right.x, right.y + 30, right.width, 40), "<color=#f5c518>Today: " + G.FirstSentence(_conditionText) + "</color>", new GUIStyle(G.Small) { richText = true, wordWrap = true });
+            var top = string.IsNullOrEmpty(_conditionText) ? 38f : 76f;
+            var deckArea = new Rect(right.x, right.y + top, right.width, right.height - top);
+            var cardH = 58f;
+            _scroll = GUI.BeginScrollView(deckArea, _scroll, new Rect(0, 0, deckArea.width - 20, _cards.Count * (cardH + 6)));
+            for (var i = 0; i < _cards.Count; i++)
+            {
+                var card = _cards[i];
+                var shake = card.Shake > 0 ? Mathf.Sin(Time.time * 60f) * 8f * card.Shake : 0f;
+                if (card.Shake > 0) card.Shake = Mathf.Max(0, card.Shake - Time.deltaTime * 2f);
+                var r = new Rect(shake, i * (cardH + 6), deckArea.width - 20, cardH);
+                if (G.Card(r, card.Label, card.Shake > 0 ? G.Red : G.Orange, _asking == null)) { Do(card); break; }
+            }
+            GUI.EndScrollView();
+
+            DrawTimer(canvas);
+        }
+
+        private void DrawTimer(Rect canvas)
+        {
+            if (_timer == null || _timerStart < 0f) return;
+            var now = _asking != null ? _askedAt : Time.time;
+            var elapsed = Mathf.Clamp01((now - _timerStart) / TimerSeconds);
+            var minutes = elapsed * TimerMinutes;
+            var done = elapsed >= 1f;
+            var box = G.Panel(new Rect(460, 12, 330, 74), false);
+            var clock = $"{Mathf.FloorToInt(minutes):00}:{Mathf.FloorToInt(minutes * 60f % 60f):00}";
+            GUI.Label(new Rect(box.x, box.y - 4, box.width, 40), done ? "DONE  " + clock : ((string)_timer["label"] ?? "TIME") + "  " + clock, G.Heading);
+            G.Fill(new Rect(box.x, box.y + 36, box.width, 10), new Color(1, 1, 1, 0.15f));
+            G.Fill(new Rect(box.x, box.y + 36, box.width * elapsed, 10), done ? G.Green : G.Yellow);
+
+            // The "can I stop?" moments. While one is up the clock holds.
+            var prompts = _timer["prompts"] as JArray ?? new JArray();
+            if (_asking == null && _prompt < prompts.Count && minutes >= ((float?)prompts[_prompt]["at"] ?? 99f))
+            {
+                _asking = (string)prompts[_prompt]["text"] ?? "";
+                _askedAt = Time.time;
+                ForgeGameAudio.Instance.Play("ui-tap", 0.8f);
+            }
+            if (_asking == null) return;
+            var ask = G.Panel(new Rect(canvas.width / 2 - 340, canvas.height / 2 - 110, 560, 200), true);
+            GUI.Label(new Rect(ask.x, ask.y, ask.width, 90), "\"" + _asking + "\"", new GUIStyle(G.Body) { wordWrap = true });
+            if (G.Button(new Rect(ask.x, ask.yMax - 56, 260, 52), (string)_timer["keepLabel"] ?? "KEEP GOING", true)) Resume();
+            if (G.Button(new Rect(ask.xMax - 260, ask.yMax - 56, 260, 52), (string)_timer["stopLabel"] ?? "STOP NOW", false))
+            {
+                Resume();
+                var stop = _cards.FirstOrDefault(c => c.Id == (string)_timer["stop"]);
+                if (stop != null) Do(stop);
+                _timerStart = -1f;
+            }
+        }
+
+        private float _askedAt;
+
+        private void Resume()
+        {
+            _prompt++;
+            _asking = null;
+            // The clock didn't run while she was asking.
+            _timerStart += Time.time - _askedAt;
+        }
+
         private void Do(Card card)
         {
             var before = Session.Outcome;
@@ -160,6 +289,7 @@ namespace SoteriaForge.Games
             var audio = ForgeGameAudio.Instance;
             if (card.Trap)
             {
+                _world?.PlayBeat(card.Id);
                 _cards.Remove(card);
                 Say((card.Critical ? "<b>That shortcut kills people.</b> " : "<b>Shortcut.</b> ") + card.Why, card.Critical ? G.Red : G.Yellow, 6f, card.Critical);
                 return;
@@ -185,6 +315,8 @@ namespace SoteriaForge.Games
             if (existing != null) _done.Remove(existing);
             _done.Add(card);
             var id = card.Id;
+            _world?.PlayBeat(id);
+            if (_timer != null && id == (string)_timer["step"]) { _timerStart = Time.time; _prompt = 0; }
             if (id.Contains("bleed") || id.Contains("accumulator")) audio.Play(ForgeGameAudio.Cue.Bleed, 0.8f);
             else if (id.Contains("lock") || id.Contains("tag")) audio.Play(ForgeGameAudio.Cue.Lock, 0.9f);
             else if (id.Contains("isolate") || id.Contains("valve")) audio.Play(ForgeGameAudio.Cue.Valve, 0.8f);

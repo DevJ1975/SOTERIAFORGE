@@ -105,7 +105,7 @@ namespace SoteriaForge.EditorTools
         /// The Forge games player: one scene for every format-3 game. With no cmi5 launch
         /// it plays the preview set on the session (Hazard Hunt by default; set
         /// PreviewGame to "preview-bench" for Procedure Bench, "preview-storeroom" or
-        /// "preview-gloves" for the HazCom 3D rooms once they are built).
+        /// "preview-gloves", "preview-labels", "preview-eyewash", "preview-spillbay" for the HazCom 3D rooms once they are built).
         /// </summary>
         [MenuItem("Soteria Forge/Create Games Scene")]
         public static void CreateGamesScene()

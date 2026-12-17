@@ -161,24 +161,24 @@
       "id": "rtk-ca-06",
       "objective": "HAZCOM.CA",
       "type": "mcq",
-      "prompt": "You report a leaking drum. Can you be punished for reporting?",
+      "prompt": "You report a leaking drum. What does California law say about punishing you for it?",
       "points": 1,
       "options": [
         {
           "id": "a",
-          "text": "Yes, if it slows production"
+          "text": "It's allowed if it slows production"
         },
         {
           "id": "b",
-          "text": "Only if you're new"
+          "text": "It's allowed if you're new"
         },
         {
           "id": "c",
-          "text": "Only on night shift"
+          "text": "It's allowed on night shift"
         },
         {
           "id": "d",
-          "text": "No, reporting a hazard is protected",
+          "text": "It's illegal to punish you for reporting a hazard",
           "isCorrect": true
         }
       ],

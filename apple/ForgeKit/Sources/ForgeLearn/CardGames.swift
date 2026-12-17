@@ -19,6 +19,11 @@ public struct CardGameConfig: Decodable, Sendable, Equatable {
         public var imageUrl: String?
         /// flip_reveal: what's on the back.
         public var revealText: String?
+        /// What the picture shows; the label stands in when there's none.
+        public var imageAlt: String?
+        /// Show the picture without the word (for learners who don't read). The label is
+        /// still the card's spoken name for VoiceOver and Listen.
+        public var pictureOnly: Bool?
     }
 
     public struct Pair: Decodable, Sendable, Equatable, Identifiable {
@@ -30,6 +35,9 @@ public struct CardGameConfig: Decodable, Sendable, Equatable {
     public struct Bucket: Decodable, Sendable, Equatable, Identifiable, Hashable {
         public var id: String
         public var label: String
+        /// A picture of the real bin or cabinet, so the box reads without words.
+        public var imageUrl: String?
+        public var imageAlt: String?
     }
 
     public struct Scenario: Decodable, Sendable, Equatable, Identifiable {
@@ -72,6 +80,41 @@ public struct CardGameConfig: Decodable, Sendable, Equatable {
     public var spots: [Spot]?
     public var removeLabel: String?
     public var proceedLabel: String?
+    /// A recorded Coach Ray clip reading the title and instructions.
+    public var audioUrl: String?
+    /// scenario_cards: "cards" (default), "story" or "document".
+    public var mode: String?
+
+    /// What Listen reads when there's no clip: the title, how to play and the names of
+    /// everything on screen; never the answers. Same as the web's `gameSpeech`
+    /// (libs/games/src/lib/game-player.component.ts).
+    public var speech: String {
+        let trimmed = title.trimmingCharacters(in: .whitespaces)
+        var parts = [trimmed.last.map { ".!?".contains($0) } == true ? trimmed : "\(trimmed)."]
+        switch knownKind {
+        case .sortBuckets:
+            parts.append("Drag each card into the box where it belongs.")
+            parts.append("The boxes are: \((buckets ?? []).map(\.label).joined(separator: ", ")).")
+            parts.append("The cards are: \((cards ?? []).map(\.label).joined(separator: ", ")).")
+        case .matchPairs:
+            parts.append("Turn over two cards at a time and find the pairs that go together.")
+        case .flipReveal:
+            parts.append("Tap each card to turn it over.")
+        case .inspectHotspots:
+            parts.append("Look at every marked spot on the picture. Say if each one is OK or a defect, then decide.")
+        case .scenarioCards:
+            parts.append("For each situation, pick the best thing to do.")
+            if (mode ?? "cards") == "cards" {
+                for scenario in scenarios ?? [] {
+                    parts.append(scenario.prompt)
+                    parts.append(scenario.choices.map(\.text).joined(separator: ". "))
+                }
+            }
+        case nil:
+            break
+        }
+        return parts.filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }.joined(separator: " ")
+    }
 
     /// Nil for a kind this build doesn't know.
     public var knownKind: Kind? { Kind(rawValue: kind) }

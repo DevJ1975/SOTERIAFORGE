@@ -1,0 +1,622 @@
+{
+  "objectives": [
+    {
+      "tag": "GI.LOTO.1",
+      "text": "Identify every live and stored energy source on a machine, including one missing from its procedure, and say how each is controlled."
+    },
+    {
+      "tag": "GI.LOTO.2",
+      "text": "Put the six lockout steps in order and explain why verification proves zero energy before anyone reaches in."
+    },
+    {
+      "tag": "GI.LOTO.3",
+      "text": "Tell authorized, affected and other employees apart and state what each may and may not do."
+    },
+    {
+      "tag": "GI.LOTO.4",
+      "text": "Apply only your own lock, never work under or remove someone else's, and restore equipment safely."
+    }
+  ],
+  "goals": [
+    "Find every energy source, live or stored.",
+    "Run the six steps in order and prove zero energy.",
+    "Know your role: authorized, affected or other.",
+    "Your lock, your key. Never someone else's."
+  ],
+  "goalsSay": "By the end of this lesson you'll be able to find every energy source on a machine, live or stored. You'll run the six lockout steps in order and prove the machine is at zero energy. You'll know your role: authorized, affected, or other. And you'll live by one rule: your lock, your key, never someone else's.",
+  "notes": {
+    "a3": "Ask for a machine here with stored energy: an air cylinder, a raised platen, a spring.",
+    "a5": "Transition to the sort. Untimed; retries allowed.",
+    "b1": "Show this site's written energy control program and one machine-specific procedure.",
+    "b3": "Normal stop first; it keeps the machine from being stopped mid-cycle.",
+    "b4": "Stress that interlocks and e-stops are not isolation devices.",
+    "b6": "Bring a bleed valve or show one on a real machine.",
+    "b8": "Status note only. Learners follow 1910.147 as written; check the regulatory watch before teaching.",
+    "c1": "Name the authorized employees in this area. Online training doesn't qualify anyone as authorized; the employer still trains and verifies at the machine (1910.147(c)(7)).",
+    "c2": "Walk through this site's lock removal procedure for an absent employee.",
+    "c3": "Ask: who tells the operators the machine is coming back on?",
+    "c4": "Transition to Lockout Breakout. Critical steps missed cap the score."
+  },
+  "critical": ["k2", "loto-01", "loto-10", "loto-03"],
+  "fix": {
+    "k2": {
+      "options": {
+        "b": "Stored air can still move it; bleed it.",
+        "d": "Only electrical energy needs to be controlled, so the air can stay."
+      }
+    },
+    "loto-01": {
+      "options": {
+        "b": "Lower the ram or block it",
+        "d": "Turn off the work lights and put a tag on the press controls"
+      },
+      "incorrect": "Locking out the power doesn't hold up the ram. It's stored gravity energy: lower it or block it. [29 CFR 1910.147(d)(5)(i)]"
+    },
+    "loto-02": {
+      "incorrect": "A panel light isn't stored energy. Trapped air, compressed springs and turning flywheels all are. [29 CFR 1910.147(d)(5)]"
+    },
+    "loto-03": {
+      "prompt": "This conveyor's procedure lists the disconnect and the air valve. The hydraulic unit you see here has its own feed, and it isn't on the procedure. What do you do?",
+      "options": {
+        "d": "Lock it out too, and stop until the procedure is fixed",
+        "b": "Put a tag on it only, since it isn't on the written procedure"
+      },
+      "incorrect": "Every source that can move the machine is locked out, listed or not. Then stop and get the procedure corrected. [29 CFR 1910.147(d)(3)]"
+    },
+    "loto-04": {
+      "incorrect": "After locks and tags, release or block stored energy. Verify comes after that. [29 CFR 1910.147(d)(4)-(d)(6)]"
+    },
+    "loto-05": {
+      "options": {
+        "b": "To prove it can't start",
+        "a": "To test that the start button itself still works after the shutdown"
+      },
+      "incorrect": "It's not testing the button. The try-start proves isolation worked before anyone reaches in. [29 CFR 1910.147(d)(6)]"
+    },
+    "loto-06": {
+      "options": {
+        "c": "Return them to off",
+        "a": "Leave them in the run position so you can tell it's locked"
+      },
+      "incorrect": "Left in run, the machine starts the moment the lock comes off. Return controls to off or neutral. [29 CFR 1910.147 Appendix A]"
+    },
+    "loto-07": {
+      "incorrect": "You run the machine, so you're an affected employee: you're told about the lockout and stay hands off. [29 CFR 1910.147(b)]"
+    },
+    "loto-08": {
+      "options": {
+        "a": "Leave it alone",
+        "c": "Restart it if the tag on it is more than a shift old"
+      },
+      "incorrect": "Nobody but the person who locked it may remove the lock, and nobody restarts it. Leave it alone. [29 CFR 1910.147(c)(7)(i)(C)]"
+    },
+    "loto-09": {
+      "options": {
+        "b": "Only a trained authorized employee",
+        "d": "The machine operator, always, since they know the machine best"
+      },
+      "incorrect": "Knowing the machine isn't the same as being trained to lock it out. Only authorized employees apply locks to service it. [29 CFR 1910.147(b), (c)(7)(i)(A)]"
+    },
+    "loto-10": {
+      "options": {
+        "c": "Add your own lock and verify yourself"
+      },
+      "incorrect": "Their lock protects them, not you, and keys and tags aren't yours to use. Add your own lock and verify before you start. [29 CFR 1910.147(d)(4), (f)(3)]"
+    },
+    "loto-11": {
+      "options": {
+        "d": "Whoever the removal procedure names",
+        "b": "Anyone with bolt cutters, as long as a supervisor says it's OK"
+      },
+      "incorrect": "Not the next shift or bolt cutters. Only the plant's specific removal procedure, with every check, can take off an absent person's lock. [29 CFR 1910.147(e)(3)]"
+    },
+    "loto-12": {
+      "options": {
+        "a": "Only they know they're clear",
+        "c": "Locks are expensive and each one is assigned to one person by number"
+      },
+      "incorrect": "It isn't about cost or tradition. Only the person who put it on knows they and their tools are clear. [29 CFR 1910.147(e)(3)]"
+    }
+  },
+  "addQuiz": [
+    {
+      "id": "k4",
+      "type": "mcq",
+      "prompt": "What is the worker in this picture doing?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Testing the gauge"
+        },
+        {
+          "id": "b",
+          "text": "Turning the air up for the restart"
+        },
+        {
+          "id": "c",
+          "text": "Checking the paint on the valve"
+        },
+        {
+          "id": "d",
+          "text": "Bleeding the stored air to zero",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Bleed stored air until the gauge reads zero.",
+        "incorrect": "This is releasing stored energy: opening the bleed valve until the gauge reads zero."
+      },
+      "image": {
+        "src": "picture:bleed_valve",
+        "alt": "A hand opening a bleed valve while the pressure gauge drops to zero."
+      }
+    },
+    {
+      "id": "k5",
+      "type": "mcq",
+      "prompt": "Everyone is clear. What step is the worker in this picture doing?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Verify: trying the start with the machine locked out",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Restarting the machine for production"
+        },
+        {
+          "id": "c",
+          "text": "Shutting the machine down"
+        },
+        {
+          "id": "d",
+          "text": "Testing the button before applying the locks, so they know it works"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Verify: try to start it. Nothing should move. Then return the control to off.",
+        "incorrect": "With locks on and everyone clear, pressing start is the verify step. Nothing should move."
+      },
+      "image": {
+        "src": "picture:try_start",
+        "alt": "A worker pressing the start button on a locked-out conveyor while everyone stands clear."
+      }
+    },
+    {
+      "id": "k6",
+      "type": "mcq",
+      "prompt": "Three workers are on this job. How many locks belong on the hasp?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "One, the lead's"
+        },
+        {
+          "id": "b",
+          "text": "Three, one for each worker",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Two, for the two shifts"
+        },
+        {
+          "id": "d",
+          "text": "One, plus a tag with all three names written on it so everyone is covered"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Each person working on it puts on their own lock.",
+        "incorrect": "One lock protects one person. Each worker adds their own. A tag with names isn't a lock."
+      },
+      "image": {
+        "src": "picture:lock_hasp",
+        "alt": "A red lockout hasp on a disconnect with three personal locks, each with a name tag."
+      }
+    },
+    {
+      "id": "k7",
+      "type": "mcq",
+      "prompt": "A conveyor jams. The operator wants to reach in fast with the conveyor stopped but not locked. What's the call?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Hold the stop button"
+        },
+        {
+          "id": "b",
+          "text": "Reach in quickly"
+        },
+        {
+          "id": "c",
+          "text": "Lock it out first",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Ask someone to watch the start button"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. A quick fix is still servicing. Lock it out first.",
+        "incorrect": "Stopped isn't locked. Holding a button or a lookout can fail. Lock it out first."
+      },
+      "critical": true
+    },
+    {
+      "id": "k8",
+      "type": "mcq",
+      "prompt": "Which of these is an energy-isolating device?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "The e-stop"
+        },
+        {
+          "id": "b",
+          "text": "The stop button"
+        },
+        {
+          "id": "c",
+          "text": "A guard interlock"
+        },
+        {
+          "id": "d",
+          "text": "A disconnect switch",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Disconnects, valves and blocks isolate energy. Buttons and interlocks don't.",
+        "incorrect": "Stop buttons, interlocks and e-stops are controls, not isolation. Use the disconnect."
+      }
+    },
+    {
+      "id": "k9",
+      "type": "mcq",
+      "prompt": "The job is done. Before you remove your lock, what must be true?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Tools out, guards on, everyone clear and told",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Only that your part is done"
+        },
+        {
+          "id": "c",
+          "text": "Only that the shift is over"
+        },
+        {
+          "id": "d",
+          "text": "The operator has already pressed start once to check that it runs"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Tools and parts out, guards back on, people clear and notified. [29 CFR 1910.147(e)(1)-(2)]",
+        "incorrect": "Before removing your lock: tools out, guards on, everyone clear and told. [29 CFR 1910.147(e)(1)-(2)]"
+      }
+    },
+    {
+      "id": "k10",
+      "type": "mcq",
+      "prompt": "What does a tag alone, with no lock, give you?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Only a warning",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "The same protection as a lock"
+        },
+        {
+          "id": "c",
+          "text": "Permission to work"
+        },
+        {
+          "id": "d",
+          "text": "Protection for the whole crew, as long as it's signed and dated"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. A tag is a warning, not a physical block. [29 CFR 1910.147(c)(3)]",
+        "incorrect": "A tag doesn't stop anyone from turning the power on. It's only a warning. [29 CFR 1910.147(c)(3)]"
+      }
+    }
+  ],
+  "addBank": [
+    {
+      "id": "loto-13",
+      "objective": "GI.LOTO.1",
+      "type": "mcq",
+      "prompt": "How many energy sources do you see on this wall?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "None, because the machine is not running at the moment"
+        },
+        {
+          "id": "b",
+          "text": "One: the electric disconnect"
+        },
+        {
+          "id": "c",
+          "text": "Two: electric and air"
+        },
+        {
+          "id": "d",
+          "text": "Three: electric, air and hydraulic",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Electric, air and hydraulic. Each one gets isolated and locked.",
+        "incorrect": "Count them: the disconnect, the air valve and the hydraulic unit. Each one gets locked."
+      },
+      "image": {
+        "src": "picture:energy_panel",
+        "alt": "A maintenance bay wall with an electrical disconnect, an air supply valve with a gauge, and a hydraulic power unit."
+      }
+    },
+    {
+      "id": "loto-14",
+      "objective": "GI.LOTO.1",
+      "type": "mcq",
+      "prompt": "The supply valve is closed, but this cylinder's gauge still shows pressure. What is that?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Stored energy that still has to be released",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "A broken gauge"
+        },
+        {
+          "id": "c",
+          "text": "Normal; ignore it"
+        },
+        {
+          "id": "d",
+          "text": "Energy that's already locked out"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Stored air can still move the cylinder. Bleed it. [29 CFR 1910.147(d)(5)]",
+        "incorrect": "A gauge with pressure means stored energy. Bleed it before anyone reaches in. [29 CFR 1910.147(d)(5)]"
+      },
+      "image": {
+        "src": "picture:stored_energy",
+        "alt": "A pneumatic cylinder with its gauge still reading pressure after the supply valve is closed."
+      },
+      "critical": true
+    },
+    {
+      "id": "loto-15",
+      "objective": "GI.LOTO.1",
+      "type": "mcq",
+      "prompt": "What does this card beside the conveyor tell the authorized employee?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "The production schedule"
+        },
+        {
+          "id": "b",
+          "text": "The energy sources and how to control each one",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "The operator's name"
+        },
+        {
+          "id": "d",
+          "text": "Who to call for a jam"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. A machine-specific procedure lists each energy source and how to control it. [29 CFR 1910.147(c)(4)]",
+        "incorrect": "This is the machine's lockout procedure: each energy source and how to control it. [29 CFR 1910.147(c)(4)]"
+      },
+      "image": {
+        "src": "picture:procedure_card",
+        "alt": "A laminated machine-specific lockout procedure card hanging beside a conveyor, listing three energy sources."
+      }
+    },
+    {
+      "id": "loto-16",
+      "objective": "GI.LOTO.3",
+      "type": "mcq",
+      "prompt": "Who in this picture may put a lock on the conveyor to service it?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "The forklift driver"
+        },
+        {
+          "id": "b",
+          "text": "The operator"
+        },
+        {
+          "id": "c",
+          "text": "The maintenance tech",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Any of them, as long as they each use their own lock"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. The authorized employee, here the maintenance tech, locks out to service it.",
+        "incorrect": "Only an authorized employee locks out to service it. Here that's the maintenance tech."
+      },
+      "image": {
+        "src": "picture:three_roles",
+        "alt": "Three plant workers beside a locked-out conveyor: a maintenance tech with a lock, an operator, and a forklift driver passing by."
+      }
+    },
+    {
+      "id": "loto-17",
+      "objective": "GI.LOTO.4",
+      "type": "mcq",
+      "prompt": "This lock hangs alone in an empty bay. Its owner went home. What happens now?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "The supervisor lifts it off"
+        },
+        {
+          "id": "b",
+          "text": "The next shift cuts it off"
+        },
+        {
+          "id": "c",
+          "text": "Anyone can lift it off"
+        },
+        {
+          "id": "d",
+          "text": "Only the plant's removal procedure takes it off",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. The removal procedure: verify they're gone, try to reach them, tell them before they return. [29 CFR 1910.147(e)(3)]",
+        "incorrect": "No cutting, no shortcuts. Only the plant's specific removal procedure. [29 CFR 1910.147(e)(3)]"
+      },
+      "image": {
+        "src": "picture:lone_lock",
+        "alt": "A single personal lock with a name tag hanging on a disconnect in an empty maintenance bay."
+      }
+    },
+    {
+      "id": "loto-18",
+      "objective": "GI.LOTO.4",
+      "type": "mcq",
+      "prompt": "What does the technician check before removing their lock here?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Guards in place and operators clear",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "The time on the clock"
+        },
+        {
+          "id": "c",
+          "text": "That the tag is still readable"
+        },
+        {
+          "id": "d",
+          "text": "That the lock is still on its original color-coded hook"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Guards on, everyone clear, then remove your own lock. [29 CFR 1910.147(e)(1)-(2)]",
+        "incorrect": "Before the lock comes off: guards on, tools out, everyone clear and told. [29 CFR 1910.147(e)(1)-(2)]"
+      },
+      "image": {
+        "src": "picture:restore",
+        "alt": "A technician removing their lock from a disconnect while operators stand clear of a conveyor with guards in place."
+      }
+    },
+    {
+      "id": "loto-19",
+      "objective": "GI.LOTO.2",
+      "type": "mcq",
+      "prompt": "Which is the first step of a lockout?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Apply your lock"
+        },
+        {
+          "id": "b",
+          "text": "Prepare: know the energy sources and notify affected employees",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Verify"
+        },
+        {
+          "id": "d",
+          "text": "Release stored energy, so nothing can move while you lock out the feeds"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Prepare and notify first. [29 CFR 1910.147(d)(1), (c)(9)]",
+        "incorrect": "Lockout starts with preparing and notifying. [29 CFR 1910.147(d)(1), (c)(9)]"
+      }
+    },
+    {
+      "id": "loto-20",
+      "objective": "GI.LOTO.1",
+      "type": "mcq",
+      "prompt": "The flywheel is still spinning after shutdown. What do you do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Reach in carefully"
+        },
+        {
+          "id": "b",
+          "text": "Wait for it to stop, and block it if it could move",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Grab it to slow it down"
+        },
+        {
+          "id": "d",
+          "text": "Start the job; the flywheel will stop on its own soon enough"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Moving parts are stored energy. Wait until it stops and block it if it could move. [29 CFR 1910.147(d)(5)]",
+        "incorrect": "A spinning flywheel can still hurt you. Wait until it stops, and block it. [29 CFR 1910.147(d)(5)]"
+      },
+      "critical": true
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 """seed_forge_manufacturing: the Lesson 7 Lockout/Tagout prototype of Forge Manufacturing."""
 
 import json
+import re
 import shutil
 from io import StringIO
 from pathlib import Path
@@ -16,6 +17,7 @@ from apps.games import sim
 from apps.games.models import Game
 from apps.games.validation import card_game_errors
 from apps.learning.models import Course, Lesson
+from apps.standards.management.commands.seed_forklift_demo import quiz_pictures
 from apps.standards.models import Scenario
 
 pytestmark = [
@@ -28,6 +30,8 @@ LIBRARY = Path(django_settings.BASE_DIR) / "data" / "library"
 COURSE = LIBRARY / "courses" / "forge-manufacturing"
 DATA = LIBRARY / "general-industry" / "loto"
 TITLE = "Forge Manufacturing · Lesson 7: Lockout/Tagout (prototype)"
+# Any stored picture's ref, for checking questions whose picture the seeder would swap in.
+STAND_IN = "asset:11111111-1111-1111-1111-111111111111"
 
 
 @pytest.fixture
@@ -78,9 +82,13 @@ def lessons(tenant) -> list[Lesson]:
 def test_the_data_is_valid(course_data):
     for spec in course_data["games"].values():
         assert card_game_errors(spec["config"]) == []
-    parse_questions(course_data["quiz"]["questions"])
+    # Picture questions name a course picture (`picture:<name>`); the seeder swaps in the
+    # stored asset ref, so check them the way the server will see them.
+    refs = {name: STAND_IN for name in course_data["pictures"]}
+    parse_questions(quiz_pictures(course_data["quiz"]["questions"], refs))
     bank = json.loads((DATA / "exam-bank.json").read_text(encoding="utf-8"))
-    parse_questions([{k: v for k, v in q.items() if k != "objective"} for q in bank["items"]])
+    items = [{k: v for k, v in q.items() if k != "objective"} for q in bank["items"]]
+    parse_questions(quiz_pictures(items, refs))
     assert {q["objective"] for q in bank["items"]} == {f"GI.LOTO.{n}" for n in (1, 2, 3, 4)}
 
 
@@ -148,6 +156,13 @@ LESSON_DIRS = [LIBRARY / MANIFEST["library"] / topic for topic in MANIFEST["less
 STANDALONE_DIRS = [
     LIBRARY / "general-industry" / "hazcom_right_to_know",
     LIBRARY / "general-industry" / "hazcom_california",
+    # Hospitality: the core and its short follow-on courses (tracks, Nevada add-on).
+    LIBRARY / "hospitality" / "front_to_back",
+    LIBRARY / "hospitality" / "housekeeping",
+    LIBRARY / "hospitality" / "kitchen",
+    LIBRARY / "hospitality" / "nevada",
+    # Oil and gas: the Offshore Core (paths follow in later phases).
+    LIBRARY / "oil-gas" / "offshore_core",
 ]
 
 
@@ -168,13 +183,27 @@ def test_the_course_manifest_names_every_library_lesson_once():
 @pytest.mark.parametrize("folder", LESSON_DIRS + STANDALONE_DIRS, ids=lambda p: p.name)
 def test_every_lesson_folder_is_valid(folder):
     data = json.loads((folder / "course.json").read_text(encoding="utf-8"))
+    # Pictures and Coach Ray clips are named `picture:<key>` from the course's own list;
+    # the loader swaps those for stored asset refs, so check the shape the grader and
+    # the game validator will actually see.
+    refs = {
+        key: f"asset:00000000-0000-0000-0000-{i:012d}" for i, key in enumerate(data["pictures"])
+    }
     for spec in data["games"].values():
-        assert card_game_errors(spec["config"]) == []
-    parse_questions(data["quiz"]["questions"])
+        config = json.loads(
+            re.sub(
+                r'"picture:([^"]+)"',
+                lambda m: json.dumps(refs.get(m.group(1), m.group(0).strip('"'))),
+                json.dumps(spec["config"]),
+            )
+        )
+        assert card_game_errors(config) == []
+    parse_questions(quiz_pictures(data["quiz"]["questions"], refs))
     bank_file = folder / "exam-bank.json"
     if bank_file.exists():
         bank = json.loads(bank_file.read_text(encoding="utf-8"))
-        parse_questions([{k: v for k, v in q.items() if k != "objective"} for q in bank["items"]])
+        items = [{k: v for k, v in q.items() if k != "objective"} for q in bank["items"]]
+        parse_questions(quiz_pictures(items, refs))
         assert all(q["objective"] for q in bank["items"])
     for slides in data["decks"].values():
         for slide in slides:
@@ -190,8 +219,58 @@ def test_every_lesson_folder_loads(lakewood, folder, tmp_path, settings):
     settings.STANDARDS_LOCAL_ROOT = str(tmp_path / "bucket")
     out = seed(lakewood, folder, "--player-url", PLAYER)
     assert "Missing" not in out and "Left out" not in out
+    data = json.loads((folder / "course.json").read_text(encoding="utf-8"))
+    assert Lesson.objects.filter(tenant=lakewood, module__course__title=data["title"]).exists()
+    if "validForMonths" in data:  # yearly courses (California workplace violence)
+        course = Course.objects.get(tenant=lakewood, title=data["title"])
+        assert course.valid_for_months == data["validForMonths"]
+
+
+@pytest.mark.skipif(sim.forge_sim is None, reason="forge_sim wheel not installed")
+def test_story_beats_carry_ray_narration(lakewood, tmp_path, settings):
+    # Marco's Shift: each beat's `audioUrl` (a course "picture" that is an mp3) is stored
+    # like a picture and listed in the game's asset refs, so the learner app can sign it.
+    settings.DEBUG = True
+    settings.STANDARDS_LOCAL_ROOT = str(tmp_path / "bucket")
+    seed(lakewood, LIBRARY / "general-industry" / "hazcom_right_to_know")
+    game = Game.objects.get(tenant=lakewood, title="Marco's shift")
+    beats = game.config["scenarios"]
+    assert all(b["audioUrl"].startswith("asset:") for b in beats)
+    assert {b["audioUrl"] for b in beats} <= set(game.asset_refs)
+    assert [b["id"] for b in beats if b.get("practice")] == ["b4", "b5", "b6"]
+
+
+@pytest.mark.skipif(sim.forge_sim is None, reason="forge_sim wheel not installed")
+def test_coach_ray_reads_games_choices_and_final_questions(lakewood, tmp_path, settings):
+    # Hospitality: every Listen has Ray's recording. The game's instructions, each story
+    # choice's coaching and each final question load as stored files the app can sign.
+    settings.DEBUG = True
+    settings.STANDARDS_LOCAL_ROOT = str(tmp_path / "bucket")
+    folder = LIBRARY / "hospitality" / "nevada"
+    seed(lakewood, folder)
+    data = json.loads((folder / "course.json").read_text(encoding="utf-8"))
+    title = next(iter(data["games"].values()))["title"]
+    game = Game.objects.get(tenant=lakewood, title=title)
+    choices = [c for s in game.config["scenarios"] for c in s["choices"]]
+    assert game.config["audioUrl"].startswith("asset:")
+    assert all(c["audioUrl"].startswith("asset:") for c in choices)
+    assert {game.config["audioUrl"], *(c["audioUrl"] for c in choices)} <= set(game.asset_refs)
+    quiz = Lesson.objects.get(
+        tenant=lakewood, module__course__title=data["title"], quiz__isnull=False
+    ).quiz
+    assert all(str(q.get("audio", "")).startswith("asset:") for q in quiz.questions)
+
+
+@pytest.mark.skipif(sim.forge_sim is None, reason="forge_sim wheel not installed")
+def test_hazcom_certificate_lasts_a_year(lakewood, tmp_path, settings):
+    # The plan's yearly refresher: the certificate runs 12 months, then the training
+    # matrix reopens the course.
+    settings.DEBUG = True
+    settings.STANDARDS_LOCAL_ROOT = str(tmp_path / "bucket")
+    folder = LIBRARY / "general-industry" / "hazcom_right_to_know"
+    seed(lakewood, folder)
     title = json.loads((folder / "course.json").read_text(encoding="utf-8"))["title"]
-    assert Lesson.objects.filter(tenant=lakewood, module__course__title=title).exists()
+    assert Course.objects.get(tenant=lakewood, title=title).valid_for_months == 12
 
 
 EXAM = COURSE / MANIFEST["finalExam"]
@@ -200,25 +279,31 @@ EXAM = COURSE / MANIFEST["finalExam"]
 def test_the_final_exam_follows_the_blueprint():
     data = json.loads((EXAM / "course.json").read_text(encoding="utf-8"))
     questions = data["quiz"]["questions"]
-    parse_questions(questions)
-    assert data["quiz"]["passThreshold"] == 80
-    assert len(questions) == 50 == len({q["id"] for q in questions})
+    parse_questions(quiz_pictures(questions, {name: STAND_IN for name in data["pictures"]}))
+    assert data["quiz"]["passThreshold"] == 80 and data["quiz"]["drawCount"] == 25
+    assert len(questions) == 70 == len({q["id"] for q in questions})
     banks = {
         q["id"]: (folder.name, q["objective"])
         for folder in LESSON_DIRS
         for q in json.loads((folder / "exam-bank.json").read_text(encoding="utf-8"))["items"]
     }
-    # Every exam question comes from a lesson bank, with the objective recorded beside it.
+    # Every exam question comes from a lesson bank and keeps its objective, which the
+    # draw uses to spread each try across objectives.
     assert [banks[q["id"]][1] for q in questions] == data["objectives"]
+    assert [q["objective"] for q in questions] == data["objectives"]
     per_lesson = {}
     for q in questions:
         per_lesson[banks[q["id"]][0]] = per_lesson.get(banks[q["id"]][0], 0) + 1
-    mandatory = [f.name for f in LESSON_DIRS[:6]]
-    assert sum(per_lesson[name] for name in mandatory) == 30
-    assert len(per_lesson) == 14 and min(per_lesson.values()) >= 2
+    assert len(per_lesson) == 14 and set(per_lesson.values()) == {5}
+    # At most one always-asked life-safety question per lesson, so the draw stays a draw.
+    critical = [banks[q["id"]][0] for q in questions if q.get("critical")]
+    assert len(critical) == len(set(critical)) <= data["quiz"]["drawCount"] // 2
+    # Every picture points at a file that exists in a lesson's media folder.
+    for spec in data["pictures"].values():
+        assert (EXAM / "media" / spec["file"]).resolve().is_file()
     # The right answers are spread over a to d.
     rights = [next(o["id"] for o in q["options"] if o.get("isCorrect")) for q in questions]
-    assert max(rights.count(letter) for letter in "abcd") <= 13
+    assert max(rights.count(letter) for letter in "abcd") <= 18
 
 
 def test_the_final_exam_is_current():
@@ -257,8 +342,16 @@ def test_all_loads_every_lesson_and_the_final_exam(lakewood, tmp_path, settings)
     exam = Lesson.objects.get(
         tenant=lakewood, module__course__title="Forge Manufacturing · Final Exam"
     )
-    assert exam.content_type == "quiz" and len(exam.quiz.questions) == 50
-    assert exam.quiz.pass_threshold == 80
+    # A bank of 70 (5 per lesson), 25 asked per try, one life-safety item per lesson
+    # (12 lessons have them) always asked.
+    assert exam.content_type == "quiz" and len(exam.quiz.questions) == 70
+    assert exam.quiz.pass_threshold == 80 and exam.quiz.draw_count == 25
+    assert sum(1 for q in exam.quiz.questions if q.get("critical")) == 12
+    # The final's bank pictures come from the lessons' own media folders.
+    assert sum(1 for q in exam.quiz.questions if q.get("image")) > 30
+    assert all(
+        str(q["image"]["src"]).startswith("asset:") for q in exam.quiz.questions if q.get("image")
+    )
 
 
 @pytest.mark.parametrize("folder", LESSON_DIRS, ids=lambda p: p.name)
@@ -398,3 +491,30 @@ def test_a_folder_with_no_course_games_says_so(lakewood, library_copy, tmp_path)
     renamed = root.rename(tmp_path / "copy-of-loto")
     out = seed(lakewood, renamed, "--games-url", GAMES)
     assert "No Unity games for copy-of-loto" in out
+
+
+def test_quiz_pictures_swap_course_pictures_for_stored_refs():
+    # Final-check photos are named like slide pictures ("picture:<name>"); the loader
+    # swaps in the stored asset ref, and drops a picture that wasn't stored so the
+    # question still reads in words.
+
+    raw = [
+        {
+            "id": "q1",
+            "image": {"src": "picture:counter", "alt": "A parts counter."},
+            "options": [
+                {"id": "a", "text": "Yes", "image": {"src": "picture:gone", "alt": "x"}},
+                {"id": "b", "text": "No"},
+            ],
+        }
+    ]
+    out = quiz_pictures(raw, {"counter": "asset:11111111-1111-1111-1111-111111111111"})
+    assert out[0]["image"]["src"] == "asset:11111111-1111-1111-1111-111111111111"
+    assert "image" not in out[0]["options"][0]
+    assert raw[0]["image"]["src"] == "picture:counter"  # course.json data untouched
+    assert "image" not in quiz_pictures(raw, {})[0]
+
+    raw[0]["audio"] = "media:final_q1.mp3"
+    clips = {"final_q1.mp3": "asset:22222222-2222-2222-2222-222222222222"}
+    assert quiz_pictures(raw, {}, clips)[0]["audio"] == clips["final_q1.mp3"]
+    assert "audio" not in quiz_pictures(raw, {})[0]

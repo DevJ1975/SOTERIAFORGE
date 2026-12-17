@@ -59,6 +59,7 @@ from apps.builder.models import Deck, DeckVersion, SlideClip, SlideNarration
 from apps.games import sim
 from apps.games.models import Game
 from apps.games.validation import card_game_errors
+from apps.learning import versioning
 from apps.learning.models import Course, Lesson, Module, PublishStatus
 from apps.library.packs import (
     ImportReport,
@@ -298,6 +299,61 @@ def load_view(source: Path, spec: dict, pictures: dict[str, str]) -> dict | None
     return view
 
 
+QUIZ_CLIP_REF = "media:"
+
+
+def quiz_clip_names(questions: list) -> list[str]:
+    """Files in the course's media folder that quiz questions use as read-aloud clips."""
+    if not isinstance(questions, list):
+        return []
+    return [
+        q["audio"].removeprefix(QUIZ_CLIP_REF)
+        for q in questions
+        if isinstance(q, dict) and str(q.get("audio", "")).startswith(QUIZ_CLIP_REF)
+    ]
+
+
+def quiz_pictures(questions: list, pictures: dict[str, str], clips: dict | None = None) -> list:
+    """The quiz questions with `picture:<name>` swapped for the stored picture's asset ref.
+
+    Final-check questions and their answers can carry a photo (`"image": {"src", "alt"}`)
+    for learners who read little. course.json names a picture from its own `pictures`
+    list; the quiz needs a real `asset:` ref. A picture that isn't stored (missing file,
+    or the early check before upload) is left off, so the question still reads in words.
+    Read-aloud clips (`"audio": "media:<file>"`) swap the same way from `clips`.
+    Returns a copy; course.json's own data is untouched.
+    """
+    out = copy.deepcopy(questions)
+
+    def resolve(holder: dict) -> None:
+        image = holder.get("image")
+        if not isinstance(image, dict) or not str(image.get("src", "")).startswith(PICTURE_REF):
+            return
+        ref = pictures.get(image["src"].removeprefix(PICTURE_REF))
+        if ref:
+            image["src"] = ref
+        else:
+            holder.pop("image")
+
+    for question in out if isinstance(out, list) else []:
+        if isinstance(question, dict):
+            resolve(question)
+            # A Coach Ray clip reading the question aloud: `media:<file>.mp3` in
+            # course.json, the stored file's asset ref here. Without it the learner's
+            # device voice reads the question instead.
+            audio = str(question.get("audio", ""))
+            if audio.startswith(QUIZ_CLIP_REF):
+                ref = (clips or {}).get(audio.removeprefix(QUIZ_CLIP_REF))
+                if ref:
+                    question["audio"] = ref
+                else:
+                    question.pop("audio")
+            for option in question.get("options") or []:
+                if isinstance(option, dict):
+                    resolve(option)
+    return out
+
+
 class Command(BaseCommand):
     help = "Load (or refresh) the forklift demo course for a tenant."
 
@@ -342,7 +398,9 @@ class Command(BaseCommand):
                 "Build it first (rust/README.md)."
             ) from err
         try:
-            questions = parse_questions(course_data["quiz"]["questions"])
+            # Checked now, before any upload; course pictures aren't stored yet, so this
+            # pass leaves question pictures out. They go back in once stored, below.
+            questions = parse_questions(quiz_pictures(course_data["quiz"]["questions"], {}))
         except (MalformedQuiz, KeyError) as err:
             raise CommandError(f"The demo quiz is malformed: {err}") from err
         scenarios = load_scenarios(root, course_data) if au_url else {}
@@ -375,6 +433,10 @@ class Command(BaseCommand):
             if (media / f"{slide['id']}.mp4").is_file()
         }
 
+        quiz_clip_files = {
+            name: media_file(name) for name in quiz_clip_names(course_data["quiz"]["questions"])
+        }
+
         # The course card's picture: a short recording of the simulator.
         card_file = media_file(course_data["card"]) if course_data.get("card") else None
 
@@ -400,8 +462,20 @@ class Command(BaseCommand):
                     for slide_id, path in video_files.items()
                 }
                 card = store_asset(tenant_obj, card_file, prefix).ref if card_file else ""
+                quiz_clips = {
+                    name: store_asset(tenant_obj, path, prefix).ref
+                    for name, path in quiz_clip_files.items()
+                    if path
+                }
             except storage.StorageUnavailable as err:
                 raise CommandError(f"Asset storage is unavailable: {err.detail}") from err
+
+        try:
+            questions = parse_questions(
+                quiz_pictures(course_data["quiz"]["questions"], pictures, quiz_clips)
+            )
+        except MalformedQuiz as err:
+            raise CommandError(f"The demo quiz is malformed: {err}") from err
 
         with transaction.atomic(), rls.bypass():
             quiz, _ = Quiz.objects.get_or_create(
@@ -430,21 +504,35 @@ class Command(BaseCommand):
                 faces = list(config.get("cards", [])) + list(config.get("scenarios", []))
                 for pair in config.get("pairs", []):
                     faces += [pair.get("question", {}), pair.get("answer", {})]
+                # A story choice can carry Ray reading its outcome and coaching, and the
+                # whole game can carry Ray reading its instructions (the Listen button).
+                for scenario in config.get("scenarios", []):
+                    faces += [c for c in scenario.get("choices", []) if c.get("audioUrl")]
+                if config.get("audioUrl"):
+                    faces.append(config)
+                # A story beat's narration (`audioUrl`) is listed under the course's
+                # pictures too (any media file goes there) and resolves the same way.
                 for face in faces:
-                    image = face.get("imageUrl", "")
-                    if image.startswith(PICTURE_REF):
-                        ref = pictures.get(image.removeprefix(PICTURE_REF))
-                        if ref:
-                            face["imageUrl"] = ref
-                        else:
-                            face.pop("imageUrl")
+                    # The game itself is in `faces` only for its clip; its picture
+                    # was handled above and must not be dropped here.
+                    for field in ("audioUrl",) if face is config else ("imageUrl", "audioUrl"):
+                        media_ref = face.get(field, "")
+                        if media_ref.startswith(PICTURE_REF):
+                            ref = pictures.get(media_ref.removeprefix(PICTURE_REF))
+                            if ref:
+                                face[field] = ref
+                            else:
+                                face.pop(field)
                 errors = card_game_errors(config)
                 if errors:
                     raise CommandError(f"Activity '{spec['title']}' is invalid: {errors[0]}")
                 game, _ = Game.objects.get_or_create(tenant=tenant_obj, title=spec["title"])
                 game.config = config
                 game.asset_refs = [config["imageUrl"]] if config.get("imageUrl") else []
-                game.asset_refs += [f["imageUrl"] for f in faces if f.get("imageUrl")]
+                game.asset_refs += [
+                    f["imageUrl"] for f in faces if f is not config and f.get("imageUrl")
+                ]
+                game.asset_refs += [f["audioUrl"] for f in faces if f.get("audioUrl")]
                 game.save()
                 games[key] = game
 
@@ -457,6 +545,21 @@ class Command(BaseCommand):
             course.summary = course_data.get("summary", "")
             course.cover_ref = card
             course.tags = course_data["tags"]
+            # Only when the course file says, so a reseed doesn't undo an admin's own
+            # setting: how long the certificate lasts (the training matrix reopens the
+            # course after), and other courses this one covers (finishing it completes them).
+            if "validForMonths" in course_data:
+                course.valid_for_months = course_data["validForMonths"]
+            if "alsoCompletes" in course_data:
+                course.also_completes = course_data["alsoCompletes"]
+            if "followUps" in course_data:
+                course.follow_ups = course_data["followUps"]
+            # The content's version and changelog (course.json "version" + CHANGELOG.md),
+            # so learners' completions record which version they took.
+            try:
+                versioning.stamp(course, root)
+            except versioning.VersionError as err:
+                raise CommandError(f"Version files in {root}: {err}") from err
             if publish:
                 course.status = PublishStatus.PUBLISHED
             course.save()
@@ -516,6 +619,11 @@ class Command(BaseCommand):
                     lesson.asset_ref = str(games[spec["game"]].pk) if kind == "game" else ""
                     lesson.quiz = quiz if kind == "quiz" else None
                     lesson.content_key = spec.get("key", lesson.content_key)
+                    # A "signoff" lesson (supervisor floor check) is its checklist: the
+                    # key points the supervisor ticks before signing it off.
+                    # Only when the spec has them, so a reseed keeps an admin's own points.
+                    if "keyPoints" in spec:
+                        lesson.key_points = spec["keyPoints"]
                     if kind == "slides":
                         slides = course_data["decks"][spec["deck"]]
                         lesson.transcript = "\n\n".join(
@@ -575,6 +683,7 @@ class Command(BaseCommand):
             f"'{course.title}' for {tenant}: {counts['lessons']} lessons, "
             f"{counts['slides']} slides, {len(pictures)} pictures, {len(clips)} narration "
             f"clips, {len(videos)} videos ({course.status})"
+            + (f", version {course.content_version}" if course.content_version else "")
         )
         if counts["arcade"]:
             self.stdout.write(

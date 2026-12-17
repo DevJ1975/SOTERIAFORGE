@@ -27,6 +27,7 @@ from django.conf import settings
 
 from apps.audit.models import AuditEntry, record
 from apps.mailer import content, outbox
+from apps.mailer.i18n import lang_for
 from apps.tenants.models import Tenant
 
 from .models import Member, PinFailure, Role
@@ -137,5 +138,10 @@ def _alert_paused(tenant_id: str, now) -> None:
         tenant_id=tenant_id, role=Role.TENANT_ADMIN, status=Member.Status.ACTIVE
     ).exclude(email="")
     for admin in admins:
-        message = content.pin_paused(admin.label, settings.AUTH_PIN_TENANT_FAILURES, minutes)
+        message = content.pin_paused(
+            admin.label,
+            settings.AUTH_PIN_TENANT_FAILURES,
+            minutes,
+            lang=lang_for(admin, tenant),
+        )
         outbox.send("pin_paused", admin.email, message, tenant=tenant, member=admin, urgent=True)

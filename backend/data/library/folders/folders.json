@@ -82,6 +82,50 @@
           "note": ""
         }
       ]
+    },
+    {
+      "slug": "hospitality",
+      "title": "Hospitality Safety",
+      "summary": "Hotels, casinos, restaurants and venues: slips, chemicals, needles, fire, heat, lifting and speaking up, front to back of house.",
+      "intro": "Start with Front to Back of House. Everyone takes it.\nThen take the short course for your job: Housekeeping and Laundry, or Kitchen and Stewarding.\nWork in Nevada? Also take the Nevada add-on.\nThese courses cover the safety training topics in OSHA's general industry standards for hospitality work. Your employer still trains you on the chemicals, equipment and emergency plan at your property, and your supervisor checks that you can do the job safely.",
+      "trailer": "media/hospitality.mp4",
+      "poster": "media/hospitality.jpg",
+      "courses": [
+        {
+          "title": "Hospitality Safety: Front to Back of House",
+          "note": "Start here"
+        },
+        {
+          "title": "Hospitality Safety: Housekeeping and Laundry",
+          "note": "Housekeeping and laundry"
+        },
+        {
+          "title": "Hospitality Safety: Kitchen and Stewarding",
+          "note": "Kitchen and stewarding"
+        },
+        {
+          "title": "Hospitality Safety: Nevada",
+          "note": "Nevada sites"
+        },
+        {
+          "titlePrefix": "Hospitality Safety",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "slug": "oil-gas",
+      "title": "Oil and Gas Safety",
+      "summary": "Offshore oil and gas: Stop Work, helicopters and basket transfers, alarms and muster, permits, dropped objects, H2S and fire, then your company's Upstream, Midstream or Downstream path.",
+      "intro": "Start with the Offshore Core. Everyone who goes offshore takes it.\nThen take the path your company turned on: Upstream, Midstream or Downstream.\nThese courses cover offshore safety awareness topics from BSEE's SEMS rule and Coast Guard muster and lifesaving rules. They don't replace HUET, BOSIET or sea survival, well control certification (IADC WellSharp or IWCF), or your company's crane operator qualification, and your supervisor still checks you at work.",
+      "trailer": "media/oil-gas.mp4",
+      "poster": "media/oil-gas.jpg",
+      "courses": [
+        {
+          "title": "Oil and Gas Safety: Offshore Core",
+          "note": "Start here"
+        }
+      ]
     }
   ]
 }

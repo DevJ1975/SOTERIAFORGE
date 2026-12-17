@@ -139,8 +139,9 @@ Both share `ForgeGameScreen`: Coach Ray's briefing, the HUD (status lamp, score,
 gauge), the scorecard (stars at 70, 90 and 100) and **What you learned**, which lists
 every miss and wrong call first, each with the lesson's finding. In the Editor, with no
 cmi5 launch, the session plays `Resources/ForgeGames/preview-hunt` (or `preview-bench`;
-set **Preview Game** on the Forge Game object). Conveyor Sort and Shift Call screens, and a
-flat Switchboard screen, come next; until then the router says the game is coming.
+set **Preview Game** on the Forge Game object). Conveyor Sort and flat Shift Call screens,
+and a flat Switchboard screen, come next; until then the router says the game is coming.
+(Shift Call already plays in a 3D room, below.)
 
 ### 3D rooms
 
@@ -154,21 +155,57 @@ PascalCase), switches the games camera off and adds the 3D screen for the templa
   hunt. The reason list comes from `config.reasons` (`{id, text}`), shuffled per run. A
   hung tag is a real DANGER tag on the spot. No verdicts until the debrief. Keyboard: Tab
   to the next spot from here, 1-9 to pick a reason, Enter to tag, Esc to step back.
+  Two rooms use it: the Chemical Storeroom and Label Check (HazCom Lesson 2, labels checked
+  against an SDS chart on the wall). A view can name its own Ray clips in `config.voice`
+  (`intro`, `ugly`, `two-left`, `last-tag`, `pass`, `critical`, `not-yet`); missing ones
+  fall back to the storeroom's; an empty name plays nothing (used where a Spanish clip
+  isn't recorded yet). A layout spot can set `close` (meters) for a nearer close-up, so a
+  bottle label can be read, and `angle` (degrees, turned about the vertical) to look at it
+  from the side: a grinder's rest gap only shows from a front diagonal.
+  Guard Check (Machine Guarding Lesson 8) walks Line Two, a room of eight machines, with
+  three versions of the room: `config.sceneVariants` lists them and the launch seed picks
+  one (`seed % count`), so a retake moves the machines. Every version has the same spot
+  ids. A version missing from the build falls back to `config.scene`.
 - **Switchboard in a room** (`GloveLockerView`, the HazCom Glove Locker): job cards
   (`config.calls`: `{id, job, excerpt, feedback}`) come off the bench one at a time; tap
   the bin (`config.sockets`: `{id, label, detail}`, matched to the room's spots by id) or
   press its number, confirm, and the card is clipped under the bin. A job with a spot
   `job-<id>` in the room gets a **Look at the machine** close-up. Cards left on the bench
   at the end are missed.
+- **Procedure Bench in a room** (`ProcedureBenchView`, the HazCom Eyewash Drill): the same
+  bench, with the deck on the right and the room in the middle. A layout's `beats` (keyed
+  by step or trap id) show and hide objects and can move the camera to a stand when that
+  step is done (push the paddle: the water comes on); `hidden` objects start switched off.
+  `config.timer` runs a sped-up clock on one step (`{step, minutes, seconds, prompts:
+[{at, text}], stop, keepLabel, stopLabel, label}`): at each prompt the clock holds and
+  the learner keeps going or takes the `stop` trap. `config.voice` names Ray's `intro`,
+  `pass`, `critical` and `not-yet` clips, and `config.handover` words an inherited job.
+- **Shift Call in a room** (`ShiftCallRoomView`, HazCom Spill Bay 1): the beats play in
+  the seed's order, one at a time. Each starts from the layout beat `reset`, then
+  `<beat>-setup`; WATCH logs `start` and runs the beat's clock, which plays
+  `config.beats[].moments` (`{at, beat}`, ms after start, layout beats such as `s3-a`:
+  the puddle reaches the drain). STOP (button or space bar) logs `stop`; without it the
+  question comes up at `askAt`. The learner picks a choice (`{id, text}`), bets 1 to 3
+  hats and makes the call; a right call plays `<beat>-done` (the drain gets its cover).
+  Each beat has a `name` for the debrief, `scene`, `question` and `lesson` text.
+  `config.voice` names Ray's clips as above.
+  Tank Watch (Confined Spaces Lesson 13) uses the same view in the tank bay (`tank-bay`):
+  nine moments around Tank Four, four of them critical. The learner is a bystander, never
+  on the entry crew, so every right call is "stay out and speak up" or "keep people back
+  and call rescue". A beat with nothing wrong in it (t9) has no `stopWindow`. A stand can
+  change mid-run: `t8-setup` moves the camera to the drain pit.
 
 Coach Ray's lines for the rooms are in `Resources/ForgeAudio/Ray` (`ForgeGameAudio.Voice`).
 The rooms are built from layout files in `Assets/ForgeGames/Hazcom3D/*.layout.json` by
 **Soteria Forge > HazCom 3D > Build Rooms**, then **Bake Lighting**; the models are Poly
 Haven CC0, fetched by `Tools~/hazcom3d/fetch_polyhaven.py` (git-ignored, ~90 MB) and
-imported with glTFast. `Tools~/hazcom3d/preview/render.mjs` renders a layout with three.js
+imported with glTFast. Layout boxes can be `shape: "cylinder"` (with `axis` x, y or z),
+turned with `rotX`/`rotY`/`rotZ`, `metal`, and `glow: [r, g, b, strength]` for lamps and
+light-curtain beams. `Tools~/hazcom3d/machine_line.py` writes the three Line Two layouts
+and `machine_art.py` draws its signs and stickers; `tank_bay.py` and `tank_art.py` do the same for the tank bay (the DANGER sign is drawn in code, in English and Spanish). `Tools~/hazcom3d/preview/render.mjs` renders a layout with three.js
 to check placement without Unity. **Build Games WebGL** adds every built room to the build;
 a build without the room shows "coming" instead of the 3D screen. Preview in the Editor:
-set **Preview Game** to `preview-storeroom` or `preview-gloves`.
+set **Preview Game** to `preview-storeroom`, `preview-gloves`, `preview-labels`, `preview-eyewash`, `preview-spillbay`, `preview-guardcheck` or `preview-tankwatch`.
 
 Ids can't contain `:` because the log uses it to separate a verb from its arguments.
 

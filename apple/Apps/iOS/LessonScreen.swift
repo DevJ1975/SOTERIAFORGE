@@ -41,6 +41,8 @@ struct LessonScreen: View {
     /// Forge Immersive (format 2) lessons still use their own scene player.
     @State private var immersive = false
     @State private var slidesError: String?
+    /// The Report a problem sheet is up.
+    @State private var reporting = false
 
     var body: some View {
         NavigationStack {
@@ -71,7 +73,17 @@ struct LessonScreen: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Close") { dismiss() }
                 }
+                // Report a problem with this lesson: the web's flag button. The server
+                // finds the course and its content version from the lesson id.
+                ToolbarItem(placement: .primaryAction) {
+                    Button { reporting = true } label: {
+                        Label("Report a problem", systemImage: "flag")
+                    }
+                }
             }
+        }
+        .sheet(isPresented: $reporting) {
+            ReportProblemSheet(lessonId: lesson.id, lessonTitle: lesson.title)
         }
         .sheet(isPresented: Binding(get: { award != nil }, set: { if !$0 { award = nil } })) {
             if let award {
@@ -194,6 +206,13 @@ struct LessonScreen: View {
             VideoLessonBody(detail: detail)
         case "game" where detail.gameId != nil:
             CardGameView(lessonId: detail.id, gameId: detail.gameId!, offline: offline) { finished(with: $0) }
+        case "signoff":
+            // A supervisor's floor check: done on the job, signed off in the admin app.
+            Text(detail.completed
+                ? "Your supervisor signed off this floor check."
+                : "This one happens on the job. Ask your supervisor for your floor check: they watch you do each key point, then sign it off.")
+                .font(BrandFont.body)
+                .foregroundStyle(theme.ink2)
         case "quiz":
             Text("Answer the questions below to finish this lesson.")
                 .font(BrandFont.body)
@@ -236,6 +255,7 @@ struct LessonScreen: View {
     private func showsMarkComplete(_ detail: LessonDetail) -> Bool {
         guard !isDone(detail) else { return false }
         if detail.contentType == "game" && detail.gameId != nil { return false }
+        if detail.contentType == "signoff" { return false }  // only a supervisor completes it
         if detail.contentType == "slides" { return completeError != nil }
         return true
     }

@@ -57,6 +57,46 @@ def test_login_returns_access_and_httponly_refresh_cookie(learner):
     assert me.data["tenant"]["id"] == "acme"
 
 
+@pytest.mark.parametrize("status", ["suspended", "archived"])
+def test_a_closed_organization_refuses_sign_in_and_says_why(learner, acme, status):
+    acme.status = status
+    acme.save()
+    _, res = login("ada@example.com", tenant="acme")
+    assert res.status_code == 403
+    assert res.data["detail"] == "This organization isn't active. Contact your administrator."
+    assert "access" not in res.data and settings.AUTH_COOKIE_NAME not in res.cookies
+    # A wrong password still gets the usual answer, so the message needs the password.
+    _, wrong = login("ada@example.com", "not it", tenant="acme")
+    assert wrong.status_code == 401
+    learner.refresh_from_db()
+    acme.status = "active"
+    acme.save()
+    acme.status = "active"
+    acme.save()
+    _, res = login("ada@example.com", tenant="acme")
+    assert res.status_code == 200
+
+
+def test_a_challenge_issued_before_suspension_cannot_finish_sign_in(learner, acme):
+    from apps.accounts import mfa
+
+    setup = client_for(tokens.issue_access(learner), tenant="acme").post("/api/auth/mfa/setup")
+    secret = setup.data["secret"]
+    client_for(tokens.issue_access(learner), tenant="acme").post(
+        "/api/auth/mfa/confirm", {"code": mfa.code_at(secret, mfa.current_step())}, format="json"
+    )
+    _, first = login("ada@example.com", tenant="acme")
+    assert first.data["mfaRequired"] is True
+    acme.status = "suspended"
+    acme.save()
+    res = APIClient().post(
+        "/api/auth/mfa/verify",
+        {"challenge": first.data["challenge"], "code": mfa.code_at(secret, mfa.current_step() + 1)},
+        format="json",
+    )
+    assert res.status_code == 403 and "access" not in res.data
+
+
 def test_mobile_clients_get_the_refresh_token_in_the_body(learner):
     _, res = login("ada@example.com", tenant="acme", client="mobile")
     assert res.status_code == 200 and res.data["refresh"]

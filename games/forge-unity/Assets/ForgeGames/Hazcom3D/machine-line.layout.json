@@ -1,0 +1,1544 @@
+{
+  "about": "Machine line, version A (Forge Manufacturing L8 Guard Check, a 3D hazard hunt). Written by Tools~/hazcom3d/machine_line.py: edit that and re-run, not this file. Unity coordinates in meters: x right, y up, z forward from the door. Spot ids match the game file (backend/data/library/general-industry/machine_guarding/games/guardcheck.game.json); every version has the same spots on machines in different places.",
+  "scene": "MachineLine",
+  "room": {
+    "size": [10, 3.4, 7],
+    "floor": "concrete_floor_worn_001",
+    "walls": "concrete_wall_004",
+    "floorTile": 2.0,
+    "wallTile": 2.5,
+    "hdri": "empty_warehouse_01"
+  },
+  "materials": {},
+  "props": [
+    {
+      "id": "bd-disconnect",
+      "model": "power_box_01",
+      "pos": [-0.7, 1.05, 3.42],
+      "rotY": -180
+    },
+    {
+      "id": "dp-press",
+      "model": "drill_press_01",
+      "pos": [1.15, 0.78, 3.05],
+      "rotY": -180,
+      "scale": 1.0
+    },
+    {
+      "id": "ab-vise",
+      "model": "bench_vice_01",
+      "pos": [-4.35, 0.875, -0.48],
+      "rotY": 90
+    },
+    {
+      "id": "ab-toolbox",
+      "model": "metal_toolbox",
+      "pos": [-4.62, 0.875, -0.85],
+      "rotY": 100
+    },
+    {
+      "id": "cv-carton-a",
+      "model": "cardboard_box_01",
+      "pos": [-4.4, 0.81, 1.35],
+      "rotY": -180,
+      "scale": 0.7
+    },
+    {
+      "id": "cv-carton-b",
+      "model": "cardboard_box_01",
+      "pos": [-4.38, 0.81, 0.9],
+      "rotY": 175,
+      "scale": 0.7
+    },
+    {
+      "id": "tube-0",
+      "model": "mounted_fluorescent_lights",
+      "pos": [-2.6, 3.35, -1.5],
+      "rotY": 0,
+      "hang": true,
+      "emissive": [0.95, 1.0, 0.98, 2.0]
+    },
+    {
+      "id": "tube-1",
+      "model": "mounted_fluorescent_lights",
+      "pos": [0, 3.35, -1.5],
+      "rotY": 0,
+      "hang": true,
+      "emissive": [0.95, 1.0, 0.98, 2.0]
+    },
+    {
+      "id": "tube-2",
+      "model": "mounted_fluorescent_lights",
+      "pos": [2.6, 3.35, -1.5],
+      "rotY": 0,
+      "hang": true,
+      "emissive": [0.95, 1.0, 0.98, 2.0]
+    },
+    {
+      "id": "tube-3",
+      "model": "mounted_fluorescent_lights",
+      "pos": [-2.6, 3.35, 1.6],
+      "rotY": 0,
+      "hang": true,
+      "emissive": [0.95, 1.0, 0.98, 2.0]
+    },
+    {
+      "id": "tube-4",
+      "model": "mounted_fluorescent_lights",
+      "pos": [0, 3.35, 1.6],
+      "rotY": 0,
+      "hang": true,
+      "emissive": [0.95, 1.0, 0.98, 2.0]
+    },
+    {
+      "id": "tube-5",
+      "model": "mounted_fluorescent_lights",
+      "pos": [2.6, 3.35, 1.6],
+      "rotY": 0,
+      "hang": true,
+      "emissive": [0.95, 1.0, 0.98, 2.0]
+    }
+  ],
+  "boxes": [
+    {
+      "id": "gb-base",
+      "pos": [-3.4, 0, 2.9],
+      "size": [0.42, 0.03, 0.42],
+      "color": [0.24, 0.4, 0.32],
+      "smooth": 0.3,
+      "metal": 0.2,
+      "rotY": -180
+    },
+    {
+      "id": "gb-column",
+      "pos": [-3.4, 0.03, 2.9],
+      "size": [0.09, 0.86, 0.09],
+      "color": [0.24, 0.4, 0.32],
+      "smooth": 0.35,
+      "shape": "cylinder",
+      "axis": "y",
+      "metal": 0.2,
+      "rotY": -180
+    },
+    {
+      "id": "gb-plate",
+      "pos": [-3.4, 0.87, 2.9],
+      "size": [0.22, 0.02, 0.17],
+      "color": [0.24, 0.4, 0.32],
+      "smooth": 0.35,
+      "metal": 0.2,
+      "rotY": -180
+    },
+    {
+      "id": "gb-motor",
+      "pos": [-3.4, 0.89, 2.9],
+      "size": [0.24, 0.15, 0.15],
+      "color": [0.24, 0.4, 0.32],
+      "smooth": 0.45,
+      "shape": "cylinder",
+      "axis": "x",
+      "metal": 0.3,
+      "rotY": -180
+    },
+    {
+      "id": "gb-shaft",
+      "pos": [-3.4, 0.955, 2.9],
+      "size": [0.46, 0.02, 0.02],
+      "color": [0.62, 0.63, 0.64],
+      "smooth": 0.6,
+      "shape": "cylinder",
+      "axis": "x",
+      "metal": 0.9,
+      "rotY": -180
+    },
+    {
+      "id": "gb-switch",
+      "pos": [-3.4, 0.9, 2.825],
+      "size": [0.05, 0.04, 0.02],
+      "color": [0.08, 0.08, 0.09],
+      "smooth": 0.35,
+      "rotY": -180
+    },
+    {
+      "id": "gb-wheel-l",
+      "pos": [-3.19, 0.865, 2.9],
+      "size": [0.025, 0.2, 0.2],
+      "color": [0.5, 0.49, 0.46],
+      "smooth": 0.08,
+      "shape": "cylinder",
+      "axis": "x",
+      "rotY": -180
+    },
+    {
+      "id": "gb-cover-l",
+      "pos": [-3.16, 0.8475, 2.91],
+      "size": [0.008, 0.235, 0.235],
+      "color": [0.24, 0.4, 0.32],
+      "smooth": 0.4,
+      "shape": "cylinder",
+      "axis": "x",
+      "metal": 0.2,
+      "rotY": -180
+    },
+    {
+      "id": "gb-cap-l",
+      "pos": [-3.187, 1.073, 2.96],
+      "size": [0.055, 0.012, 0.11],
+      "color": [0.24, 0.4, 0.32],
+      "smooth": 0.4,
+      "metal": 0.2,
+      "rotY": -180
+    },
+    {
+      "id": "gb-band-l",
+      "pos": [-3.187, 0.855, 3.012],
+      "size": [0.055, 0.23, 0.012],
+      "color": [0.24, 0.4, 0.32],
+      "smooth": 0.4,
+      "metal": 0.2,
+      "rotY": -180
+    },
+    {
+      "id": "gb-tongue-l",
+      "pos": [-3.19, 1.0603, 2.855],
+      "size": [0.05, 0.032, 0.008],
+      "color": [0.24, 0.4, 0.32],
+      "smooth": 0.4,
+      "metal": 0.3,
+      "rotY": -180
+    },
+    {
+      "id": "gb-rest-l",
+      "pos": [-3.19, 0.953, 2.757],
+      "size": [0.06, 0.012, 0.05],
+      "color": [0.62, 0.63, 0.64],
+      "smooth": 0.45,
+      "metal": 0.8,
+      "rotY": -180
+    },
+    {
+      "id": "gb-bracket-l",
+      "pos": [-3.19, 0.895, 2.744],
+      "size": [0.018, 0.06, 0.02],
+      "color": [0.62, 0.63, 0.64],
+      "smooth": 0.4,
+      "metal": 0.8,
+      "rotY": -180
+    },
+    {
+      "id": "gb-card-l",
+      "pos": [-3.19, 0.959, 2.794],
+      "size": [0.035, 0.03, 0.003],
+      "color": [1.0, 0.45, 0.05],
+      "smooth": 0.3,
+      "rotX": -28,
+      "rotY": -180
+    },
+    {
+      "id": "gb-shield-l",
+      "pos": [-3.19, 1.11, 2.83],
+      "size": [0.075, 0.004, 0.065],
+      "color": [0.72, 0.82, 0.88],
+      "smooth": 0.9,
+      "rotX": 25,
+      "rotY": -180
+    },
+    {
+      "id": "gb-shield-arm-l",
+      "pos": [-3.16, 1.085, 2.87],
+      "size": [0.008, 0.05, 0.008],
+      "color": [0.62, 0.63, 0.64],
+      "smooth": 0.35,
+      "metal": 0.8,
+      "rotY": -180
+    },
+    {
+      "id": "gb-wheel-r",
+      "pos": [-3.61, 0.865, 2.9],
+      "size": [0.025, 0.2, 0.2],
+      "color": [0.5, 0.49, 0.46],
+      "smooth": 0.08,
+      "shape": "cylinder",
+      "axis": "x",
+      "rotY": -180
+    },
+    {
+      "id": "gb-cover-r",
+      "pos": [-3.64, 0.8475, 2.91],
+      "size": [0.008, 0.235, 0.235],
+      "color": [0.24, 0.4, 0.32],
+      "smooth": 0.4,
+      "shape": "cylinder",
+      "axis": "x",
+      "metal": 0.2,
+      "rotY": -180
+    },
+    {
+      "id": "gb-cap-r",
+      "pos": [-3.613, 1.073, 2.96],
+      "size": [0.055, 0.012, 0.11],
+      "color": [0.24, 0.4, 0.32],
+      "smooth": 0.4,
+      "metal": 0.2,
+      "rotY": -180
+    },
+    {
+      "id": "gb-band-r",
+      "pos": [-3.613, 0.855, 3.012],
+      "size": [0.055, 0.23, 0.012],
+      "color": [0.24, 0.4, 0.32],
+      "smooth": 0.4,
+      "metal": 0.2,
+      "rotY": -180
+    },
+    {
+      "id": "gb-tongue-r",
+      "pos": [-3.61, 1.0823, 2.855],
+      "size": [0.05, 0.032, 0.008],
+      "color": [0.24, 0.4, 0.32],
+      "smooth": 0.4,
+      "metal": 0.3,
+      "rotY": -180
+    },
+    {
+      "id": "gb-rest-r",
+      "pos": [-3.61, 0.953, 2.772],
+      "size": [0.06, 0.012, 0.05],
+      "color": [0.62, 0.63, 0.64],
+      "smooth": 0.45,
+      "metal": 0.8,
+      "rotY": -180
+    },
+    {
+      "id": "gb-bracket-r",
+      "pos": [-3.61, 0.895, 2.759],
+      "size": [0.018, 0.06, 0.02],
+      "color": [0.62, 0.63, 0.64],
+      "smooth": 0.4,
+      "metal": 0.8,
+      "rotY": -180
+    },
+    {
+      "id": "gb-card-r",
+      "pos": [-3.61, 0.964, 2.7985],
+      "size": [0.035, 0.03, 0.003],
+      "color": [1.0, 0.45, 0.05],
+      "smooth": 0.3,
+      "rotX": 0,
+      "rotY": -180
+    },
+    {
+      "id": "gb-shield-r",
+      "pos": [-3.61, 1.11, 2.83],
+      "size": [0.075, 0.004, 0.065],
+      "color": [0.72, 0.82, 0.88],
+      "smooth": 0.9,
+      "rotX": 25,
+      "rotY": -180
+    },
+    {
+      "id": "gb-shield-arm-r",
+      "pos": [-3.64, 1.085, 2.87],
+      "size": [0.008, 0.05, 0.008],
+      "color": [0.62, 0.63, 0.64],
+      "smooth": 0.35,
+      "metal": 0.8,
+      "rotY": -180
+    },
+    {
+      "id": "bd-body",
+      "pos": [-1.0, 0, 3.0],
+      "size": [0.9, 0.55, 0.7],
+      "color": [0.22, 0.32, 0.45],
+      "smooth": 0.4,
+      "metal": 0.3,
+      "rotY": -180
+    },
+    {
+      "id": "bd-motor",
+      "pos": [-0.85, 0.55, 2.9],
+      "size": [0.4, 0.26, 0.26],
+      "color": [0.22, 0.32, 0.45],
+      "smooth": 0.45,
+      "shape": "cylinder",
+      "axis": "x",
+      "metal": 0.3,
+      "rotY": -180
+    },
+    {
+      "id": "bd-gearbox",
+      "pos": [-1.35, 0.55, 3.02],
+      "size": [0.3, 0.5, 0.46],
+      "color": [0.42, 0.44, 0.45],
+      "smooth": 0.4,
+      "metal": 0.3,
+      "rotY": -180
+    },
+    {
+      "id": "bd-motor-shaft",
+      "pos": [-0.85, 0.6675, 2.7],
+      "size": [0.025, 0.025, 0.2],
+      "color": [0.62, 0.63, 0.64],
+      "smooth": 0.6,
+      "shape": "cylinder",
+      "axis": "z",
+      "metal": 0.9,
+      "rotY": -180
+    },
+    {
+      "id": "bd-drive-shaft",
+      "pos": [-1.35, 0.9325, 2.7],
+      "size": [0.035, 0.035, 0.2],
+      "color": [0.62, 0.63, 0.64],
+      "smooth": 0.6,
+      "shape": "cylinder",
+      "axis": "z",
+      "metal": 0.9,
+      "rotY": -180
+    },
+    {
+      "id": "bd-pulley-small",
+      "pos": [-0.85, 0.62, 2.6],
+      "size": [0.12, 0.12, 0.045],
+      "color": [0.62, 0.63, 0.64],
+      "smooth": 0.5,
+      "shape": "cylinder",
+      "axis": "z",
+      "metal": 0.85,
+      "rotY": -180
+    },
+    {
+      "id": "bd-pulley-big",
+      "pos": [-1.35, 0.81, 2.6],
+      "size": [0.28, 0.28, 0.045],
+      "color": [0.62, 0.63, 0.64],
+      "smooth": 0.5,
+      "shape": "cylinder",
+      "axis": "z",
+      "metal": 0.85,
+      "rotY": -180
+    },
+    {
+      "id": "bd-belt-top",
+      "pos": [-1.0525, 0.897, 2.615],
+      "size": [0.5738, 0.012, 0.03],
+      "color": [0.08, 0.08, 0.09],
+      "smooth": 0.2,
+      "rotZ": 36.38,
+      "rotY": -180
+    },
+    {
+      "id": "bd-belt-bottom",
+      "pos": [-1.1475, 0.721, 2.615],
+      "size": [0.5738, 0.012, 0.03],
+      "color": [0.08, 0.08, 0.09],
+      "smooth": 0.2,
+      "rotZ": 20.36,
+      "rotY": -180
+    },
+    {
+      "id": "bd-bracket-a",
+      "pos": [-0.65, 0.5, 2.65],
+      "size": [0.04, 0.05, 0.06],
+      "color": [0.42, 0.44, 0.45],
+      "smooth": 0.35,
+      "metal": 0.5,
+      "rotY": -180
+    },
+    {
+      "id": "bd-bracket-b",
+      "pos": [-1.52, 1.07, 2.72],
+      "size": [0.04, 0.05, 0.06],
+      "color": [0.42, 0.44, 0.45],
+      "smooth": 0.35,
+      "metal": 0.5,
+      "rotY": -180
+    },
+    {
+      "id": "bd-guard",
+      "pos": [-1.77, 0.0, 3.32],
+      "size": [0.56, 0.78, 0.09],
+      "color": [0.95, 0.38, 0.06],
+      "smooth": 0.35,
+      "rotX": -9,
+      "metal": 0.2,
+      "rotY": -180
+    },
+    {
+      "id": "bd-run-lamp",
+      "pos": [-0.7, 0.55, 2.7],
+      "size": [0.04, 0.04, 0.04],
+      "color": [0.1, 1.0, 0.25],
+      "smooth": 0.6,
+      "glow": [0.1, 1.0, 0.25, 2.0],
+      "rotY": -180
+    },
+    {
+      "id": "dp-stand",
+      "pos": [1.15, 0, 3.02],
+      "size": [0.62, 0.78, 0.55],
+      "color": [0.42, 0.44, 0.45],
+      "smooth": 0.35,
+      "metal": 0.4,
+      "rotY": -180
+    },
+    {
+      "id": "go-base",
+      "pos": [3.4, 0, 2.9],
+      "size": [0.42, 0.03, 0.42],
+      "color": [0.24, 0.4, 0.32],
+      "smooth": 0.3,
+      "metal": 0.2,
+      "rotY": -180
+    },
+    {
+      "id": "go-column",
+      "pos": [3.4, 0.03, 2.9],
+      "size": [0.09, 0.86, 0.09],
+      "color": [0.24, 0.4, 0.32],
+      "smooth": 0.35,
+      "shape": "cylinder",
+      "axis": "y",
+      "metal": 0.2,
+      "rotY": -180
+    },
+    {
+      "id": "go-plate",
+      "pos": [3.4, 0.87, 2.9],
+      "size": [0.22, 0.02, 0.17],
+      "color": [0.24, 0.4, 0.32],
+      "smooth": 0.35,
+      "metal": 0.2,
+      "rotY": -180
+    },
+    {
+      "id": "go-motor",
+      "pos": [3.4, 0.89, 2.9],
+      "size": [0.24, 0.15, 0.15],
+      "color": [0.24, 0.4, 0.32],
+      "smooth": 0.45,
+      "shape": "cylinder",
+      "axis": "x",
+      "metal": 0.3,
+      "rotY": -180
+    },
+    {
+      "id": "go-shaft",
+      "pos": [3.4, 0.955, 2.9],
+      "size": [0.46, 0.02, 0.02],
+      "color": [0.62, 0.63, 0.64],
+      "smooth": 0.6,
+      "shape": "cylinder",
+      "axis": "x",
+      "metal": 0.9,
+      "rotY": -180
+    },
+    {
+      "id": "go-switch",
+      "pos": [3.4, 0.9, 2.825],
+      "size": [0.05, 0.04, 0.02],
+      "color": [0.08, 0.08, 0.09],
+      "smooth": 0.35,
+      "rotY": -180
+    },
+    {
+      "id": "go-wheel-l",
+      "pos": [3.61, 0.865, 2.9],
+      "size": [0.025, 0.2, 0.2],
+      "color": [0.5, 0.49, 0.46],
+      "smooth": 0.08,
+      "shape": "cylinder",
+      "axis": "x",
+      "rotY": -180
+    },
+    {
+      "id": "go-cover-l",
+      "pos": [3.64, 0.8475, 2.91],
+      "size": [0.008, 0.235, 0.235],
+      "color": [0.24, 0.4, 0.32],
+      "smooth": 0.4,
+      "shape": "cylinder",
+      "axis": "x",
+      "metal": 0.2,
+      "rotY": -180
+    },
+    {
+      "id": "go-cap-l",
+      "pos": [3.613, 1.073, 2.96],
+      "size": [0.055, 0.012, 0.11],
+      "color": [0.24, 0.4, 0.32],
+      "smooth": 0.4,
+      "metal": 0.2,
+      "rotY": -180
+    },
+    {
+      "id": "go-band-l",
+      "pos": [3.613, 0.855, 3.012],
+      "size": [0.055, 0.23, 0.012],
+      "color": [0.24, 0.4, 0.32],
+      "smooth": 0.4,
+      "metal": 0.2,
+      "rotY": -180
+    },
+    {
+      "id": "go-tongue-l",
+      "pos": [3.61, 1.0603, 2.855],
+      "size": [0.05, 0.032, 0.008],
+      "color": [0.24, 0.4, 0.32],
+      "smooth": 0.4,
+      "metal": 0.3,
+      "rotY": -180
+    },
+    {
+      "id": "go-rest-l",
+      "pos": [3.61, 0.953, 2.772],
+      "size": [0.06, 0.012, 0.05],
+      "color": [0.62, 0.63, 0.64],
+      "smooth": 0.45,
+      "metal": 0.8,
+      "rotY": -180
+    },
+    {
+      "id": "go-bracket-l",
+      "pos": [3.61, 0.895, 2.759],
+      "size": [0.018, 0.06, 0.02],
+      "color": [0.62, 0.63, 0.64],
+      "smooth": 0.4,
+      "metal": 0.8,
+      "rotY": -180
+    },
+    {
+      "id": "go-card-l",
+      "pos": [3.61, 0.964, 2.7985],
+      "size": [0.035, 0.03, 0.003],
+      "color": [1.0, 0.45, 0.05],
+      "smooth": 0.3,
+      "rotX": 0,
+      "rotY": -180
+    },
+    {
+      "id": "go-shield-l",
+      "pos": [3.61, 1.11, 2.83],
+      "size": [0.075, 0.004, 0.065],
+      "color": [0.72, 0.82, 0.88],
+      "smooth": 0.9,
+      "rotX": 25,
+      "rotY": -180
+    },
+    {
+      "id": "go-shield-arm-l",
+      "pos": [3.64, 1.085, 2.87],
+      "size": [0.008, 0.05, 0.008],
+      "color": [0.62, 0.63, 0.64],
+      "smooth": 0.35,
+      "metal": 0.8,
+      "rotY": -180
+    },
+    {
+      "id": "go-wheel-r",
+      "pos": [3.19, 0.865, 2.9],
+      "size": [0.025, 0.2, 0.2],
+      "color": [0.5, 0.49, 0.46],
+      "smooth": 0.08,
+      "shape": "cylinder",
+      "axis": "x",
+      "rotY": -180
+    },
+    {
+      "id": "go-cover-r",
+      "pos": [3.16, 0.8475, 2.91],
+      "size": [0.008, 0.235, 0.235],
+      "color": [0.24, 0.4, 0.32],
+      "smooth": 0.4,
+      "shape": "cylinder",
+      "axis": "x",
+      "metal": 0.2,
+      "rotY": -180
+    },
+    {
+      "id": "go-cap-r",
+      "pos": [3.187, 1.073, 2.96],
+      "size": [0.055, 0.012, 0.11],
+      "color": [0.24, 0.4, 0.32],
+      "smooth": 0.4,
+      "metal": 0.2,
+      "rotY": -180
+    },
+    {
+      "id": "go-band-r",
+      "pos": [3.187, 0.855, 3.012],
+      "size": [0.055, 0.23, 0.012],
+      "color": [0.24, 0.4, 0.32],
+      "smooth": 0.4,
+      "metal": 0.2,
+      "rotY": -180
+    },
+    {
+      "id": "go-tongue-r",
+      "pos": [3.19, 1.0603, 2.855],
+      "size": [0.05, 0.032, 0.008],
+      "color": [0.24, 0.4, 0.32],
+      "smooth": 0.4,
+      "metal": 0.3,
+      "rotY": -180
+    },
+    {
+      "id": "go-rest-r",
+      "pos": [3.19, 0.953, 2.772],
+      "size": [0.06, 0.012, 0.05],
+      "color": [0.62, 0.63, 0.64],
+      "smooth": 0.45,
+      "metal": 0.8,
+      "rotY": -180
+    },
+    {
+      "id": "go-bracket-r",
+      "pos": [3.19, 0.895, 2.759],
+      "size": [0.018, 0.06, 0.02],
+      "color": [0.62, 0.63, 0.64],
+      "smooth": 0.4,
+      "metal": 0.8,
+      "rotY": -180
+    },
+    {
+      "id": "go-card-r",
+      "pos": [3.19, 0.964, 2.7985],
+      "size": [0.035, 0.03, 0.003],
+      "color": [1.0, 0.45, 0.05],
+      "smooth": 0.3,
+      "rotX": 0,
+      "rotY": -180
+    },
+    {
+      "id": "go-shield-r",
+      "pos": [3.19, 1.11, 2.83],
+      "size": [0.075, 0.004, 0.065],
+      "color": [0.72, 0.82, 0.88],
+      "smooth": 0.9,
+      "rotX": 25,
+      "rotY": -180
+    },
+    {
+      "id": "go-shield-arm-r",
+      "pos": [3.16, 1.085, 2.87],
+      "size": [0.008, 0.05, 0.008],
+      "color": [0.62, 0.63, 0.64],
+      "smooth": 0.35,
+      "metal": 0.8,
+      "rotY": -180
+    },
+    {
+      "id": "ab-top",
+      "pos": [-4.45, 0.85, -0.9],
+      "size": [1.3, 0.05, 0.65],
+      "color": [0.36, 0.27, 0.18],
+      "smooth": 0.25,
+      "rotY": 90
+    },
+    {
+      "id": "ab-shelf",
+      "pos": [-4.45, 0.18, -0.9],
+      "size": [1.24, 0.03, 0.6],
+      "color": [0.42, 0.44, 0.45],
+      "smooth": 0.3,
+      "metal": 0.4,
+      "rotY": 90
+    },
+    {
+      "id": "ab-leg-0",
+      "pos": [-4.73, 0, -0.3],
+      "size": [0.05, 0.85, 0.05],
+      "color": [0.42, 0.44, 0.45],
+      "smooth": 0.3,
+      "metal": 0.5,
+      "rotY": 90
+    },
+    {
+      "id": "ab-leg-1",
+      "pos": [-4.73, 0, -1.5],
+      "size": [0.05, 0.85, 0.05],
+      "color": [0.42, 0.44, 0.45],
+      "smooth": 0.3,
+      "metal": 0.5,
+      "rotY": 90
+    },
+    {
+      "id": "ab-leg-2",
+      "pos": [-4.17, 0, -0.3],
+      "size": [0.05, 0.85, 0.05],
+      "color": [0.42, 0.44, 0.45],
+      "smooth": 0.3,
+      "metal": 0.5,
+      "rotY": 90
+    },
+    {
+      "id": "ab-leg-3",
+      "pos": [-4.17, 0, -1.5],
+      "size": [0.05, 0.85, 0.05],
+      "color": [0.42, 0.44, 0.45],
+      "smooth": 0.3,
+      "metal": 0.5,
+      "rotY": 90
+    },
+    {
+      "id": "ab-air-plate",
+      "pos": [-4.97, 1.08, -1.32],
+      "size": [0.22, 0.34, 0.025],
+      "color": [0.42, 0.44, 0.45],
+      "smooth": 0.3,
+      "metal": 0.5,
+      "rotY": 90
+    },
+    {
+      "id": "ab-pipe",
+      "pos": [-4.93, 1.2, -1.32],
+      "size": [0.03, 1.1, 0.03],
+      "color": [0.1, 0.32, 0.6],
+      "smooth": 0.5,
+      "shape": "cylinder",
+      "axis": "y",
+      "metal": 0.5,
+      "rotY": 90
+    },
+    {
+      "id": "ab-regulator",
+      "pos": [-4.92, 1.14, -1.32],
+      "size": [0.065, 0.12, 0.065],
+      "color": [0.62, 0.63, 0.64],
+      "smooth": 0.5,
+      "shape": "cylinder",
+      "axis": "y",
+      "metal": 0.8,
+      "rotY": 90
+    },
+    {
+      "id": "ab-gauge",
+      "pos": [-4.925, 1.29, -1.32],
+      "size": [0.1, 0.1, 0.035],
+      "color": [0.08, 0.08, 0.09],
+      "smooth": 0.6,
+      "shape": "cylinder",
+      "axis": "z",
+      "metal": 0.6,
+      "rotY": 90
+    },
+    {
+      "id": "ab-hose-down",
+      "pos": [-4.92, 0.86, -1.32],
+      "size": [0.022, 0.24, 0.022],
+      "color": [0.75, 0.15, 0.1],
+      "smooth": 0.4,
+      "shape": "cylinder",
+      "axis": "y",
+      "rotY": 90
+    },
+    {
+      "id": "ab-hose-run",
+      "pos": [-4.8, 0.879, -1.12],
+      "size": [0.4, 0.022, 0.022],
+      "color": [0.75, 0.15, 0.1],
+      "smooth": 0.4,
+      "shape": "cylinder",
+      "axis": "x",
+      "rotY": 90
+    },
+    {
+      "id": "ab-gun-handle",
+      "pos": [-4.28, 0.875, -0.95],
+      "size": [0.035, 0.03, 0.11],
+      "color": [0.15, 0.15, 0.17],
+      "smooth": 0.4,
+      "rotY": 90
+    },
+    {
+      "id": "ab-gun-body",
+      "pos": [-4.34, 0.875, -0.99],
+      "size": [0.08, 0.035, 0.035],
+      "color": [0.15, 0.15, 0.17],
+      "smooth": 0.4,
+      "rotY": 90
+    },
+    {
+      "id": "ab-gun-tip",
+      "pos": [-4.34, 0.887, -1.09],
+      "size": [0.13, 0.012, 0.012],
+      "color": [0.85, 0.65, 0.25],
+      "smooth": 0.7,
+      "shape": "cylinder",
+      "axis": "x",
+      "metal": 0.9,
+      "rotY": 90
+    },
+    {
+      "id": "ab-chips",
+      "pos": [-4.35, 0.875, -0.7],
+      "size": [0.16, 0.006, 0.1],
+      "color": [0.7, 0.7, 0.72],
+      "smooth": 0.7,
+      "metal": 0.9,
+      "rotY": 90
+    },
+    {
+      "id": "cv-bed",
+      "pos": [-4.4, 0.7, 1.0],
+      "size": [1.3, 0.1, 0.5],
+      "color": [0.42, 0.44, 0.45],
+      "smooth": 0.35,
+      "metal": 0.5,
+      "rotY": 90
+    },
+    {
+      "id": "cv-belt",
+      "pos": [-4.4, 0.8, 1.0],
+      "size": [1.26, 0.01, 0.44],
+      "color": [0.1, 0.1, 0.1],
+      "smooth": 0.2,
+      "rotY": 90
+    },
+    {
+      "id": "cv-gearbox",
+      "pos": [-4.42, 0.18, 0.55],
+      "size": [0.25, 0.25, 0.25],
+      "color": [0.22, 0.32, 0.45],
+      "smooth": 0.4,
+      "metal": 0.3,
+      "rotY": 90
+    },
+    {
+      "id": "cv-motor",
+      "pos": [-4.42, 0.2, 0.8],
+      "size": [0.3, 0.2, 0.2],
+      "color": [0.22, 0.32, 0.45],
+      "smooth": 0.4,
+      "shape": "cylinder",
+      "axis": "x",
+      "metal": 0.3,
+      "rotY": 90
+    },
+    {
+      "id": "cv-guard",
+      "pos": [-4.13, 0.22, 0.45],
+      "size": [0.22, 0.52, 0.06],
+      "color": [0.95, 0.75, 0.06],
+      "smooth": 0.3,
+      "metal": 0.2,
+      "rotY": 90
+    },
+    {
+      "id": "cv-leg-0",
+      "pos": [-4.6, 0, 1.6],
+      "size": [0.05, 0.7, 0.05],
+      "color": [0.42, 0.44, 0.45],
+      "smooth": 0.3,
+      "metal": 0.5,
+      "rotY": 90
+    },
+    {
+      "id": "cv-leg-1",
+      "pos": [-4.6, 0, 0.4],
+      "size": [0.05, 0.7, 0.05],
+      "color": [0.42, 0.44, 0.45],
+      "smooth": 0.3,
+      "metal": 0.5,
+      "rotY": 90
+    },
+    {
+      "id": "cv-leg-2",
+      "pos": [-4.2, 0, 1.6],
+      "size": [0.05, 0.7, 0.05],
+      "color": [0.42, 0.44, 0.45],
+      "smooth": 0.3,
+      "metal": 0.5,
+      "rotY": 90
+    },
+    {
+      "id": "cv-leg-3",
+      "pos": [-4.2, 0, 0.4],
+      "size": [0.05, 0.7, 0.05],
+      "color": [0.42, 0.44, 0.45],
+      "smooth": 0.3,
+      "metal": 0.5,
+      "rotY": 90
+    },
+    {
+      "id": "cv-bolt-0",
+      "pos": [-4.095, 0.25, 0.54],
+      "size": [0.02, 0.02, 0.014],
+      "color": [0.08, 0.08, 0.09],
+      "smooth": 0.5,
+      "shape": "cylinder",
+      "axis": "z",
+      "metal": 0.8,
+      "rotY": 90
+    },
+    {
+      "id": "cv-bolt-1",
+      "pos": [-4.095, 0.25, 0.36],
+      "size": [0.02, 0.02, 0.014],
+      "color": [0.08, 0.08, 0.09],
+      "smooth": 0.5,
+      "shape": "cylinder",
+      "axis": "z",
+      "metal": 0.8,
+      "rotY": 90
+    },
+    {
+      "id": "cv-bolt-2",
+      "pos": [-4.095, 0.69, 0.54],
+      "size": [0.02, 0.02, 0.014],
+      "color": [0.08, 0.08, 0.09],
+      "smooth": 0.5,
+      "shape": "cylinder",
+      "axis": "z",
+      "metal": 0.8,
+      "rotY": 90
+    },
+    {
+      "id": "cv-bolt-3",
+      "pos": [-4.095, 0.69, 0.36],
+      "size": [0.02, 0.02, 0.014],
+      "color": [0.08, 0.08, 0.09],
+      "smooth": 0.5,
+      "shape": "cylinder",
+      "axis": "z",
+      "metal": 0.8,
+      "rotY": 90
+    },
+    {
+      "id": "lc-base",
+      "pos": [4.5, 0, -0.9],
+      "size": [1.0, 0.85, 0.8],
+      "color": [0.22, 0.32, 0.45],
+      "smooth": 0.4,
+      "metal": 0.3,
+      "rotY": -90
+    },
+    {
+      "id": "lc-column",
+      "pos": [4.78, 0.85, -0.9],
+      "size": [0.6, 1.0, 0.22],
+      "color": [0.22, 0.32, 0.45],
+      "smooth": 0.4,
+      "metal": 0.3,
+      "rotY": -90
+    },
+    {
+      "id": "lc-head",
+      "pos": [4.7, 1.55, -0.9],
+      "size": [0.6, 0.38, 0.5],
+      "color": [0.22, 0.32, 0.45],
+      "smooth": 0.4,
+      "metal": 0.3,
+      "rotY": -90
+    },
+    {
+      "id": "lc-ram",
+      "pos": [4.58, 1.27, -0.9],
+      "size": [0.24, 0.28, 0.24],
+      "color": [0.62, 0.63, 0.64],
+      "smooth": 0.5,
+      "metal": 0.8,
+      "rotY": -90
+    },
+    {
+      "id": "lc-die",
+      "pos": [4.52, 0.85, -0.9],
+      "size": [0.46, 0.08, 0.36],
+      "color": [0.62, 0.63, 0.64],
+      "smooth": 0.5,
+      "metal": 0.8,
+      "rotY": -90
+    },
+    {
+      "id": "lc-side-door",
+      "pos": [4.52, 0.85, -0.395],
+      "size": [0.012, 0.7, 0.5],
+      "color": [0.3, 0.33, 0.35],
+      "smooth": 0.85,
+      "rotY": -90
+    },
+    {
+      "id": "lc-side-switch",
+      "pos": [4.24, 1.2, -0.38],
+      "size": [0.04, 0.1, 0.04],
+      "color": [0.95, 0.75, 0.06],
+      "smooth": 0.5,
+      "rotY": -90
+    },
+    {
+      "id": "lc-status",
+      "pos": [4.7, 1.93, -0.68],
+      "size": [0.07, 0.09, 0.07],
+      "color": [0.1, 1.0, 0.25],
+      "smooth": 0.6,
+      "shape": "cylinder",
+      "glow": [0.1, 1.0, 0.25, 2.5],
+      "rotY": -90
+    },
+    {
+      "id": "lc-curtain-l",
+      "pos": [4.16, 0.88, -1.32],
+      "size": [0.045, 0.72, 0.045],
+      "color": [0.08, 0.08, 0.09],
+      "smooth": 0.5,
+      "rotY": -90
+    },
+    {
+      "id": "lc-beam-l",
+      "pos": [4.16, 0.92, -1.296],
+      "size": [0.006, 0.64, 0.02],
+      "color": [0.1, 1.0, 0.25],
+      "smooth": 0.7,
+      "glow": [0.1, 1.0, 0.3, 1.6],
+      "rotY": -90
+    },
+    {
+      "id": "lc-curtain-r",
+      "pos": [4.16, 0.88, -0.48],
+      "size": [0.045, 0.72, 0.045],
+      "color": [0.08, 0.08, 0.09],
+      "smooth": 0.5,
+      "rotY": -90
+    },
+    {
+      "id": "lc-beam-r",
+      "pos": [4.16, 0.92, -0.504],
+      "size": [0.006, 0.64, 0.02],
+      "color": [0.1, 1.0, 0.25],
+      "smooth": 0.7,
+      "glow": [0.1, 1.0, 0.3, 1.6],
+      "rotY": -90
+    },
+    {
+      "id": "ic-base",
+      "pos": [4.45, 0, 1.0],
+      "size": [1.2, 0.8, 0.85],
+      "color": [0.42, 0.44, 0.45],
+      "smooth": 0.35,
+      "metal": 0.4,
+      "rotY": -90
+    },
+    {
+      "id": "ic-head",
+      "pos": [4.55, 1.2, 1.0],
+      "size": [0.7, 0.25, 0.45],
+      "color": [0.22, 0.32, 0.45],
+      "smooth": 0.4,
+      "metal": 0.3,
+      "rotY": -90
+    },
+    {
+      "id": "ic-head-post",
+      "pos": [4.72, 0.8, 1.0],
+      "size": [0.14, 0.4, 0.14],
+      "color": [0.22, 0.32, 0.45],
+      "smooth": 0.4,
+      "metal": 0.3,
+      "rotY": -90
+    },
+    {
+      "id": "ic-roller-bed",
+      "pos": [4.45, 0.8, 1.0],
+      "size": [1.1, 0.04, 0.6],
+      "color": [0.62, 0.63, 0.64],
+      "smooth": 0.5,
+      "metal": 0.8,
+      "rotY": -90
+    },
+    {
+      "id": "ic-carton",
+      "pos": [4.45, 0.84, 0.9],
+      "size": [0.4, 0.28, 0.32],
+      "color": [0.62, 0.46, 0.3],
+      "smooth": 0.2,
+      "rotY": -90
+    },
+    {
+      "id": "ic-top",
+      "pos": [4.44, 1.9, 1.0],
+      "size": [1.2, 0.03, 0.9],
+      "color": [0.95, 0.75, 0.06],
+      "smooth": 0.4,
+      "metal": 0.3,
+      "rotY": -90
+    },
+    {
+      "id": "ic-run-lamp",
+      "pos": [4.7, 1.93, 1.4],
+      "size": [0.05, 0.05, 0.05],
+      "color": [0.1, 1.0, 0.25],
+      "smooth": 0.6,
+      "glow": [0.1, 1.0, 0.25, 2.0],
+      "rotY": -90
+    },
+    {
+      "id": "ic-post-0",
+      "pos": [4.87, 0.8, 0.42],
+      "size": [0.05, 1.1, 0.05],
+      "color": [0.95, 0.75, 0.06],
+      "smooth": 0.4,
+      "metal": 0.3,
+      "rotY": -90
+    },
+    {
+      "id": "ic-post-1",
+      "pos": [4.87, 0.8, 1.58],
+      "size": [0.05, 1.1, 0.05],
+      "color": [0.95, 0.75, 0.06],
+      "smooth": 0.4,
+      "metal": 0.3,
+      "rotY": -90
+    },
+    {
+      "id": "ic-post-2",
+      "pos": [4.0, 0.8, 0.42],
+      "size": [0.05, 1.1, 0.05],
+      "color": [0.95, 0.75, 0.06],
+      "smooth": 0.4,
+      "metal": 0.3,
+      "rotY": -90
+    },
+    {
+      "id": "ic-post-3",
+      "pos": [4.0, 0.8, 1.58],
+      "size": [0.05, 1.1, 0.05],
+      "color": [0.95, 0.75, 0.06],
+      "smooth": 0.4,
+      "metal": 0.3,
+      "rotY": -90
+    },
+    {
+      "id": "ic-door-top",
+      "pos": [3.6488, 1.85, 0.8787],
+      "size": [1.12, 0.035, 0.03],
+      "color": [0.95, 0.75, 0.06],
+      "smooth": 0.4,
+      "rotY": -125,
+      "metal": 0.3
+    },
+    {
+      "id": "ic-door-bottom",
+      "pos": [3.6488, 0.82, 0.8787],
+      "size": [1.12, 0.035, 0.03],
+      "color": [0.95, 0.75, 0.06],
+      "smooth": 0.4,
+      "rotY": -125,
+      "metal": 0.3
+    },
+    {
+      "id": "ic-door-hinge-side",
+      "pos": [3.96, 0.82, 0.4343],
+      "size": [0.035, 1.065, 0.03],
+      "color": [0.95, 0.75, 0.06],
+      "smooth": 0.4,
+      "rotY": -125,
+      "metal": 0.3
+    },
+    {
+      "id": "ic-door-latch-side",
+      "pos": [3.3376, 0.82, 1.3231],
+      "size": [0.035, 1.065, 0.03],
+      "color": [0.95, 0.75, 0.06],
+      "smooth": 0.4,
+      "rotY": -125,
+      "metal": 0.3
+    },
+    {
+      "id": "ic-door-actuator",
+      "pos": [3.3563, 1.37, 1.2965],
+      "size": [0.05, 0.03, 0.04],
+      "color": [0.08, 0.08, 0.09],
+      "smooth": 0.4,
+      "rotY": -125,
+      "metal": 0.3
+    },
+    {
+      "id": "ic-switch",
+      "pos": [3.97, 1.3, 1.555],
+      "size": [0.045, 0.11, 0.045],
+      "color": [0.95, 0.75, 0.06],
+      "smooth": 0.5,
+      "rotY": -90
+    },
+    {
+      "id": "ic-switch-head",
+      "pos": [3.97, 1.41, 1.555],
+      "size": [0.045, 0.03, 0.045],
+      "color": [0.08, 0.08, 0.09],
+      "smooth": 0.5,
+      "rotY": -90
+    },
+    {
+      "id": "ic-cheat-key",
+      "pos": [3.938, 1.375, 1.555],
+      "size": [0.02, 0.045, 0.025],
+      "color": [0.85, 0.1, 0.1],
+      "smooth": 0.5,
+      "rotY": -90
+    },
+    {
+      "id": "ic-zip-tie",
+      "pos": [3.968, 1.385, 1.555],
+      "size": [0.062, 0.008, 0.07],
+      "color": [0.95, 0.95, 0.93],
+      "smooth": 0.4,
+      "rotY": -90
+    },
+    {
+      "id": "ic-zip-tie-tail",
+      "pos": [3.93, 1.36, 1.59],
+      "size": [0.006, 0.04, 0.006],
+      "color": [0.95, 0.95, 0.93],
+      "smooth": 0.4,
+      "rotY": -90
+    }
+  ],
+  "decals": [
+    {
+      "id": "bd-guard-art",
+      "tex": "mg-belt-guard",
+      "pos": [-1.77, 0.38, 3.271],
+      "rotY": -180,
+      "size": [0.5, 0.7]
+    },
+    {
+      "id": "dp-operator",
+      "tex": "mg-operator-gloves",
+      "pos": [1.57, 0.83, 2.62],
+      "rotY": -180,
+      "size": [0.7, 1.65],
+      "cutout": true
+    },
+    {
+      "id": "ab-gauge-face",
+      "tex": "mg-gauge-red",
+      "pos": [-4.906, 1.39, -1.32],
+      "rotY": 90,
+      "size": [0.088, 0.088]
+    },
+    {
+      "id": "ab-air-sign",
+      "tex": "mg-shop-air",
+      "pos": [-4.955, 1.6, -1.32],
+      "rotY": 90,
+      "size": [0.24, 0.12]
+    },
+    {
+      "id": "cv-guard-art",
+      "tex": "mg-guard-scuffed",
+      "pos": [-4.099, 0.48, 0.45],
+      "rotY": 90,
+      "size": [0.21, 0.5]
+    },
+    {
+      "id": "ic-mesh-back",
+      "tex": "mg-wire-mesh",
+      "pos": [4.865, 1.35, 1.0],
+      "rotY": -90,
+      "size": [1.12, 1.08],
+      "cutout": true
+    },
+    {
+      "id": "ic-mesh-left",
+      "tex": "mg-wire-mesh",
+      "pos": [4.435, 1.35, 0.4],
+      "rotY": -180,
+      "size": [0.84, 1.08],
+      "cutout": true
+    },
+    {
+      "id": "ic-mesh-right",
+      "tex": "mg-wire-mesh",
+      "pos": [4.435, 1.35, 1.6],
+      "rotY": 0,
+      "size": [0.84, 1.08],
+      "cutout": true
+    },
+    {
+      "id": "ic-door",
+      "tex": "mg-wire-mesh",
+      "pos": [3.6357, 1.35, 0.8695],
+      "rotY": -125,
+      "size": [1.06, 1.0],
+      "cutout": true
+    },
+    {
+      "id": "ic-door-sticker",
+      "tex": "mg-interlock-sticker",
+      "pos": [3.5177, 1.62, 1.0311],
+      "rotY": -125,
+      "size": [0.26, 0.14]
+    },
+    {
+      "id": "banner",
+      "tex": "banner-trainovations",
+      "pos": [0, 2.75, 3.475],
+      "rotY": 180,
+      "size": [2.1, 0.56]
+    },
+    {
+      "id": "sign-ppe",
+      "tex": "mg-sign-eye",
+      "pos": [4.975, 1.6, -2.3],
+      "rotY": -90,
+      "size": [0.6, 0.32]
+    },
+    {
+      "id": "aisle-l",
+      "tex": "mg-floor-stripe",
+      "pos": [-3.55, 0.003, 0.2],
+      "rotY": 0,
+      "size": [0.08, 5.2],
+      "floor": true
+    },
+    {
+      "id": "aisle-r",
+      "tex": "mg-floor-stripe",
+      "pos": [3.55, 0.003, 0.2],
+      "rotY": 0,
+      "size": [0.08, 5.2],
+      "floor": true
+    },
+    {
+      "id": "aisle-back",
+      "tex": "mg-floor-stripe",
+      "pos": [0, 0.003, 2.15],
+      "rotY": 90,
+      "size": [0.08, 7.0],
+      "floor": true
+    }
+  ],
+  "lights": [
+    {
+      "pos": [-2.6, 3.2, -1.5],
+      "intensity": 3.0,
+      "range": 7,
+      "color": [1.0, 0.97, 0.92]
+    },
+    {
+      "pos": [0, 3.2, -1.5],
+      "intensity": 3.0,
+      "range": 7,
+      "color": [1.0, 0.97, 0.92]
+    },
+    {
+      "pos": [2.6, 3.2, -1.5],
+      "intensity": 3.0,
+      "range": 7,
+      "color": [1.0, 0.97, 0.92]
+    },
+    {
+      "pos": [-2.6, 3.2, 1.6],
+      "intensity": 3.0,
+      "range": 7,
+      "color": [1.0, 0.97, 0.92]
+    },
+    {
+      "pos": [0, 3.2, 1.6],
+      "intensity": 3.0,
+      "range": 7,
+      "color": [1.0, 0.97, 0.92]
+    },
+    {
+      "pos": [2.6, 3.2, 1.6],
+      "intensity": 3.0,
+      "range": 7,
+      "color": [1.0, 0.97, 0.92]
+    }
+  ],
+  "stands": [
+    {
+      "id": "door",
+      "label": "Doorway",
+      "pos": [0, 1.6, -2.9],
+      "yaw": 0,
+      "pitch": 10
+    },
+    {
+      "id": "left",
+      "label": "Left wall",
+      "pos": [-1.3, 1.6, 0.05],
+      "yaw": -82,
+      "pitch": 16
+    },
+    {
+      "id": "back-left",
+      "label": "Back left",
+      "pos": [-2.25, 1.6, 0.9],
+      "yaw": -8,
+      "pitch": 20
+    },
+    {
+      "id": "back-right",
+      "label": "Back right",
+      "pos": [2.25, 1.6, 0.9],
+      "yaw": 8,
+      "pitch": 20
+    },
+    {
+      "id": "right",
+      "label": "Right wall",
+      "pos": [1.3, 1.6, 0.05],
+      "yaw": 82,
+      "pitch": 16
+    }
+  ],
+  "spots": [
+    {
+      "id": "interlock-bypass",
+      "props": ["ic-switch", "ic-switch-head", "ic-cheat-key", "ic-zip-tie", "ic-door-latch-side"],
+      "stand": "right",
+      "close": 0.7
+    },
+    {
+      "id": "belt-guard-off",
+      "props": ["bd-pulley-small", "bd-pulley-big", "bd-belt-top", "bd-belt-bottom", "bd-guard"],
+      "stand": "back-left",
+      "close": 1.45
+    },
+    {
+      "id": "gloves-at-drill",
+      "props": ["dp-press", "dp-operator"],
+      "stand": "back-right",
+      "close": 1.75
+    },
+    {
+      "id": "rest-gap",
+      "props": ["gb-rest-l", "gb-card-l", "gb-wheel-l"],
+      "stand": "back-left",
+      "close": 0.34,
+      "angle": 7.6
+    },
+    {
+      "id": "tongue-gap",
+      "props": ["gb-tongue-r", "gb-cap-r", "gb-wheel-r"],
+      "stand": "back-left",
+      "close": 0.34,
+      "angle": 54.1
+    },
+    {
+      "id": "air-nozzle",
+      "props": ["ab-gun-tip", "ab-gun-body", "ab-gun-handle", "ab-gauge", "ab-regulator"],
+      "stand": "left",
+      "close": 0.75
+    },
+    {
+      "id": "grinder-ok",
+      "props": ["go-wheel-l", "go-wheel-r", "go-rest-l", "go-rest-r", "go-tongue-l", "go-tongue-r"],
+      "stand": "back-right",
+      "close": 0.6
+    },
+    {
+      "id": "light-curtain",
+      "props": ["lc-curtain-l", "lc-curtain-r", "lc-status", "lc-side-door"],
+      "stand": "right",
+      "close": 1.3
+    },
+    {
+      "id": "ugly-guard",
+      "props": ["cv-guard", "cv-bolt-0", "cv-bolt-3"],
+      "stand": "left",
+      "close": 0.6
+    }
+  ]
+}
