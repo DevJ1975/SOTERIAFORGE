@@ -36,6 +36,13 @@ written after the fact from the git history.
   picked by the launch seed, so a retake moves the machines. Room layouts can now use
   cylinders, turned and glowing boxes, and side-angle close-ups (`angle`). Needs a new
   games WebGL build from the Mac. (#167)
+- Tank Watch (3D), a new Unity shift in Forge Manufacturing Lesson 13 (confined spaces):
+  the learner works in a tank bay while a permit crew gets ready to go into Tank Four and
+  makes nine calls (a dropped wrench, a worker down, "just a look", an attendant who wants
+  to go in, an engine at the blower, one gas reading, no rescue set up, an open pit, and
+  one job done right). Awareness only: no right answer ever sends anyone in. The Shift
+  Call room view's "didn't load" message no longer names the spill bay. Needs a new games
+  WebGL build from the Mac. (#TANK)
 - Public website: a course library section with every course and its trailer (Forge
   Manufacturing, Forklift and Hazard Communication as available now; Hospitality (until
   Jay signs off its content), Heat Illness, California Workplace Violence, Warehouse and Construction as coming soon), a
