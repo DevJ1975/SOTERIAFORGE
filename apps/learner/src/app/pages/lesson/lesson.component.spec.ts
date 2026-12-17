@@ -4,7 +4,11 @@ import { CoachApi } from '@assurance/ai-tutor';
 import { AuthService, TenantService } from '@assurance/auth';
 import { LearningApi, type ApiCourseOutline, type ApiLesson } from '@assurance/lms-core';
 import { LessonComponent } from './lesson.component';
-import { ManagedScormPlayerComponent, StandardsApi } from '@assurance/standards';
+import {
+  ManagedScormPlayerComponent,
+  StandardsApi,
+  resetWebGraphicsCheck,
+} from '@assurance/standards';
 import { By } from '@angular/platform-browser';
 import { HttpErrorResponse } from '@angular/common/http';
 import { signal } from '@angular/core';
@@ -193,11 +197,18 @@ describe('LessonComponent', () => {
   it.each(['cmi5', 'unity'] as const)(
     'launches a %s lesson in its player and offers no manual completion',
     async (contentType) => {
+      // jsdom has no WebGL. A unity lesson checks the browser can draw 3D before
+      // offering "Open lesson", so give this browser a WebGL 2 context.
+      resetWebGraphicsCheck();
+      const getContext = jest
+        .spyOn(HTMLCanvasElement.prototype, 'getContext')
+        .mockReturnValue({ getExtension: () => null } as never);
       api.lesson.mockResolvedValue(lesson({ contentType }));
       await create();
       expect(el().querySelector('assurance-managed-cmi5-player')).not.toBeNull();
       expect(el().textContent).toContain('Open lesson');
       expect(el().textContent).not.toContain('Mark as complete');
+      getContext.mockRestore();
     },
   );
 
