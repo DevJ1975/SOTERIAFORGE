@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="welcome_title">Capacitación de seguridad que va donde trabajas</string>
+    <string name="welcome_body">Inicia sesión para ver tus cursos. Las lecciones que abres se guardan en este dispositivo para que sigas sin señal.</string>
+    <string name="welcome_sign_in">Iniciar sesión</string>
+    <string name="welcome_core_ok">Motor de lecciones listo (formato %1$d)</string>
+    <string name="welcome_core_missing">No se encontró el motor de lecciones en este dispositivo</string>
+</resources>

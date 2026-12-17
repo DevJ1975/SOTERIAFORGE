@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Placeholder launcher icon: the Forge shield on charcoal, like the iPhone app. The final
+     adaptive icon (foreground + background + monochrome) arrives with the Play listing. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="@color/forge_charcoal" android:pathData="M0,0h108v108h-108z" />
+    <path android:fillColor="@color/forge_ember"
+        android:pathData="M54,26 L78,35 L78,55 C78,70 67,80 54,85 C41,80 30,70 30,55 L30,35 Z" />
+</vector>

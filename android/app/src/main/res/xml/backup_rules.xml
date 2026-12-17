@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 and older. The sealed sign-in file can't be opened on another phone (its
+     Keystore key stays behind), so never back it up; the learner signs in again. -->
+<full-backup-content>
+    <exclude domain="file" path="forge-auth" />
+</full-backup-content>

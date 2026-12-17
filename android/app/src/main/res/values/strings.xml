@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Forge Immersive</string>
+    <string name="welcome_title">Safety training that goes where you work</string>
+    <string name="welcome_body">Sign in to see your courses. Lessons you open are saved on this device so you can keep going without a signal.</string>
+    <string name="welcome_sign_in">Sign in</string>
+    <string name="welcome_core_ok">Lesson engine ready (format %1$d)</string>
+    <string name="welcome_core_missing">Lesson engine not found on this device</string>
+</resources>

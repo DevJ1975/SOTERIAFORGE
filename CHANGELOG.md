@@ -29,6 +29,7 @@ written after the fact from the git history.
 
 ### Added
 
+- Forge Immersive for Android, phase 0 (`android/`): native Kotlin + Compose app shell for phones, tablets and foldables, ForgeKit libraries (API client, all sign-in paths, Keystore-encrypted tokens, brand tokens), the Rust lesson core through Kotlin bindings, and an `android` CI workflow that gates every Android PR. See `android/CHANGELOG.md`.
 - Unity sims get their own fast host, `games.<root>`: Brotli files sent with the right headers so the browser unpacks them itself (engine starts about 3x sooner on the forklift sim), year-long caching per version, `deploy/vps/publish-game.sh` to put a build live, how-to in `docs/unity-web-delivery.md` (#170)
 - 3D lessons check the browser can draw WebGPU or WebGL 2 first and explain what to do if it can't, with a "Try anyway" button (#170)
 - Live classroom Phase 1, room control: trainer **Room control** panel with class rules for mics (open / hands only / off), cameras and screen sharing that the media server enforces, "Mute everyone" that sticks, per-person mic/camera/share exceptions, lobby (let in / turn away) and lock, co-host and observer roles (role badges from token metadata), call on from the hand queue, spotlight, class timer and eyes up; `POST /api/engage/sessions/<id>/room`, new moderate actions, migration `engage/0011`; Django rules mirror `forge-live` through a shared case table (#164)
@@ -202,6 +203,7 @@ written after the fact from the git history.
 
 ### Changed
 
+- `rust/forge-apple` is now `rust/forge-native` (library `forge_native`): the same UniFFI crate now generates Kotlin bindings for Android as well as Swift. Its error type is a flat error so Kotlin's `message` works.
 - The Unity project `games/forge-unity` (all the Forge 3D sims) now opens and
   builds with Unity 6.7 (6000.7.1f1): URP 17.7, Cinemachine and Input System
   6.7.0, glTFast 6.21. Ambient occlusion moved from the PC renderer into the

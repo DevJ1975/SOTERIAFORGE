@@ -1,0 +1,108 @@
+name: android
+
+# Forge Immersive for Android (phones, tablets, foldables, Chromebooks). Two jobs:
+#   forgekit - the plain-Kotlin libraries (core, api, auth, brand) with the Rust core built
+#              for the runner, so the lesson engine is tested through its real Kotlin
+#              bindings. Fast; no Android SDK.
+#   app      - the Android app: Rust core for each phone CPU (cargo-ndk), debug APK, unit
+#              and Compose screen tests (Robolectric), and Android lint, which is where new
+#              Google Play rules show up first.
+# Both must pass before an Android PR merges. Play uploads need the Play Console account
+# and its upload key (android/README.md); they are not in CI yet.
+on:
+  pull_request:
+    paths:
+      - 'android/**'
+      - 'rust/forge-native/**'
+      - 'rust/forge-deck/**'
+      - 'rust/forge-sync/**'
+      - 'rust/Cargo.lock'
+      - 'libs/ui/src/styles/forge/tokens.css'
+      - '.github/workflows/android.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - 'rust/forge-native/**'
+      - 'rust/forge-deck/**'
+      - 'rust/forge-sync/**'
+
+permissions:
+  contents: read
+
+env:
+  # Versions of the Android SDK pieces the build needs. Raise together with AGP.
+  ANDROID_PLATFORM: platforms;android-37
+  ANDROID_BUILD_TOOLS: build-tools;36.0.0
+  ANDROID_NDK: ndk;28.2.13676358
+
+jobs:
+  forgekit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+        working-directory: android
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          workspaces: rust
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6
+      - name: ForgeKit tests (JVM, real Rust core)
+        run: ./gradlew -Pforge.jvmOnly=true test --stacktrace
+      - name: Keep the test reports
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: forgekit-test-reports
+          path: android/forgekit/*/build/reports/tests/
+
+  app:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+        working-directory: android
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: stable
+          targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          workspaces: rust
+      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2
+        with:
+          tool: cargo-ndk
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6
+      - name: Android SDK pieces
+        # The runner image ships the SDK and sdkmanager; this adds the exact versions we pin.
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "$ANDROID_PLATFORM" "$ANDROID_BUILD_TOOLS" "$ANDROID_NDK" > /dev/null
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/${ANDROID_NDK/;//}" >> "$GITHUB_ENV"
+      - name: Build, test and lint the app
+        run: ./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug --stacktrace
+      - name: Keep the reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: android-app-reports
+          path: |
+            android/app/build/reports/
+            android/app/build/outputs/apk/debug/*.apk

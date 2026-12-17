@@ -1,0 +1,128 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
+// The Forge Immersive Android app: phones, tablets, foldables and Chromebooks.
+// Package `com.soteriaforge.learner` is the same id as the iPhone/iPad app's bundle and
+// can never change once the app is on Google Play.
+
+plugins {
+    // Android Gradle plugin 9 compiles Kotlin itself ("built-in Kotlin"), so there is no
+    // separate kotlin-android plugin here; Compose and serialization are compiler plugins.
+    id("com.android.application")
+    alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
+}
+
+android {
+    namespace = "com.soteriaforge.learner"
+    compileSdk = 37
+
+    defaultConfig {
+        applicationId = "com.soteriaforge.learner"
+        // Android 10: nearly every phone in use and the rugged devices sold in the last
+        // five years (see android/README.md for why).
+        minSdk = 29
+        // Google Play has required API 36 for new apps and updates since 31 Aug 2026.
+        targetSdk = 36
+        // Raise both for every upload, and add an entry to android/CHANGELOG.md.
+        versionCode = 1
+        versionName = "0.1.0"
+
+        // The API the app talks to. A debug build can be pointed at staging from the
+        // command line: ./gradlew installDebug -Pforge.api=https://api-staging.example
+        val api = providers.gradleProperty("forge.api").orElse("https://api.soteriaforge.online").get()
+        buildConfigField("String", "FORGE_API", "\"$api\"")
+
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
+    }
+
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    testOptions {
+        // Robolectric runs Compose screens on the JVM (fast, no emulator) and needs the
+        // merged resources.
+        unitTests.isIncludeAndroidResources = true
+        unitTests.all { it.systemProperty("robolectric.logging", "stdout") }
+    }
+
+    lint {
+        abortOnError = true
+        checkDependencies = true
+        // New Play rules arrive through these; never silence them.
+        fatal += setOf("ExpiredTargetSdkVersion", "OldTargetApi")
+    }
+}
+
+kotlin {
+    compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }
+}
+
+// ---------------------------------------------------------------- the Rust core
+
+// The Rust core (rust/forge-native) compiled for each Android CPU with cargo-ndk, into
+// src/main/jniLibs (ignored by git), where Android packs it into the APK. forgekit:core
+// already has the Kotlin side. Needs: rustup targets, `cargo install cargo-ndk`, and the
+// Android NDK (ANDROID_NDK_HOME). android/README.md has the one-time setup.
+val rustDir = rootDir.resolve("../rust")
+val jniLibsDir = layout.projectDirectory.dir("src/main/jniLibs")
+val buildRustAndroid by tasks.registering(Exec::class) {
+    description = "Builds rust/forge-native for Android (arm64, armv7, x86_64) with cargo-ndk."
+    workingDir = rustDir
+    commandLine(
+        "cargo", "ndk",
+        "-t", "arm64-v8a", "-t", "armeabi-v7a", "-t", "x86_64",
+        "--platform", "29",
+        "-o", jniLibsDir.asFile.absolutePath,
+        "build", "--locked", "--release", "-p", "forge-native", "--lib",
+    )
+    inputs.dir(rustDir.resolve("forge-native/src"))
+    inputs.dir(rustDir.resolve("forge-deck/src"))
+    inputs.dir(rustDir.resolve("forge-sync/src"))
+    inputs.file(rustDir.resolve("Cargo.lock"))
+    outputs.dir(jniLibsDir)
+}
+tasks.named("preBuild") { dependsOn(buildRustAndroid) }
+
+dependencies {
+    // The core's JNA is the desktop jar; on Android we need JNA's .aar instead.
+    implementation(project(":forgekit:core")) { exclude(group = "net.java.dev.jna") }
+    implementation(libs.jna.android) { artifact { type = "aar" } }
+    implementation(project(":forgekit:api"))
+    implementation(project(":forgekit:auth"))
+    implementation(project(":forgekit:brand"))
+
+    implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+
+    implementation(platform(libs.compose.bom))
+    implementation(libs.compose.ui)
+    implementation(libs.compose.ui.tooling.preview)
+    implementation(libs.compose.material3)
+    implementation(libs.compose.material3.adaptive.navigation.suite)
+    debugImplementation(libs.compose.ui.tooling)
+    debugImplementation(libs.compose.ui.test.manifest)
+
+    testImplementation(libs.junit4)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(platform(libs.compose.bom))
+    testImplementation(libs.compose.ui.test.junit4)
+}

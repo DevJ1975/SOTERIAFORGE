@@ -1,0 +1,8 @@
+# UniFFI settings for the generated bindings.
+#
+# Swift keeps UniFFI's defaults (module `forge_core`, see apple/ForgeKit). Kotlin gets a
+# package in our own namespace so the Android app's imports read like the rest of the
+# code (`com.soteriaforge.forgecore.ffi.lessonPlan`) instead of `uniffi.forge_core`.
+[bindings.kotlin]
+package_name = "com.soteriaforge.forgecore.ffi"
+cdylib_name = "forge_native"

@@ -1,0 +1,77 @@
+# Forge Immersive for Android
+
+The learner app for Android phones, tablets, foldables (Galaxy Z Fold and Flip),
+Samsung DeX and Chromebooks. Same app id and name as the iPhone/iPad app:
+`com.soteriaforge.learner`, "Forge Immersive". Plan and phases:
+[Android plan](https://claude.ai/artifact/9FVTMSXnKDBDfYsdTmc8wq).
+
+It is native Kotlin with Jetpack Compose. The lesson engine, grading and offline
+sync rules are the same Rust code the web and Apple apps use (`rust/forge-native`),
+called through generated Kotlin bindings, so a lesson behaves the same everywhere.
+
+## What is where
+
+| Folder | What it is | Needs the Android SDK? |
+| --- | --- | --- |
+| `forgekit/core` | Kotlin wrapper over the Rust core: lesson format, learner copies, practice grading, sealed offline queue | No |
+| `forgekit/api` | HTTP client for the Forge API: tenant header, tokens, one refresh on 401, friendly errors | No |
+| `forgekit/auth` | Every sign-in path (password, authenticator code, email code, tablet PIN) and the encrypted token store | No |
+| `forgekit/brand` | Brand colors and sizes, the same tokens as `libs/ui/.../tokens.css` (a test checks they match) | No |
+| `app` | The Android app: Compose screens, Keystore key, manifest | Yes |
+
+The `forgekit` modules mirror `apple/ForgeKit` file for file where they can, so a
+fix in one is easy to carry to the other.
+
+## Why these choices
+
+- **Android 10 (API 29) and newer.** That covers nearly every phone in use and the
+  rugged devices (Zebra, Samsung XCover) sold in the last five years.
+- **Targets API 36.** Google Play has required it for new apps and updates since
+  31 August 2026. Lint fails the build if this falls behind.
+- **One adaptive app.** Layouts follow the window size, not the device type, so a
+  Fold opening or a DeX window resizing just works (Android 16 ignores portrait
+  locks on large screens anyway).
+- **Dynamic (wallpaper) color is off.** Training should look like the learner's
+  company on every phone, like the web app.
+- **Tokens sealed with the Android Keystore,** never in plain preferences, and never
+  in a backup (the key can't leave the phone, so a restored copy would be useless).
+
+## Building
+
+Plain-Kotlin modules only (no Android SDK; Rust and Java 17+ needed). This is what
+most changes to sign-in, the API client or lesson rules need:
+
+```sh
+cd android
+./gradlew -Pforge.jvmOnly=true test
+```
+
+The whole app (one-time setup first):
+
+```sh
+rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
+cargo install cargo-ndk
+# Android Studio (or sdkmanager): SDK Platform 37, Build-Tools 36, NDK 28.2
+export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/28.2.13676358"
+
+cd android
+./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
+./gradlew :app:installDebug          # onto a plugged-in phone or a running emulator
+```
+
+`assembleDebug` builds the Rust core for each phone CPU first (the `buildRustAndroid`
+task, into `app/src/main/jniLibs`, which git ignores).
+
+Point a debug build at another server with `-Pforge.api=https://api-staging.example`.
+
+## Tests
+
+Every pull request runs `.github/workflows/android.yml`: the ForgeKit tests against
+the real Rust core, then the app build, the Compose screen tests (Robolectric, at
+phone and open-Fold sizes, English and Spanish) and Android lint. Both jobs must pass.
+
+## Releasing
+
+Raise `versionCode` and `versionName` in `app/build.gradle.kts` and add an entry to
+[CHANGELOG.md](CHANGELOG.md). Play Console uploads need the organization developer
+account and the upload key; the release checklist is in the plan doc.

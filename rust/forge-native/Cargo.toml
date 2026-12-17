@@ -1,13 +1,13 @@
 [package]
-name = "forge-apple"
-description = "Swift bindings (UniFFI) of forge-deck and forge-sync for the Forge Immersive Mac, iPhone and iPad apps."
+name = "forge-native"
+description = "Swift and Kotlin bindings (UniFFI) of forge-deck and forge-sync for the Forge Immersive Mac, iPhone, iPad and Android apps."
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 publish.workspace = true
 
 [lib]
-name = "forge_apple"
+name = "forge_native"
 crate-type = ["staticlib", "cdylib", "lib"]
 
 [[bin]]

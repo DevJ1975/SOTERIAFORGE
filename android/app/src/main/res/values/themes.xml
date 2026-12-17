@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Only the window behind Compose (seen for a moment at launch). The real colors come
+         from ForgeTheme in Kotlin, which reads the same brand tokens as the web apps. -->
+    <style name="Theme.Forge" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/forge_cream</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

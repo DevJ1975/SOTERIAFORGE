@@ -1,18 +1,25 @@
-//! The Forge Immersive apps' copy of the shared rules, as a Swift library (UniFFI).
+//! The Forge Immersive apps' copy of the shared rules, as a Swift and Kotlin library (UniFFI).
 //!
-//! The Mac studio and presenter and the iPhone / iPad app call the same code the server
-//! runs: lesson parsing and validation, the edit operations (applied on the Mac at once,
-//! then by the server for real), beat plans (what the renderer draws), learner copies,
-//! practice grading, and the offline sync queue's rules and encryption.
+//! The Mac studio and presenter, the iPhone / iPad app and the Android app call the same
+//! code the server runs: lesson parsing and validation, the edit operations (applied on
+//! the Mac at once, then by the server for real), beat plans (what the renderer draws),
+//! learner copies, practice grading, and the offline sync queue's rules and encryption.
 //!
 //! Everything crosses the boundary as JSON text or bytes, like the Python and WebAssembly
-//! bindings, so the Swift side decodes with `Codable` and the three bindings stay alike.
-//! Build: `scripts/build-apple-xcframework.sh` (macOS), which also writes `ForgeCore.swift`.
+//! bindings, so Swift decodes with `Codable`, Kotlin with kotlinx.serialization, and the
+//! bindings stay alike. Builds: `scripts/build-apple-xcframework.sh` (macOS) for Swift;
+//! the Android Gradle build (`android/forgekit/core`) for Kotlin.
 
 uniffi::setup_scaffolding!("forge_core");
 
 /// Errors carry a message that is safe to show an author.
+///
+/// `flat_error`: the apps get the variant plus its message text (from `Display`) rather
+/// than a record with a `message` field. A field called `message` clashes with Kotlin's
+/// `Throwable.message`, so the Android bindings would not compile; flat errors read the
+/// same in Swift and Kotlin.
 #[derive(Debug, uniffi::Error)]
+#[uniffi(flat_error)]
 pub enum ForgeError {
     /// Not JSON, or not the expected shape.
     Malformed { message: String },

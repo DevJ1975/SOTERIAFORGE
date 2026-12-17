@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Same hexes as libs/ui tokens.css (forgekit:brand has a test that checks them). -->
+    <color name="forge_cream">#F6F3EC</color>
+    <color name="forge_charcoal">#1B1E23</color>
+    <color name="forge_ember">#DC481B</color>
+</resources>
