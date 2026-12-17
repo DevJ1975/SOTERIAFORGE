@@ -42,7 +42,7 @@ written after the fact from the git history.
   to go in, an engine at the blower, one gas reading, no rescue set up, an open pit, and
   one job done right). Awareness only: no right answer ever sends anyone in. The Shift
   Call room view's "didn't load" message no longer names the spill bay. Needs a new games
-  WebGL build from the Mac. (#TANK)
+  WebGL build from the Mac. (#168)
 - Public website: a course library section with every course and its trailer (Forge
   Manufacturing, Forklift and Hazard Communication as available now; Hospitality (until
   Jay signs off its content), Heat Illness, California Workplace Violence, Warehouse and Construction as coming soon), a
