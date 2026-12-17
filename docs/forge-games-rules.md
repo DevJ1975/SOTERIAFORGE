@@ -189,6 +189,11 @@ PascalCase), switches the games camera off and adds the 3D screen for the templa
   hats and makes the call; a right call plays `<beat>-done` (the drain gets its cover).
   Each beat has a `name` for the debrief, `scene`, `question` and `lesson` text.
   `config.voice` names Ray's clips as above.
+  Tank Watch (Confined Spaces Lesson 13) uses the same view in the tank bay (`tank-bay`):
+  nine moments around Tank Four, four of them critical. The learner is a bystander, never
+  on the entry crew, so every right call is "stay out and speak up" or "keep people back
+  and call rescue". A beat with nothing wrong in it (t9) has no `stopWindow`. A stand can
+  change mid-run: `t8-setup` moves the camera to the drain pit.
 
 Coach Ray's lines for the rooms are in `Resources/ForgeAudio/Ray` (`ForgeGameAudio.Voice`).
 The rooms are built from layout files in `Assets/ForgeGames/Hazcom3D/*.layout.json` by
@@ -197,10 +202,10 @@ Haven CC0, fetched by `Tools~/hazcom3d/fetch_polyhaven.py` (git-ignored, ~90 MB)
 imported with glTFast. Layout boxes can be `shape: "cylinder"` (with `axis` x, y or z),
 turned with `rotX`/`rotY`/`rotZ`, `metal`, and `glow: [r, g, b, strength]` for lamps and
 light-curtain beams. `Tools~/hazcom3d/machine_line.py` writes the three Line Two layouts
-and `machine_art.py` draws its signs and stickers. `Tools~/hazcom3d/preview/render.mjs` renders a layout with three.js
+and `machine_art.py` draws its signs and stickers; `tank_bay.py` and `tank_art.py` do the same for the tank bay (the DANGER sign is drawn in code, in English and Spanish). `Tools~/hazcom3d/preview/render.mjs` renders a layout with three.js
 to check placement without Unity. **Build Games WebGL** adds every built room to the build;
 a build without the room shows "coming" instead of the 3D screen. Preview in the Editor:
-set **Preview Game** to `preview-storeroom`, `preview-gloves`, `preview-labels`, `preview-eyewash`, `preview-spillbay` or `preview-guardcheck`.
+set **Preview Game** to `preview-storeroom`, `preview-gloves`, `preview-labels`, `preview-eyewash`, `preview-spillbay`, `preview-guardcheck` or `preview-tankwatch`.
 
 Ids can't contain `:` because the log uses it to separate a verb from its arguments.
 

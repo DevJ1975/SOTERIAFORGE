@@ -4,6 +4,12 @@ What changed in this lesson, newest first, written for trainers. The version is 
 `"version"` in course.json. It stays 0.x until the lesson's review is signed off.
 How to add an entry and pick major, minor or patch: docs/course-versioning.md.
 
+## [0.4.0] - 2026-12-17
+
+### Added
+
+- Tank Watch (3D), after the floor calls: the learner works in the tank bay while a permit crew gets ready, and makes nine stay-out-and-speak-up calls (four are life or death). Awareness only: the learner is never on the crew and never goes in. English and Spanish.
+
 ## [0.3.1] - 2026-12-11
 
 <!-- PRs 103, 113, 114 -->

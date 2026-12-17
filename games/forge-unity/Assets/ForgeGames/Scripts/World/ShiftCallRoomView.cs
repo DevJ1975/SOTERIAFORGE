@@ -175,7 +175,7 @@ namespace SoteriaForge.Games
             if (_world == null || beat == null)
             {
                 G.Fill(canvas, G.Ink);
-                GUI.Label(new Rect(240, 320, 800, 80), "The spill bay didn't load. Close the lesson and open it again.", G.Center);
+                GUI.Label(new Rect(240, 320, 800, 80), "The room didn't load. Close the lesson and open it again.", G.Center);
                 return;
             }
             // The beat's clock: moments play on time, and the question comes up on its own.

@@ -2245,6 +2245,1878 @@
       "game": {
         "format": 3,
         "game": {
+          "beats": [
+            {
+              "choices": [
+                "climb",
+                "tell",
+                "lean"
+              ],
+              "correct": "tell",
+              "critical": true,
+              "id": "t1",
+              "stopWindow": [
+                2500,
+                11000
+              ]
+            },
+            {
+              "choices": [
+                "rescue",
+                "go",
+                "rope"
+              ],
+              "correct": "rescue",
+              "critical": true,
+              "id": "t2",
+              "stopWindow": [
+                2500,
+                9000
+              ]
+            },
+            {
+              "choices": [
+                "ok",
+                "hold",
+                "stop"
+              ],
+              "correct": "stop",
+              "critical": true,
+              "id": "t3",
+              "stopWindow": [
+                3000,
+                10000
+              ]
+            },
+            {
+              "choices": [
+                "cover",
+                "no",
+                "both"
+              ],
+              "correct": "no",
+              "critical": true,
+              "id": "t4",
+              "stopWindow": [
+                2500,
+                11000
+              ]
+            },
+            {
+              "choices": [
+                "move",
+                "ignore",
+                "fan"
+              ],
+              "correct": "move",
+              "id": "t5",
+              "stopWindow": [
+                3000,
+                10000
+              ]
+            },
+            {
+              "choices": [
+                "fine",
+                "smell",
+                "speak"
+              ],
+              "correct": "speak",
+              "id": "t6",
+              "stopWindow": [
+                3000,
+                12000
+              ]
+            },
+            {
+              "choices": [
+                "speak",
+                "go",
+                "rope"
+              ],
+              "correct": "speak",
+              "id": "t7",
+              "stopWindow": [
+                3000,
+                11000
+              ]
+            },
+            {
+              "choices": [
+                "skip",
+                "barricade",
+                "peek"
+              ],
+              "correct": "barricade",
+              "id": "t8",
+              "stopWindow": [
+                1500,
+                9000
+              ]
+            },
+            {
+              "choices": [
+                "help",
+                "stop",
+                "keep"
+              ],
+              "correct": "keep",
+              "id": "t9"
+            }
+          ],
+          "template": "shift_call"
+        },
+        "id": "confined_spaces.tankwatch",
+        "minDurationMs": 60000,
+        "parTimeMs": 240000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "start:t3",
+          "t": 1500
+        },
+        {
+          "step": "stop:t3",
+          "t": 3000
+        },
+        {
+          "step": "answer:t3:stop:1",
+          "t": 4500
+        },
+        {
+          "step": "start:t5",
+          "t": 6000
+        },
+        {
+          "step": "answer:t5:move:2",
+          "t": 7500
+        },
+        {
+          "step": "start:t4",
+          "t": 9000
+        },
+        {
+          "step": "answer:t4:no:3",
+          "t": 10500
+        },
+        {
+          "step": "start:t1",
+          "t": 12000
+        },
+        {
+          "step": "answer:t1:tell:1",
+          "t": 13500
+        },
+        {
+          "step": "start:t7",
+          "t": 15000
+        },
+        {
+          "step": "answer:t7:speak:2",
+          "t": 16500
+        },
+        {
+          "step": "start:t9",
+          "t": 18000
+        },
+        {
+          "step": "answer:t9:keep:3",
+          "t": 19500
+        },
+        {
+          "step": "start:t2",
+          "t": 21000
+        },
+        {
+          "step": "answer:t2:rescue:1",
+          "t": 22500
+        },
+        {
+          "step": "start:t8",
+          "t": 24000
+        },
+        {
+          "step": "answer:t8:barricade:2",
+          "t": 25500
+        },
+        {
+          "step": "start:t6",
+          "t": 27000
+        },
+        {
+          "step": "answer:t6:speak:3",
+          "t": 28500
+        }
+      ],
+      "name": "confined_spaces.tankwatch seed 1",
+      "outcome": {
+        "arcadePoints": 1090,
+        "critical": null,
+        "faultId": null,
+        "hats": 18,
+        "items": [
+          {
+            "chose": "tell",
+            "critical": true,
+            "id": "t1",
+            "verdict": "correct"
+          },
+          {
+            "chose": "rescue",
+            "critical": true,
+            "id": "t2",
+            "verdict": "correct"
+          },
+          {
+            "chose": "stop",
+            "critical": true,
+            "id": "t3",
+            "verdict": "correct"
+          },
+          {
+            "chose": "no",
+            "critical": true,
+            "id": "t4",
+            "verdict": "correct"
+          },
+          {
+            "chose": "move",
+            "critical": false,
+            "id": "t5",
+            "verdict": "correct"
+          },
+          {
+            "chose": "speak",
+            "critical": false,
+            "id": "t6",
+            "verdict": "correct"
+          },
+          {
+            "chose": "speak",
+            "critical": false,
+            "id": "t7",
+            "verdict": "correct"
+          },
+          {
+            "chose": "barricade",
+            "critical": false,
+            "id": "t8",
+            "verdict": "correct"
+          },
+          {
+            "chose": "keep",
+            "critical": false,
+            "id": "t9",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 0,
+        "passed": false,
+        "score": 100,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [
+          "t3",
+          "t5",
+          "t4",
+          "t1",
+          "t7",
+          "t9",
+          "t2",
+          "t8",
+          "t6"
+        ],
+        "template": "shift_call",
+        "waves": []
+      },
+      "seed": "1"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "beats": [
+            {
+              "choices": [
+                "climb",
+                "tell",
+                "lean"
+              ],
+              "correct": "tell",
+              "critical": true,
+              "id": "t1",
+              "stopWindow": [
+                2500,
+                11000
+              ]
+            },
+            {
+              "choices": [
+                "rescue",
+                "go",
+                "rope"
+              ],
+              "correct": "rescue",
+              "critical": true,
+              "id": "t2",
+              "stopWindow": [
+                2500,
+                9000
+              ]
+            },
+            {
+              "choices": [
+                "ok",
+                "hold",
+                "stop"
+              ],
+              "correct": "stop",
+              "critical": true,
+              "id": "t3",
+              "stopWindow": [
+                3000,
+                10000
+              ]
+            },
+            {
+              "choices": [
+                "cover",
+                "no",
+                "both"
+              ],
+              "correct": "no",
+              "critical": true,
+              "id": "t4",
+              "stopWindow": [
+                2500,
+                11000
+              ]
+            },
+            {
+              "choices": [
+                "move",
+                "ignore",
+                "fan"
+              ],
+              "correct": "move",
+              "id": "t5",
+              "stopWindow": [
+                3000,
+                10000
+              ]
+            },
+            {
+              "choices": [
+                "fine",
+                "smell",
+                "speak"
+              ],
+              "correct": "speak",
+              "id": "t6",
+              "stopWindow": [
+                3000,
+                12000
+              ]
+            },
+            {
+              "choices": [
+                "speak",
+                "go",
+                "rope"
+              ],
+              "correct": "speak",
+              "id": "t7",
+              "stopWindow": [
+                3000,
+                11000
+              ]
+            },
+            {
+              "choices": [
+                "skip",
+                "barricade",
+                "peek"
+              ],
+              "correct": "barricade",
+              "id": "t8",
+              "stopWindow": [
+                1500,
+                9000
+              ]
+            },
+            {
+              "choices": [
+                "help",
+                "stop",
+                "keep"
+              ],
+              "correct": "keep",
+              "id": "t9"
+            }
+          ],
+          "template": "shift_call"
+        },
+        "id": "confined_spaces.tankwatch",
+        "minDurationMs": 60000,
+        "parTimeMs": 240000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "start:t3",
+          "t": 700
+        },
+        {
+          "step": "stop:t3",
+          "t": 1400
+        },
+        {
+          "step": "answer:t3:stop:1",
+          "t": 2100
+        },
+        {
+          "step": "start:t5",
+          "t": 2800
+        },
+        {
+          "step": "stop:t5",
+          "t": 3500
+        },
+        {
+          "step": "answer:t5:ignore:2",
+          "t": 4200
+        },
+        {
+          "step": "start:t4",
+          "t": 4900
+        },
+        {
+          "step": "stop:t4",
+          "t": 5600
+        },
+        {
+          "step": "answer:t4:no:3",
+          "t": 6300
+        },
+        {
+          "step": "start:t1",
+          "t": 7000
+        },
+        {
+          "step": "stop:t1",
+          "t": 7700
+        },
+        {
+          "step": "answer:t1:climb:1",
+          "t": 8400
+        },
+        {
+          "step": "start:t7",
+          "t": 9100
+        },
+        {
+          "step": "stop:t7",
+          "t": 9800
+        },
+        {
+          "step": "answer:t7:speak:2",
+          "t": 10500
+        },
+        {
+          "step": "start:t9",
+          "t": 11200
+        },
+        {
+          "step": "stop:t9",
+          "t": 11900
+        },
+        {
+          "step": "answer:t9:help:3",
+          "t": 12600
+        },
+        {
+          "step": "start:t2",
+          "t": 13300
+        },
+        {
+          "step": "stop:t2",
+          "t": 14000
+        },
+        {
+          "step": "answer:t2:rescue:1",
+          "t": 14700
+        },
+        {
+          "step": "start:t8",
+          "t": 15400
+        },
+        {
+          "step": "stop:t8",
+          "t": 16100
+        },
+        {
+          "step": "answer:t8:skip:2",
+          "t": 16800
+        },
+        {
+          "step": "start:t6",
+          "t": 17500
+        },
+        {
+          "step": "stop:t6",
+          "t": 18200
+        },
+        {
+          "step": "answer:t6:speak:3",
+          "t": 18900
+        }
+      ],
+      "name": "confined_spaces.tankwatch seed 1 messy",
+      "outcome": {
+        "arcadePoints": 570,
+        "critical": "t1",
+        "faultId": null,
+        "hats": 2,
+        "items": [
+          {
+            "chose": "climb",
+            "critical": true,
+            "id": "t1",
+            "verdict": "wrong"
+          },
+          {
+            "chose": "rescue",
+            "critical": true,
+            "id": "t2",
+            "verdict": "correct"
+          },
+          {
+            "chose": "stop",
+            "critical": true,
+            "id": "t3",
+            "verdict": "correct"
+          },
+          {
+            "chose": "no",
+            "critical": true,
+            "id": "t4",
+            "verdict": "correct"
+          },
+          {
+            "chose": "ignore",
+            "critical": false,
+            "id": "t5",
+            "verdict": "wrong"
+          },
+          {
+            "chose": "speak",
+            "critical": false,
+            "id": "t6",
+            "verdict": "correct"
+          },
+          {
+            "chose": "speak",
+            "critical": false,
+            "id": "t7",
+            "verdict": "correct"
+          },
+          {
+            "chose": "skip",
+            "critical": false,
+            "id": "t8",
+            "verdict": "wrong"
+          },
+          {
+            "chose": "help",
+            "critical": false,
+            "id": "t9",
+            "verdict": "wrong"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 4,
+        "passed": false,
+        "score": 56,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [
+          "t3",
+          "t5",
+          "t4",
+          "t1",
+          "t7",
+          "t9",
+          "t2",
+          "t8",
+          "t6"
+        ],
+        "template": "shift_call",
+        "waves": []
+      },
+      "seed": "1"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "beats": [
+            {
+              "choices": [
+                "climb",
+                "tell",
+                "lean"
+              ],
+              "correct": "tell",
+              "critical": true,
+              "id": "t1",
+              "stopWindow": [
+                2500,
+                11000
+              ]
+            },
+            {
+              "choices": [
+                "rescue",
+                "go",
+                "rope"
+              ],
+              "correct": "rescue",
+              "critical": true,
+              "id": "t2",
+              "stopWindow": [
+                2500,
+                9000
+              ]
+            },
+            {
+              "choices": [
+                "ok",
+                "hold",
+                "stop"
+              ],
+              "correct": "stop",
+              "critical": true,
+              "id": "t3",
+              "stopWindow": [
+                3000,
+                10000
+              ]
+            },
+            {
+              "choices": [
+                "cover",
+                "no",
+                "both"
+              ],
+              "correct": "no",
+              "critical": true,
+              "id": "t4",
+              "stopWindow": [
+                2500,
+                11000
+              ]
+            },
+            {
+              "choices": [
+                "move",
+                "ignore",
+                "fan"
+              ],
+              "correct": "move",
+              "id": "t5",
+              "stopWindow": [
+                3000,
+                10000
+              ]
+            },
+            {
+              "choices": [
+                "fine",
+                "smell",
+                "speak"
+              ],
+              "correct": "speak",
+              "id": "t6",
+              "stopWindow": [
+                3000,
+                12000
+              ]
+            },
+            {
+              "choices": [
+                "speak",
+                "go",
+                "rope"
+              ],
+              "correct": "speak",
+              "id": "t7",
+              "stopWindow": [
+                3000,
+                11000
+              ]
+            },
+            {
+              "choices": [
+                "skip",
+                "barricade",
+                "peek"
+              ],
+              "correct": "barricade",
+              "id": "t8",
+              "stopWindow": [
+                1500,
+                9000
+              ]
+            },
+            {
+              "choices": [
+                "help",
+                "stop",
+                "keep"
+              ],
+              "correct": "keep",
+              "id": "t9"
+            }
+          ],
+          "template": "shift_call"
+        },
+        "id": "confined_spaces.tankwatch",
+        "minDurationMs": 60000,
+        "parTimeMs": 240000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "start:t8",
+          "t": 1500
+        },
+        {
+          "step": "stop:t8",
+          "t": 3000
+        },
+        {
+          "step": "answer:t8:barricade:1",
+          "t": 4500
+        },
+        {
+          "step": "start:t5",
+          "t": 6000
+        },
+        {
+          "step": "answer:t5:move:2",
+          "t": 7500
+        },
+        {
+          "step": "start:t9",
+          "t": 9000
+        },
+        {
+          "step": "answer:t9:keep:3",
+          "t": 10500
+        },
+        {
+          "step": "start:t3",
+          "t": 12000
+        },
+        {
+          "step": "answer:t3:stop:1",
+          "t": 13500
+        },
+        {
+          "step": "start:t6",
+          "t": 15000
+        },
+        {
+          "step": "answer:t6:speak:2",
+          "t": 16500
+        },
+        {
+          "step": "start:t7",
+          "t": 18000
+        },
+        {
+          "step": "answer:t7:speak:3",
+          "t": 19500
+        },
+        {
+          "step": "start:t1",
+          "t": 21000
+        },
+        {
+          "step": "answer:t1:tell:1",
+          "t": 22500
+        },
+        {
+          "step": "start:t4",
+          "t": 24000
+        },
+        {
+          "step": "answer:t4:no:2",
+          "t": 25500
+        },
+        {
+          "step": "start:t2",
+          "t": 27000
+        },
+        {
+          "step": "answer:t2:rescue:3",
+          "t": 28500
+        }
+      ],
+      "name": "confined_spaces.tankwatch seed 42",
+      "outcome": {
+        "arcadePoints": 1095,
+        "critical": null,
+        "faultId": null,
+        "hats": 19,
+        "items": [
+          {
+            "chose": "tell",
+            "critical": true,
+            "id": "t1",
+            "verdict": "correct"
+          },
+          {
+            "chose": "rescue",
+            "critical": true,
+            "id": "t2",
+            "verdict": "correct"
+          },
+          {
+            "chose": "stop",
+            "critical": true,
+            "id": "t3",
+            "verdict": "correct"
+          },
+          {
+            "chose": "no",
+            "critical": true,
+            "id": "t4",
+            "verdict": "correct"
+          },
+          {
+            "chose": "move",
+            "critical": false,
+            "id": "t5",
+            "verdict": "correct"
+          },
+          {
+            "chose": "speak",
+            "critical": false,
+            "id": "t6",
+            "verdict": "correct"
+          },
+          {
+            "chose": "speak",
+            "critical": false,
+            "id": "t7",
+            "verdict": "correct"
+          },
+          {
+            "chose": "barricade",
+            "critical": false,
+            "id": "t8",
+            "verdict": "correct"
+          },
+          {
+            "chose": "keep",
+            "critical": false,
+            "id": "t9",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 0,
+        "passed": false,
+        "score": 100,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [
+          "t8",
+          "t5",
+          "t9",
+          "t3",
+          "t6",
+          "t7",
+          "t1",
+          "t4",
+          "t2"
+        ],
+        "template": "shift_call",
+        "waves": []
+      },
+      "seed": "42"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "beats": [
+            {
+              "choices": [
+                "climb",
+                "tell",
+                "lean"
+              ],
+              "correct": "tell",
+              "critical": true,
+              "id": "t1",
+              "stopWindow": [
+                2500,
+                11000
+              ]
+            },
+            {
+              "choices": [
+                "rescue",
+                "go",
+                "rope"
+              ],
+              "correct": "rescue",
+              "critical": true,
+              "id": "t2",
+              "stopWindow": [
+                2500,
+                9000
+              ]
+            },
+            {
+              "choices": [
+                "ok",
+                "hold",
+                "stop"
+              ],
+              "correct": "stop",
+              "critical": true,
+              "id": "t3",
+              "stopWindow": [
+                3000,
+                10000
+              ]
+            },
+            {
+              "choices": [
+                "cover",
+                "no",
+                "both"
+              ],
+              "correct": "no",
+              "critical": true,
+              "id": "t4",
+              "stopWindow": [
+                2500,
+                11000
+              ]
+            },
+            {
+              "choices": [
+                "move",
+                "ignore",
+                "fan"
+              ],
+              "correct": "move",
+              "id": "t5",
+              "stopWindow": [
+                3000,
+                10000
+              ]
+            },
+            {
+              "choices": [
+                "fine",
+                "smell",
+                "speak"
+              ],
+              "correct": "speak",
+              "id": "t6",
+              "stopWindow": [
+                3000,
+                12000
+              ]
+            },
+            {
+              "choices": [
+                "speak",
+                "go",
+                "rope"
+              ],
+              "correct": "speak",
+              "id": "t7",
+              "stopWindow": [
+                3000,
+                11000
+              ]
+            },
+            {
+              "choices": [
+                "skip",
+                "barricade",
+                "peek"
+              ],
+              "correct": "barricade",
+              "id": "t8",
+              "stopWindow": [
+                1500,
+                9000
+              ]
+            },
+            {
+              "choices": [
+                "help",
+                "stop",
+                "keep"
+              ],
+              "correct": "keep",
+              "id": "t9"
+            }
+          ],
+          "template": "shift_call"
+        },
+        "id": "confined_spaces.tankwatch",
+        "minDurationMs": 60000,
+        "parTimeMs": 240000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "start:t8",
+          "t": 700
+        },
+        {
+          "step": "stop:t8",
+          "t": 1400
+        },
+        {
+          "step": "answer:t8:barricade:1",
+          "t": 2100
+        },
+        {
+          "step": "start:t5",
+          "t": 2800
+        },
+        {
+          "step": "stop:t5",
+          "t": 3500
+        },
+        {
+          "step": "answer:t5:ignore:2",
+          "t": 4200
+        },
+        {
+          "step": "start:t9",
+          "t": 4900
+        },
+        {
+          "step": "stop:t9",
+          "t": 5600
+        },
+        {
+          "step": "answer:t9:keep:3",
+          "t": 6300
+        },
+        {
+          "step": "start:t3",
+          "t": 7000
+        },
+        {
+          "step": "stop:t3",
+          "t": 7700
+        },
+        {
+          "step": "answer:t3:ok:1",
+          "t": 8400
+        },
+        {
+          "step": "start:t6",
+          "t": 9100
+        },
+        {
+          "step": "stop:t6",
+          "t": 9800
+        },
+        {
+          "step": "answer:t6:speak:2",
+          "t": 10500
+        },
+        {
+          "step": "start:t7",
+          "t": 11200
+        },
+        {
+          "step": "stop:t7",
+          "t": 11900
+        },
+        {
+          "step": "answer:t7:go:3",
+          "t": 12600
+        },
+        {
+          "step": "start:t1",
+          "t": 13300
+        },
+        {
+          "step": "stop:t1",
+          "t": 14000
+        },
+        {
+          "step": "answer:t1:tell:1",
+          "t": 14700
+        },
+        {
+          "step": "start:t4",
+          "t": 15400
+        },
+        {
+          "step": "stop:t4",
+          "t": 16100
+        },
+        {
+          "step": "answer:t4:cover:2",
+          "t": 16800
+        },
+        {
+          "step": "start:t2",
+          "t": 17500
+        },
+        {
+          "step": "stop:t2",
+          "t": 18200
+        },
+        {
+          "step": "answer:t2:rescue:3",
+          "t": 18900
+        }
+      ],
+      "name": "confined_spaces.tankwatch seed 42 messy",
+      "outcome": {
+        "arcadePoints": 570,
+        "critical": "t3",
+        "faultId": null,
+        "hats": 2,
+        "items": [
+          {
+            "chose": "tell",
+            "critical": true,
+            "id": "t1",
+            "verdict": "correct"
+          },
+          {
+            "chose": "rescue",
+            "critical": true,
+            "id": "t2",
+            "verdict": "correct"
+          },
+          {
+            "chose": "ok",
+            "critical": true,
+            "id": "t3",
+            "verdict": "wrong"
+          },
+          {
+            "chose": "cover",
+            "critical": true,
+            "id": "t4",
+            "verdict": "wrong"
+          },
+          {
+            "chose": "ignore",
+            "critical": false,
+            "id": "t5",
+            "verdict": "wrong"
+          },
+          {
+            "chose": "speak",
+            "critical": false,
+            "id": "t6",
+            "verdict": "correct"
+          },
+          {
+            "chose": "go",
+            "critical": false,
+            "id": "t7",
+            "verdict": "wrong"
+          },
+          {
+            "chose": "barricade",
+            "critical": false,
+            "id": "t8",
+            "verdict": "correct"
+          },
+          {
+            "chose": "keep",
+            "critical": false,
+            "id": "t9",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 4,
+        "passed": false,
+        "score": 56,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [
+          "t8",
+          "t5",
+          "t9",
+          "t3",
+          "t6",
+          "t7",
+          "t1",
+          "t4",
+          "t2"
+        ],
+        "template": "shift_call",
+        "waves": []
+      },
+      "seed": "42"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "beats": [
+            {
+              "choices": [
+                "climb",
+                "tell",
+                "lean"
+              ],
+              "correct": "tell",
+              "critical": true,
+              "id": "t1",
+              "stopWindow": [
+                2500,
+                11000
+              ]
+            },
+            {
+              "choices": [
+                "rescue",
+                "go",
+                "rope"
+              ],
+              "correct": "rescue",
+              "critical": true,
+              "id": "t2",
+              "stopWindow": [
+                2500,
+                9000
+              ]
+            },
+            {
+              "choices": [
+                "ok",
+                "hold",
+                "stop"
+              ],
+              "correct": "stop",
+              "critical": true,
+              "id": "t3",
+              "stopWindow": [
+                3000,
+                10000
+              ]
+            },
+            {
+              "choices": [
+                "cover",
+                "no",
+                "both"
+              ],
+              "correct": "no",
+              "critical": true,
+              "id": "t4",
+              "stopWindow": [
+                2500,
+                11000
+              ]
+            },
+            {
+              "choices": [
+                "move",
+                "ignore",
+                "fan"
+              ],
+              "correct": "move",
+              "id": "t5",
+              "stopWindow": [
+                3000,
+                10000
+              ]
+            },
+            {
+              "choices": [
+                "fine",
+                "smell",
+                "speak"
+              ],
+              "correct": "speak",
+              "id": "t6",
+              "stopWindow": [
+                3000,
+                12000
+              ]
+            },
+            {
+              "choices": [
+                "speak",
+                "go",
+                "rope"
+              ],
+              "correct": "speak",
+              "id": "t7",
+              "stopWindow": [
+                3000,
+                11000
+              ]
+            },
+            {
+              "choices": [
+                "skip",
+                "barricade",
+                "peek"
+              ],
+              "correct": "barricade",
+              "id": "t8",
+              "stopWindow": [
+                1500,
+                9000
+              ]
+            },
+            {
+              "choices": [
+                "help",
+                "stop",
+                "keep"
+              ],
+              "correct": "keep",
+              "id": "t9"
+            }
+          ],
+          "template": "shift_call"
+        },
+        "id": "confined_spaces.tankwatch",
+        "minDurationMs": 60000,
+        "parTimeMs": 240000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "start:t3",
+          "t": 1500
+        },
+        {
+          "step": "stop:t3",
+          "t": 3000
+        },
+        {
+          "step": "answer:t3:stop:1",
+          "t": 4500
+        },
+        {
+          "step": "start:t4",
+          "t": 6000
+        },
+        {
+          "step": "answer:t4:no:2",
+          "t": 7500
+        },
+        {
+          "step": "start:t8",
+          "t": 9000
+        },
+        {
+          "step": "answer:t8:barricade:3",
+          "t": 10500
+        },
+        {
+          "step": "start:t7",
+          "t": 12000
+        },
+        {
+          "step": "answer:t7:speak:1",
+          "t": 13500
+        },
+        {
+          "step": "start:t1",
+          "t": 15000
+        },
+        {
+          "step": "answer:t1:tell:2",
+          "t": 16500
+        },
+        {
+          "step": "start:t6",
+          "t": 18000
+        },
+        {
+          "step": "answer:t6:speak:3",
+          "t": 19500
+        },
+        {
+          "step": "start:t5",
+          "t": 21000
+        },
+        {
+          "step": "answer:t5:move:1",
+          "t": 22500
+        },
+        {
+          "step": "start:t2",
+          "t": 24000
+        },
+        {
+          "step": "answer:t2:rescue:2",
+          "t": 25500
+        },
+        {
+          "step": "start:t9",
+          "t": 27000
+        },
+        {
+          "step": "answer:t9:keep:3",
+          "t": 28500
+        }
+      ],
+      "name": "confined_spaces.tankwatch seed 7777",
+      "outcome": {
+        "arcadePoints": 1090,
+        "critical": null,
+        "faultId": null,
+        "hats": 18,
+        "items": [
+          {
+            "chose": "tell",
+            "critical": true,
+            "id": "t1",
+            "verdict": "correct"
+          },
+          {
+            "chose": "rescue",
+            "critical": true,
+            "id": "t2",
+            "verdict": "correct"
+          },
+          {
+            "chose": "stop",
+            "critical": true,
+            "id": "t3",
+            "verdict": "correct"
+          },
+          {
+            "chose": "no",
+            "critical": true,
+            "id": "t4",
+            "verdict": "correct"
+          },
+          {
+            "chose": "move",
+            "critical": false,
+            "id": "t5",
+            "verdict": "correct"
+          },
+          {
+            "chose": "speak",
+            "critical": false,
+            "id": "t6",
+            "verdict": "correct"
+          },
+          {
+            "chose": "speak",
+            "critical": false,
+            "id": "t7",
+            "verdict": "correct"
+          },
+          {
+            "chose": "barricade",
+            "critical": false,
+            "id": "t8",
+            "verdict": "correct"
+          },
+          {
+            "chose": "keep",
+            "critical": false,
+            "id": "t9",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 0,
+        "passed": false,
+        "score": 100,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [
+          "t3",
+          "t4",
+          "t8",
+          "t7",
+          "t1",
+          "t6",
+          "t5",
+          "t2",
+          "t9"
+        ],
+        "template": "shift_call",
+        "waves": []
+      },
+      "seed": "7777"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "beats": [
+            {
+              "choices": [
+                "climb",
+                "tell",
+                "lean"
+              ],
+              "correct": "tell",
+              "critical": true,
+              "id": "t1",
+              "stopWindow": [
+                2500,
+                11000
+              ]
+            },
+            {
+              "choices": [
+                "rescue",
+                "go",
+                "rope"
+              ],
+              "correct": "rescue",
+              "critical": true,
+              "id": "t2",
+              "stopWindow": [
+                2500,
+                9000
+              ]
+            },
+            {
+              "choices": [
+                "ok",
+                "hold",
+                "stop"
+              ],
+              "correct": "stop",
+              "critical": true,
+              "id": "t3",
+              "stopWindow": [
+                3000,
+                10000
+              ]
+            },
+            {
+              "choices": [
+                "cover",
+                "no",
+                "both"
+              ],
+              "correct": "no",
+              "critical": true,
+              "id": "t4",
+              "stopWindow": [
+                2500,
+                11000
+              ]
+            },
+            {
+              "choices": [
+                "move",
+                "ignore",
+                "fan"
+              ],
+              "correct": "move",
+              "id": "t5",
+              "stopWindow": [
+                3000,
+                10000
+              ]
+            },
+            {
+              "choices": [
+                "fine",
+                "smell",
+                "speak"
+              ],
+              "correct": "speak",
+              "id": "t6",
+              "stopWindow": [
+                3000,
+                12000
+              ]
+            },
+            {
+              "choices": [
+                "speak",
+                "go",
+                "rope"
+              ],
+              "correct": "speak",
+              "id": "t7",
+              "stopWindow": [
+                3000,
+                11000
+              ]
+            },
+            {
+              "choices": [
+                "skip",
+                "barricade",
+                "peek"
+              ],
+              "correct": "barricade",
+              "id": "t8",
+              "stopWindow": [
+                1500,
+                9000
+              ]
+            },
+            {
+              "choices": [
+                "help",
+                "stop",
+                "keep"
+              ],
+              "correct": "keep",
+              "id": "t9"
+            }
+          ],
+          "template": "shift_call"
+        },
+        "id": "confined_spaces.tankwatch",
+        "minDurationMs": 60000,
+        "parTimeMs": 240000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "start:t3",
+          "t": 700
+        },
+        {
+          "step": "stop:t3",
+          "t": 1400
+        },
+        {
+          "step": "answer:t3:stop:1",
+          "t": 2100
+        },
+        {
+          "step": "start:t4",
+          "t": 2800
+        },
+        {
+          "step": "stop:t4",
+          "t": 3500
+        },
+        {
+          "step": "answer:t4:cover:2",
+          "t": 4200
+        },
+        {
+          "step": "start:t8",
+          "t": 4900
+        },
+        {
+          "step": "stop:t8",
+          "t": 5600
+        },
+        {
+          "step": "answer:t8:barricade:3",
+          "t": 6300
+        },
+        {
+          "step": "start:t7",
+          "t": 7000
+        },
+        {
+          "step": "stop:t7",
+          "t": 7700
+        },
+        {
+          "step": "answer:t7:go:1",
+          "t": 8400
+        },
+        {
+          "step": "start:t1",
+          "t": 9100
+        },
+        {
+          "step": "stop:t1",
+          "t": 9800
+        },
+        {
+          "step": "answer:t1:tell:2",
+          "t": 10500
+        },
+        {
+          "step": "start:t6",
+          "t": 11200
+        },
+        {
+          "step": "stop:t6",
+          "t": 11900
+        },
+        {
+          "step": "answer:t6:fine:3",
+          "t": 12600
+        },
+        {
+          "step": "start:t5",
+          "t": 13300
+        },
+        {
+          "step": "stop:t5",
+          "t": 14000
+        },
+        {
+          "step": "answer:t5:move:1",
+          "t": 14700
+        },
+        {
+          "step": "start:t2",
+          "t": 15400
+        },
+        {
+          "step": "stop:t2",
+          "t": 16100
+        },
+        {
+          "step": "answer:t2:go:2",
+          "t": 16800
+        },
+        {
+          "step": "start:t9",
+          "t": 17500
+        },
+        {
+          "step": "stop:t9",
+          "t": 18200
+        },
+        {
+          "step": "answer:t9:keep:3",
+          "t": 18900
+        }
+      ],
+      "name": "confined_spaces.tankwatch seed 7777 messy",
+      "outcome": {
+        "arcadePoints": 570,
+        "critical": "t4",
+        "faultId": null,
+        "hats": 2,
+        "items": [
+          {
+            "chose": "tell",
+            "critical": true,
+            "id": "t1",
+            "verdict": "correct"
+          },
+          {
+            "chose": "go",
+            "critical": true,
+            "id": "t2",
+            "verdict": "wrong"
+          },
+          {
+            "chose": "stop",
+            "critical": true,
+            "id": "t3",
+            "verdict": "correct"
+          },
+          {
+            "chose": "cover",
+            "critical": true,
+            "id": "t4",
+            "verdict": "wrong"
+          },
+          {
+            "chose": "move",
+            "critical": false,
+            "id": "t5",
+            "verdict": "correct"
+          },
+          {
+            "chose": "fine",
+            "critical": false,
+            "id": "t6",
+            "verdict": "wrong"
+          },
+          {
+            "chose": "go",
+            "critical": false,
+            "id": "t7",
+            "verdict": "wrong"
+          },
+          {
+            "chose": "barricade",
+            "critical": false,
+            "id": "t8",
+            "verdict": "correct"
+          },
+          {
+            "chose": "keep",
+            "critical": false,
+            "id": "t9",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 4,
+        "passed": false,
+        "score": 56,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [
+          "t3",
+          "t4",
+          "t8",
+          "t7",
+          "t1",
+          "t6",
+          "t5",
+          "t2",
+          "t9"
+        ],
+        "template": "shift_call",
+        "waves": []
+      },
+      "seed": "7777"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
           "calls": [
             {
               "id": "cs",
