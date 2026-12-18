@@ -74,6 +74,7 @@ private struct PersonalSignInScreen: View {
                 OrDivider()
             }
             TextField("Work email", text: $email)
+                .accessibilityIdentifier("signin.email")
                 .keyboardType(.emailAddress)
                 .textContentType(.username)
                 .textInputAutocapitalization(.never)
@@ -246,6 +247,7 @@ private struct CodeEntryScreen: View {
     var body: some View {
         SignInScreen(title: "Check your email", subtitle: "We emailed a 6-digit code to \(email).") {
             TextField("6-digit code", text: $code)
+                .accessibilityIdentifier("signin.code")
                 .keyboardType(.numberPad)
                 .textContentType(.oneTimeCode)
                 .font(BrandFont.score(28))
@@ -253,11 +255,11 @@ private struct CodeEntryScreen: View {
                 .forgeField()
                 .onChange(of: code) { _, value in
                     // iOS fills the code from the email; sign in as soon as it's all there.
-                    if value.filter(\.isNumber).count == 6 && !model.busy { submit() }
+                    if value.westernDigits.count == 6 && !model.busy { submit() }
                 }
             Button("Sign in", action: submit)
                 .buttonStyle(.forgePrimary)
-                .disabled(model.busy || code.filter(\.isNumber).count < 6)
+                .disabled(model.busy || code.westernDigits.count < 6)
                 .keyboardShortcut(.defaultAction)
             SignInError()
             HStack {
@@ -270,7 +272,7 @@ private struct CodeEntryScreen: View {
     }
 
     private func submit() {
-        Task { await model.verifyCode(email: email, code: code.filter(\.isNumber)) }
+        Task { await model.verifyCode(email: email, code: code) }
     }
 }
 
@@ -308,6 +310,7 @@ private struct DeviceSetupScreen: View {
     var body: some View {
         SignInScreen(title: "Set up a shared iPad", subtitle: "Enter your organization's 6-digit Tenant ID. Your Forge admin can find it in Settings.") {
             TextField("Tenant ID", text: $number)
+                .accessibilityIdentifier("device.tenantId")
                 .keyboardType(.numberPad)
                 .font(BrandFont.score(28))
                 .multilineTextAlignment(.center)
@@ -319,7 +322,7 @@ private struct DeviceSetupScreen: View {
                 }
             }
             .buttonStyle(.forgePrimary)
-            .disabled(model.busy || number.filter(\.isNumber).count != 6)
+            .disabled(model.busy || DeviceTenant.normalizedNumber(number) == nil)
             SignInError()
             Button("Cancel") {
                 model.error = nil
@@ -341,18 +344,20 @@ private struct PinSignInScreen: View {
     var body: some View {
         SignInScreen(title: "Sign in", subtitle: "\(device.name). Use your username and PIN.") {
             TextField("Username", text: $username)
+                .accessibilityIdentifier("pin.username")
                 .textContentType(.username)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .forgeField()
             SecureField("PIN", text: $pin)
+                .accessibilityIdentifier("pin.pin")
                 .keyboardType(.numberPad)
                 .textContentType(.password)
                 .forgeField()
                 .onSubmit(submit)
             Button("Sign in", action: submit)
                 .buttonStyle(.forgePrimary)
-                .disabled(model.busy || username.isEmpty || pin.count < 4)
+                .disabled(model.busy || username.isEmpty || pin.westernDigits.count < 4)
                 .keyboardShortcut(.defaultAction)
             SignInError()
             Menu("Not your organization?") {
@@ -367,7 +372,7 @@ private struct PinSignInScreen: View {
     }
 
     private func submit() {
-        guard !username.isEmpty, pin.count >= 4 else { return }
+        guard !username.isEmpty, pin.westernDigits.count >= 4 else { return }
         Task {
             await model.signIn(username: username, pin: pin)
             // A PIN never stays on screen for the next person in line.

@@ -64,11 +64,16 @@ public actor AssetStore {
     }
 
     /// Bytes kept on this device, for the Account screen.
+    ///
+    /// Reads only each file's size. `attributesOfItem` would also pull its dates, and
+    /// file dates are one of Apple's "required reason" APIs that the privacy manifest
+    /// would then have to explain.
     public func savedBytes() -> Int64 {
-        let names = (try? FileManager.default.contentsOfDirectory(atPath: folder.path)) ?? []
-        return names.reduce(0) { total, name in
-            let attributes = try? FileManager.default.attributesOfItem(atPath: folder.appendingPathComponent(name).path)
-            return total + ((attributes?[.size] as? NSNumber)?.int64Value ?? 0)
+        let files = (try? FileManager.default.contentsOfDirectory(
+            at: folder, includingPropertiesForKeys: [.fileSizeKey]
+        )) ?? []
+        return files.reduce(0) { total, file in
+            total + Int64((try? file.resourceValues(forKeys: [.fileSizeKey]))?.fileSize ?? 0)
         }
     }
 

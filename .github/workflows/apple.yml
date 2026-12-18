@@ -73,6 +73,33 @@ jobs:
             -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO > "$RUNNER_TEMP/ios.log" 2>&1 \
             || { grep -E "error:" "$RUNNER_TEMP/ios.log" | sort -u | head -80; tail -40 "$RUNNER_TEMP/ios.log"; exit 1; }
           tail -5 "$RUNNER_TEMP/ios.log"
+      - name: End-to-end UI tests (iPhone and iPad simulators)
+        # apple/Apps/UITests against the app's built-in pretend server (-ForgeUITest), so
+        # no backend is needed. Both simulators run at once; iPad-only and iPhone-only
+        # tests skip themselves on the other device.
+        run: |
+          pick() {
+            xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          devices = json.load(sys.stdin)['devices']
+          match = [d['udid'] for runtime, ds in sorted(devices.items()) if 'iOS' in runtime for d in ds if d['name'].startswith('$1')]
+          print(match[-1])"
+          }
+          iphone=$(pick iPhone)
+          ipad=$(pick iPad)
+          xcodebuild test -project apple/Apps/ForgeImmersive.xcodeproj -scheme ForgeImmersive \
+            -destination "id=$iphone" -destination "id=$ipad" \
+            -resultBundlePath "$RUNNER_TEMP/ui-tests.xcresult" \
+            CODE_SIGNING_ALLOWED=NO > "$RUNNER_TEMP/ui.log" 2>&1 \
+            || { grep -E "error:|failed|XCTAssert" "$RUNNER_TEMP/ui.log" | sort -u | head -80; tail -60 "$RUNNER_TEMP/ui.log"; exit 1; }
+          grep -E "Test Suite .* (passed|failed)|Executed" "$RUNNER_TEMP/ui.log" | tail -10
+      - name: Keep the UI test results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ios-ui-tests
+          path: ${{ runner.temp }}/ui-tests.xcresult
+          if-no-files-found: ignore
 
   # The iPhone Duo (iOS 27.1 SDK): fold-aware layouts compile only with Xcode 27.1 or
   # later (FORGE_DUO_SDK). The job above keeps the iOS 17 floor honest on Xcode 16.

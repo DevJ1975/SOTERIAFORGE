@@ -21,10 +21,22 @@ Two apps from `apple/Apps/project.yml` (XcodeGen):
 - Privacy manifests: `apple/Apps/iOS/PrivacyInfo.xcprivacy` and
   `apple/Apps/Mac/PrivacyInfo.xcprivacy`. No tracking, no third-party SDKs. Data
   collected, all linked to the account and only for app functionality: name, email,
-  training answers and scores, push token. UserDefaults reason `CA92.1`.
+  training answers and scores, push token, profile picture, support tickets and problem
+  reports, the device/app details attached to them, arcade scores. UserDefaults reason
+  `CA92.1`. No file-date or disk-space APIs (the saved-media size reads file sizes only).
+- Privacy policy and terms links under the sign-in card and in Account (Apple wants the
+  policy reachable inside the app). They open `/privacy` and `/terms` on the website.
+- "Delete my account" in Account (guideline 5.1.1(v)). Accounts belong to the employer,
+  so it opens a support ticket to the company's Forge admins, who carry it out with the
+  data-erasure tools; the learner gets the ticket number.
+- Version 1.0.0 (build 1) in `project.yml`.
 - `ITSAppUsesNonExemptEncryption = NO` in both Info.plists (HTTPS and Apple's crypto
   only), so uploads skip the export question.
-- Camera usage text (QR join codes). No microphone, location, contacts or photos.
+- No permission prompts at all: no camera, microphone, location, contacts or photo
+  library. Join codes are scanned with the Camera app (it opens `forgeimmersive://`),
+  and profile pictures come through the system photo picker, which needs no permission.
+  The old camera usage text was removed because no code used the camera; App Review
+  rejects permission strings for features that aren't there.
 - Accessibility: Dynamic Type text styles (ForgeBrand), VoiceOver labels, a list
   alternative to every hazard hunt, Reduce Motion (no camera glides or pulsing),
   every orientation, iPhone Duo folded / unfolded / half-open layouts.
@@ -33,8 +45,34 @@ Two apps from `apple/Apps/project.yml` (XcodeGen):
 ## App Privacy answers (App Store Connect)
 
 Use the same list as the privacy manifest: Contact info (name, email), User content
-(other: training answers), Identifiers (device ID: push token). All "linked to you",
-none "used to track you", purpose "App functionality".
+(photos: profile picture; customer support: tickets and problem reports; other: training
+answers; gameplay content: arcade scores), Identifiers (device ID: push token),
+Diagnostics (other diagnostic data: device and app version on a ticket). All "linked to
+you", none "used to track you", purpose "App functionality".
+
+## Before you press Submit
+
+- [ ] Apple Developer Program organization account; team id in `DEVELOPMENT_TEAM`.
+- [ ] `FORGE_APPLE_APP_IDS=<TEAMID>.com.soteriaforge.learner` on the storefront, so
+      `/.well-known/apple-app-site-association` lists the app (Face ID sign-in).
+- [ ] APNs key on the API server (`APNS_KEY_ID`, `APNS_TEAM_ID`, `APNS_KEY`).
+- [ ] Privacy policy and terms pages live (they are drafts for counsel, see
+      `docs/legal-pages.md`), and the same privacy URL in App Store Connect.
+- [ ] Support URL in App Store Connect: `https://www.soteriaforge.online/support/help`.
+- [ ] A review demo login on the demo tenant (below), checked the day you submit.
+- [ ] Age rating questionnaire: no objectionable content; the arcade has no gambling.
+- [ ] Screenshots (below), app icon is already in the asset catalog (1024 px, no alpha).
+- [ ] After the first build is live: set `FORGE_IOS_LATEST_VERSION` and
+      `FORGE_IOS_STORE_URL` on the server so the "update available" card works.
+
+## Tests
+
+- `swift test --package-path apple/ForgeKit` (after `scripts/build-apple-xcframework.sh`):
+  the shared code, including session restore with no signal, ended sessions, MDM
+  settings and Tenant ID / PIN entry from any number pad.
+- UI tests in `apple/Apps/UITests` run the real app against a pretend server built into
+  debug builds (`apple/Apps/iOS/UITestServer.swift`, launch argument `-ForgeUITest`).
+  In Xcode: pick an iPhone or iPad simulator and press Cmd-U. CI runs them on both.
 
 ## Review notes to paste
 
@@ -59,6 +97,9 @@ Conditions_ so the fold-aware layout is in the release (CI job `forgekit-duo` do
 
 ## Screenshots
 
-Needed sizes: 6.9" iPhone, 13" iPad. Take them in the simulator on the demo tenant: My
+Needed sizes: 6.9" iPhone, 13" iPad. The app is laid out for every iPad (mini to
+13-inch, portrait and landscape, Split View and Stage Manager windows): a sidebar when
+the window is wide, a tab bar when it's narrow, and Home switches between one and two
+columns by the window's real width. Take them in the simulator on the demo tenant: My
 training, a lesson with a hunt, a live class answer, a crew game, the shared-iPad
 sign-in.

@@ -29,6 +29,7 @@ written after the fact from the git history.
 
 ### Added
 
+- iPhone/iPad app, App Store readiness: privacy policy and terms links on sign-in and Account, "Delete my account" request in Account (opens a ticket to the company's admins), fuller privacy manifest (profile photo, support tickets, diagnostics, arcade scores), version 1.0.0, end-to-end UI tests on iPhone and iPad simulators in the `apple` CI workflow against a pretend server built into debug builds; submission checklist in `docs/app-store.md` (#PR)
 - Forge Immersive for Android, phase 1: every sign-in path (passkeys, email code, password, authenticator code, shared-tablet PIN with Tenant ID or managed config), adaptive navigation for phones, tablets and foldables, Home, My training and Account (#171)
 - Android passkeys and app links on the server: the API accepts passkey answers from the Forge Android app's signing certificates and the storefront serves `/.well-known/assetlinks.json`, both from `FORGE_ANDROID_CERT_SHA256`; `GET /api/app/android` update check from `FORGE_ANDROID_*` (#171)
 - Forge Immersive for Android, phase 0 (`android/`): native Kotlin + Compose app shell for phones, tablets and foldables, ForgeKit libraries (API client, all sign-in paths, Keystore-encrypted tokens, brand tokens), the Rust lesson core through Kotlin bindings, and an `android` CI workflow that gates every Android PR. See `android/CHANGELOG.md` (#171)
@@ -205,6 +206,7 @@ written after the fact from the git history.
 
 ### Changed
 
+- iPhone/iPad app: shared-iPad, MDM, API-address and cached-profile code moved from the app into ForgeKit (`ForgeAuth/DeviceSettings.swift`) so it has unit tests; removed the unused camera permission text (#PR)
 - `rust/forge-apple` is now `rust/forge-native` (library `forge_native`): the same UniFFI crate now generates Kotlin bindings for Android as well as Swift. Its error type is a flat error so Kotlin's `message` works (#171)
 - The Unity project `games/forge-unity` (all the Forge 3D sims) now opens and
   builds with Unity 6.7 (6000.7.1f1): URP 17.7, Cinemachine and Input System
@@ -259,6 +261,8 @@ written after the fact from the git history.
 
 ### Fixed
 
+- iPhone/iPad app: opening the app with no signal no longer signs the learner out (it opens on the saved profile so offline lessons stay reachable); a session ended by the server now goes straight back to sign-in with the reason instead of leaving every screen failing; a blank or non-https `forgeAPI` setting no longer crashes the app at launch; Tenant IDs, PINs and emailed codes typed on an Arabic or Persian number pad are accepted; answers the app can't read now ask for an update; Home says "offline" or "couldn't load" instead of "no training assigned" (#PR)
+- iPhone/iPad app: Home's Continue card was squeezed beside the score card on an unfolded iPhone Duo and in half of a 13-inch iPad Split View; Home now picks one or two columns by its real width (#PR)
 - Questions written on a slide now tick. Every click inside a learner's slide was being
   cancelled, so the answers to a slide question (one answer or "choose all that apply")
   and the "I understand" box never ticked, on computers and phones, and Enter on "Check

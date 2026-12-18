@@ -5,7 +5,8 @@ import XCTest
 import FoundationNetworking
 #endif
 
-/// Serves canned answers and records requests.
+/// Serves canned answers and records requests. A negative status stands for "no
+/// connection": the request fails the way it does in airplane mode.
 final class StubProtocol: URLProtocol, @unchecked Sendable {
     nonisolated(unsafe) static var handler: ((URLRequest) -> (Int, String))?
     nonisolated(unsafe) static var seen: [URLRequest] = []
@@ -29,6 +30,10 @@ final class StubProtocol: URLProtocol, @unchecked Sendable {
         }
         Self.seen.append(request)
         let (status, body) = Self.handler?(request) ?? (404, "{}")
+        if status < 0 {
+            client?.urlProtocol(self, didFailWithError: URLError(.notConnectedToInternet))
+            return
+        }
         let response = HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: nil, headerFields: nil)!
         client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
         client?.urlProtocol(self, didLoad: Data(body.utf8))

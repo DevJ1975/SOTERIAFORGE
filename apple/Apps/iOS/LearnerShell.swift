@@ -75,7 +75,8 @@ struct LearnerShell: View {
         // First sign-in on this device: show the tour once the intro has finished, so
         // the two never stack.
         .onChange(of: IntroStatus.shared.playing, initial: true) { _, playing in
-            if !playing, !UserDefaults.standard.bool(forKey: tourKey) { touring = true }
+            // UI test runs start signed in on every launch and would meet the tour each time.
+            if !playing, !UITestServer.isRunning, !UserDefaults.standard.bool(forKey: tourKey) { touring = true }
         }
         .onChange(of: app.openedLink, initial: true) { _, link in
             // A scanned class code goes to Join a class; a "training is due" notification

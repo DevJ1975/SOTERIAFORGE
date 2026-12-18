@@ -104,9 +104,7 @@ struct SupportView: View {
     /// The public help center, the same address the web footer uses
     /// (`sfHelpCenterUrl`): www. on the company's root domain.
     static func helpCenterURL(_ webOrigin: URL?) -> URL {
-        var root = webOrigin?.host ?? "soteriaforge.online"
-        if root.hasPrefix("www.") { root.removeFirst(4) }
-        return URL(string: "https://www.\(root)/support/help")!
+        ForgePages.url("support/help", webOrigin: webOrigin)
     }
 }
 
