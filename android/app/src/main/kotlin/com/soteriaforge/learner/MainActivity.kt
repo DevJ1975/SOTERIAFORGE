@@ -92,6 +92,7 @@ private fun ForgeAppContent(model: AppViewModel, openStore: () -> Unit) {
                 onRefresh = { model.refreshHome() },
                 onOpenStore = openStore,
                     onSignOut = { model.signOut() },
+                    onAvatarChanged = { model.signIn.updateAvatar(it.avatar, it.avatarUrl) },
                 )
             }
             else -> SignInRoot(state, deviceTenant, busy, error, model.signIn.lastTenant, actionsFor(model))

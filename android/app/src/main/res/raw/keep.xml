@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Release builds strip resources that no code names directly (isShrinkResources). The
+  avatar pictures are looked up by name from the member's "preset:<slug>" value
+  (ui/AvatarViews.kt), so tell the shrinker to keep them all.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/avatar_*" />

@@ -158,7 +158,7 @@ private fun ScoreCardView(score: ScoreCard) {
 
 /** Fourteen dots, oldest first, today last: filled on days with any XP. */
 @Composable
-private fun StreakStrip(days: List<Boolean>, description: String) {
+internal fun StreakStrip(days: List<Boolean>, description: String) {
     Row(
         horizontalArrangement = Arrangement.spacedBy(4.dp),
         modifier = Modifier.semantics { contentDescription = description },
@@ -191,6 +191,6 @@ private fun DueSoon(items: List<MyEnrollment>, onOpenCourse: (String) -> Unit) {
 }
 
 /** "2027-01-15" or a full timestamp -> the phone's own date style ("Jan 15, 2027"). */
-private fun formatDate(iso: String): String = runCatching {
+internal fun formatDate(iso: String): String = runCatching {
     LocalDate.parse(iso.take(10)).format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM))
 }.getOrDefault(iso.take(10))

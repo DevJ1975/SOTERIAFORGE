@@ -16,7 +16,7 @@ called through generated Kotlin bindings, so a lesson behaves the same everywher
 | `forgekit/core`  | Kotlin wrapper over the Rust core: lesson format, learner copies, practice grading, sealed offline queue | No                     |
 | `forgekit/api`   | HTTP client for the Forge API: tenant header, tokens, one refresh on 401, friendly errors                | No                     |
 | `forgekit/auth`  | Every sign-in path (password, authenticator code, email code, tablet PIN) and the encrypted token store  | No                     |
-| `forgekit/learn` | Courses, lessons, slide decks, quizzes, card games, SCORM/cmi5 launches, offline library and outbox      | No                     |
+| `forgekit/learn` | Courses, lessons, quizzes, card games, SCORM/cmi5, offline outbox, progress, arcade, pictures, versions  | No                     |
 | `forgekit/brand` | Brand colors and sizes, the same tokens as `libs/ui/.../tokens.css` (a test checks they match)           | No                     |
 | `app`            | The Android app: Compose screens, Keystore key, manifest                                                 | Yes                    |
 
@@ -117,6 +117,37 @@ the next time the app comes to the front, at their next sign-in, or just before 
 sign out. A completion the server refuses for good (for example the lesson was removed)
 is dropped; anything else waits. On a shared tablet, signing out forgets that person's
 course list but keeps their unsent completions until they sign in again.
+
+## Progress, arcade and profile pictures (how it works)
+
+| Screen      | File                   | Server endpoints                                                                      |
+| ----------- | ---------------------- | ------------------------------------------------------------------------------------- |
+| My progress | `ui/ProgressScreen.kt` | `me/progress`, `leaderboard/crews`, `me/badges`, `reports/certificates/<enrollment>`  |
+| Arcade      | `ui/ArcadeScreen.kt`   | `arcade/games`, `arcade/daily`, `arcade/standings`, `arcade/me` (GET, PUT, DELETE)    |
+| Account     | `ui/AvatarViews.kt`    | `me/avatar` (PUT a preset, DELETE for initials), `me/avatar/photo` (multipart upload) |
+| Course page | `ui/WhatsNew.kt`       | `version`, `changelog` and `enrollment.completedVersion` on `courses/<id>`            |
+
+Each screen is split in two: `ProgressScreen` / `ArcadeScreen` load the data and handle
+taps, and `ProgressContent` / `ArcadeContent` only draw what they are given. The screen
+tests draw the content half with fixed data, so they need no server.
+
+**Sharing files.** Certificates and badge credential files are written to
+`cache/shared/` and handed to other apps through the FileProvider declared in the
+manifest (`res/xml/shared_files.xml` exposes that one folder only). `ui/Sharing.kt` does
+the writing and clears the folder at sign-out.
+
+**Preset pictures.** The 18 presets ship as `res/drawable-nodpi/avatar_<slug>.webp`
+and are looked up by name from the member's `preset:<slug>` value, so
+`res/raw/keep.xml` stops release builds from stripping them. When the artwork changes,
+run `node scripts/avatars/generate-avatars.mjs` and then
+`node scripts/avatars/android-avatars.mjs` (needs the repo's Playwright and
+ImageMagick). A new preset also needs adding to `AvatarPreset.all` in
+`forgekit/learn/.../Avatars.kt`; a test fails if a preset has no picture.
+
+**Course versions.** `CourseVersions` (in `forgekit/learn`) holds the same rules as the
+web's `sf-course-changelog` component: newest notes for most learners, every release
+since theirs for someone who finished an older version, and nothing for courses built
+in the admin app. See `docs/course-versioning.md` for how versions are set.
 
 ## Tests
 

@@ -162,6 +162,18 @@ class SignInFlow(val auth: Auth, private val prefs: DevicePrefs) {
         signedIn()
     }
 
+    /**
+     * The learner changed their picture: swap it into the signed-in [Me] so Home and
+     * Account show it at once, without asking the server for the whole profile again.
+     */
+    fun updateAvatar(avatar: String, avatarUrl: String?) {
+        _state.update { state ->
+            if (state !is SignInState.SignedIn) return@update state
+            val me = state.me
+            SignInState.SignedIn(me.copy(member = me.member.copy(avatar = avatar), avatarUrl = avatarUrl))
+        }
+    }
+
     suspend fun signOut() {
         auth.signOut()
         _error.value = null

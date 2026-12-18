@@ -77,7 +77,14 @@ private sealed interface WebContent {
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PackagePlayer(lesson: CourseOutline.LessonSummary, kind: PackageKind, onClose: () -> Unit) {
+fun PackagePlayer(
+    lesson: CourseOutline.LessonSummary,
+    kind: PackageKind,
+    // "daily" when opened from the Arcade's daily challenge: the server then starts
+    // today's shared, ranked run instead of an ordinary attempt.
+    challenge: String? = null,
+    onClose: () -> Unit,
+) {
     val env = learnEnv()
     val scope = rememberCoroutineScope()
     var content by remember { mutableStateOf<WebContent?>(null) }
@@ -101,7 +108,7 @@ fun PackagePlayer(lesson: CourseOutline.LessonSummary, kind: PackageKind, onClos
                     WebContent.Scorm(launch, launch.nativeOrigin ?: throw ApiException(500, askAdmin))
                 }
                 PackageKind.Cmi5, PackageKind.Unity -> {
-                    val launch = env.learn.cmi5Launch(lesson.id)
+                    val launch = env.learn.cmi5Launch(lesson.id, challenge)
                     auSession = launch.id
                     WebContent.Direct(launch.launchUrl)
                 }

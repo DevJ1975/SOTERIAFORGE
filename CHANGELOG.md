@@ -29,6 +29,8 @@ written after the fact from the git history.
 
 ### Added
 
+- Forge Immersive for Android, phase 3: My progress (level, streak, crew leaderboard, certificates as PDFs, badges with shareable signed credentials), Arcade (daily challenge, cabinets, season standings, opt-in public boards), profile pictures (presets or a photo) and course "What's new". Android app 0.3.0; see `android/CHANGELOG.md`
+
 - Forge Immersive for Android, phase 1: every sign-in path (passkeys, email code, password, authenticator code, shared-tablet PIN with Tenant ID or managed config), adaptive navigation for phones, tablets and foldables, Home, My training and Account (#171)
 - Android passkeys and app links on the server: the API accepts passkey answers from the Forge Android app's signing certificates and the storefront serves `/.well-known/assetlinks.json`, both from `FORGE_ANDROID_CERT_SHA256`; `GET /api/app/android` update check from `FORGE_ANDROID_*` (#171)
 - Forge Immersive for Android, phase 0 (`android/`): native Kotlin + Compose app shell for phones, tablets and foldables, ForgeKit libraries (API client, all sign-in paths, Keystore-encrypted tokens, brand tokens), the Rust lesson core through Kotlin bindings, and an `android` CI workflow that gates every Android PR. See `android/CHANGELOG.md` (#171)

@@ -29,6 +29,10 @@ data class CourseOutline(
     val status: String? = null,
     val enrollment: Enrollment? = null,
     val modules: List<Module> = emptyList(),
+    /** The content version ("1.2.0"); "" for a course built in the admin app. */
+    val version: String = "",
+    /** What changed in each version, newest first (see CourseVersions). */
+    val changelog: List<CourseRelease> = emptyList(),
 ) {
     @Serializable
     data class LessonSummary(
@@ -51,7 +55,11 @@ data class CourseOutline(
     data class Module(val id: String, val title: String, val lessons: List<LessonSummary> = emptyList())
 
     @Serializable
-    data class Enrollment(val progressPct: Double? = null)
+    data class Enrollment(
+        val progressPct: Double? = null,
+        /** The version this learner finished on; "" while unfinished. */
+        val completedVersion: String = "",
+    )
 
     val lessons: List<LessonSummary> get() = modules.flatMap { it.lessons }
 
