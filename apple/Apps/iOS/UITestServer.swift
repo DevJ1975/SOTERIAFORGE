@@ -25,6 +25,22 @@ enum UITestServer {
         #endif
     }
 
+    /// The section the app opens on during a UI test: `-ForgeUITestOpen account`. Without
+    /// it a test run always starts on Home, whatever section the last run left showing
+    /// (the shell keeps its section in SceneStorage, which outlives a relaunch).
+    static var openingSection: String? {
+        #if DEBUG
+        guard isRunning else { return nil }
+        let arguments = ProcessInfo.processInfo.arguments
+        guard let flag = arguments.firstIndex(of: "-ForgeUITestOpen"), flag + 1 < arguments.count else {
+            return "home"
+        }
+        return arguments[flag + 1]
+        #else
+        nil
+        #endif
+    }
+
     #if DEBUG
     /// What `AppModel` uses instead of the Keychain and URLSession.shared.
     struct Configuration {

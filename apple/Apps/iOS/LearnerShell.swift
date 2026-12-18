@@ -69,6 +69,12 @@ struct LearnerShell: View {
             }
         }
         .tint(theme.ember)
+        .onAppear {
+            // UI tests choose where to start; see UITestServer.openingSection.
+            if let name = UITestServer.openingSection, let start = LearnerSection(rawValue: name) {
+                section = start
+            }
+        }
         .sheet(isPresented: $touring, onDismiss: markTourSeen) {
             AppTour(compact: sizeClass != .regular)
         }

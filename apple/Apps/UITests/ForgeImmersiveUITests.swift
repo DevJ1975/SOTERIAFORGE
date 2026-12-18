@@ -141,26 +141,21 @@ final class ForgeImmersiveUITests: XCTestCase {
     // MARK: Account
 
     func testAccountOffersPrivacyAndDeletion() throws {
-        launch("-ForgeUITestSignedIn")
-        XCTAssertTrue(element("home.greeting").waitForExistence(timeout: 10))
-        open("Account")
+        // Starts on Account directly. Getting there through the sidebar or tab bar is
+        // covered by testSignOutReturnsToSignIn; this test is about what Account offers.
+        launch("-ForgeUITestSignedIn", "-ForgeUITestOpen", "account")
+        XCTAssertTrue(app.navigationBars["Account"].waitForExistence(timeout: 10))
 
         let delete = app.buttons["Delete my account"]
         XCTAssertTrue(scrollTo(delete))
-        // On an iPad the Account form sits in the narrower right-hand column,
-        // and the row can exist while still under the bottom edge. Bring it
-        // fully on screen so the tap lands on it and not on the edge.
+        // The row can exist while still under the bottom edge; bring it fully on
+        // screen so the tap lands on it.
         for _ in 0..<3 where !delete.isHittable { app.swipeUp() }
         delete.tap()
         let confirm = app.buttons["Send request"]
-        if !confirm.waitForExistence(timeout: 5) {
-            // iPad shows the question as a popover pinned to the row; a tap
-            // that arrives while the column is still settling can miss it.
-            delete.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
-        }
-        if !confirm.waitForExistence(timeout: 5) {
-            // CI can't hand back screenshots, so print what is on screen
-            // instead; the element tree shows where the tap went.
+        if !confirm.waitForExistence(timeout: 10) {
+            // CI can't hand back screenshots, so print what is on screen instead;
+            // the element tree shows where the tap went.
             print(app.debugDescription)
             XCTFail("the delete question appears")
             return
