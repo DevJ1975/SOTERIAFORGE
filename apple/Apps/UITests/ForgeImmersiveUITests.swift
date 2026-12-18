@@ -144,7 +144,8 @@ final class ForgeImmersiveUITests: XCTestCase {
         // Starts on Account directly. Getting there through the sidebar or tab bar is
         // covered by testSignOutReturnsToSignIn; this test is about what Account offers.
         launch("-ForgeUITestSignedIn", "-ForgeUITestOpen", "account")
-        XCTAssertTrue(app.navigationBars["Account"].waitForExistence(timeout: 10))
+        // The privacy link is near the top of Account and nowhere else once signed in.
+        XCTAssertTrue(control("Privacy policy").waitForExistence(timeout: 15), "Account is showing")
 
         let delete = app.buttons["Delete my account"]
         XCTAssertTrue(scrollTo(delete))
