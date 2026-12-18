@@ -170,3 +170,15 @@ def test_the_app_asks_whether_it_is_out_of_date(client, settings):
         "storeUrl": "https://apps.apple.com/app/id1",
         "note": None,
     }
+
+
+def test_the_android_app_asks_too(client, settings):
+    # Same answer shape as app/ios, read from the FORGE_ANDROID_* settings.
+    settings.FORGE_ANDROID_LATEST_VERSION = "0.2.0"
+    settings.FORGE_ANDROID_MINIMUM_VERSION = ""
+    settings.FORGE_ANDROID_UPDATE_NOTE = "New sign-in screens."
+    body = client.get("/api/app/android").json()
+    assert body["latestVersion"] == "0.2.0"
+    assert body["minimumVersion"] is None
+    assert body["storeUrl"].startswith("https://play.google.com/")
+    assert body["note"] == "New sign-in screens."

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+: same rule as backup_rules.xml for cloud backup and phone-to-phone moves. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="forge-auth" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="file" path="forge-auth" />
+    </device-transfer>
+</data-extraction-rules>

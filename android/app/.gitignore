@@ -1,0 +1,3 @@
+/build
+# Built by the buildRustAndroid task (cargo-ndk); never committed.
+/src/main/jniLibs

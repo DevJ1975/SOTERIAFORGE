@@ -97,6 +97,18 @@ def rp_for(request) -> tuple[str, str]:
     raise exceptions.PermissionDenied(NOT_HERE)
 
 
+def expected_origins(origin: str) -> list[str]:
+    """Origins a signed answer may carry: the page's own, or the Forge Android app.
+
+    Android's Credential Manager signs a native app's answer for
+    "android:apk-key-hash:<signing cert>", not a web origin. Only an app signed with one
+    of our certificates (settings.PASSKEY_ANDROID_ORIGINS) can produce that, and only
+    after assetlinks.json on the root domain names it, so accepting it here doesn't let
+    any other app or page relay an answer.
+    """
+    return [origin, *settings.PASSKEY_ANDROID_ORIGINS]
+
+
 def _new_challenge(purpose: str, rp_id: str, member: Member | None = None) -> PasskeyChallenge:
     return PasskeyChallenge.objects.create(
         purpose=purpose,
@@ -297,7 +309,7 @@ def verify_sign_in(
                 credential=credential,
                 expected_challenge=bytes(challenge.challenge),
                 expected_rp_id=rp_id,
-                expected_origin=origin,
+                expected_origin=expected_origins(origin),
                 credential_public_key=bytes(passkey.public_key),
                 credential_current_sign_count=passkey.sign_count,
                 require_user_verification=True,
@@ -455,7 +467,7 @@ class PasskeyRegisterView(_Self):
                     credential=credential,
                     expected_challenge=bytes(challenge.challenge),
                     expected_rp_id=rp_id,
-                    expected_origin=origin,
+                    expected_origin=expected_origins(origin),
                     require_user_verification=True,
                 )
             except (InvalidRegistrationResponse, ValueError, KeyError, TypeError) as exc:

@@ -2,6 +2,7 @@
 (the server's deploy/vps/.env, `.env`
 locally)."""
 
+import base64
 import hashlib
 import os
 import re
@@ -322,6 +323,35 @@ PASSKEY_RP_NAME = os.environ.get("FORGE_PASSKEY_RP_NAME", "Soteria Forge")
 PASSKEY_CHALLENGE_TTL = int(os.environ.get("FORGE_PASSKEY_CHALLENGE_TTL_SECONDS", "300"))
 PASSKEYS_PER_MEMBER = int(os.environ.get("FORGE_PASSKEYS_PER_MEMBER", "10"))
 
+# The Forge Android app. Android writes "android:apk-key-hash:<sha256 of the signing
+# certificate>" into a passkey answer instead of a web origin, so the app's signing
+# certificate fingerprints are listed here (the SHA-256 values Play Console shows under
+# App integrity, "AA:BB:..." form, comma separated: the Play app-signing key, plus the
+# upload or debug key for test builds). The storefront serves the same list in
+# /.well-known/assetlinks.json so Android lets the app use the website's passkeys.
+ANDROID_APP_PACKAGE = os.environ.get("FORGE_ANDROID_PACKAGE", "com.soteriaforge.learner").strip()
+ANDROID_APP_CERT_SHA256 = [
+    part.strip().upper()
+    for part in os.environ.get("FORGE_ANDROID_CERT_SHA256", "").split(",")
+    if part.strip()
+]
+
+
+def _apk_key_hash_origin(fingerprint: str) -> str | None:
+    """A Play Console fingerprint ("AA:BB:...", 32 bytes) as the origin Android signs."""
+    try:
+        raw = bytes.fromhex(fingerprint.replace(":", ""))
+    except ValueError:
+        return None
+    if len(raw) != 32:
+        return None
+    return "android:apk-key-hash:" + base64.urlsafe_b64encode(raw).decode().rstrip("=")
+
+
+PASSKEY_ANDROID_ORIGINS = [
+    o for o in (_apk_key_hash_origin(f) for f in ANDROID_APP_CERT_SHA256) if o
+]
+
 # --- Sign-in (apps/accounts/auth_views.py) ------------------------------------
 AUTH_ACCESS_TTL = int(os.environ.get("AUTH_ACCESS_TTL_SECONDS", "900"))
 AUTH_REFRESH_TTL = int(os.environ.get("AUTH_REFRESH_TTL_SECONDS", str(14 * 86400)))
@@ -525,6 +555,14 @@ FORGE_IOS_LATEST_VERSION = os.environ.get("FORGE_IOS_LATEST_VERSION", "").strip(
 FORGE_IOS_MINIMUM_VERSION = os.environ.get("FORGE_IOS_MINIMUM_VERSION", "").strip()
 FORGE_IOS_STORE_URL = os.environ.get("FORGE_IOS_STORE_URL", "").strip()
 FORGE_IOS_UPDATE_NOTE = os.environ.get("FORGE_IOS_UPDATE_NOTE", "").strip()
+# The same for the Android app (GET /api/app/android): versionName values, Play link.
+FORGE_ANDROID_LATEST_VERSION = os.environ.get("FORGE_ANDROID_LATEST_VERSION", "").strip()
+FORGE_ANDROID_MINIMUM_VERSION = os.environ.get("FORGE_ANDROID_MINIMUM_VERSION", "").strip()
+FORGE_ANDROID_STORE_URL = os.environ.get(
+    "FORGE_ANDROID_STORE_URL",
+    "https://play.google.com/store/apps/details?id=com.soteriaforge.learner",
+).strip()
+FORGE_ANDROID_UPDATE_NOTE = os.environ.get("FORGE_ANDROID_UPDATE_NOTE", "").strip()
 
 # Ask Forge (course tutor). COACH_PROVIDER picks where the models run:
 # - "ollama": the local pilot, loopback-only; the server cannot reach a Mac's localhost.

@@ -6,7 +6,7 @@ Native Swift apps on the Forge API (plan and format: `docs/forge-immersive.md`).
 | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `ForgeKit/`                             | Swift package both apps share: `ForgeCore` (the Rust core: lessons, plans, edit ops, grading, sync), `ForgeAPI` (API client: bearer, `X-Forge-Tenant`, refresh on 401), `ForgeAuth` (Keychain tokens; staff email + password + MFA; learner email code; shared-iPad username + PIN) |
 | `Apps/project.yml`                      | XcodeGen spec for **ForgeImmersiveMac** (studio and presenter, macOS 14+) and **ForgeImmersive** (learner, iOS / iPadOS 17+, bundle `com.soteriaforge.learner`)                                                                                                                     |
-| `../rust/forge-apple/`                  | UniFFI bindings of `forge-deck` and `forge-sync`                                                                                                                                                                                                                                    |
+| `../rust/forge-native/`                 | UniFFI bindings of `forge-deck` and `forge-sync`                                                                                                                                                                                                                                    |
 | `../scripts/build-apple-xcframework.sh` | Builds `ForgeCoreFFI.xcframework` and the generated Swift bindings                                                                                                                                                                                                                  |
 
 ## Build on a Mac
@@ -21,7 +21,7 @@ open apple/Apps/ForgeImmersive.xcodeproj
 ```
 
 Run the script again after any change under `rust/forge-deck`, `rust/forge-sync` or
-`rust/forge-apple`. The XCFramework, the generated bindings and the `.xcodeproj` are
+`rust/forge-native`. The XCFramework, the generated bindings and the `.xcodeproj` are
 build outputs and are not committed.
 
 The apps talk to `https://api.soteriaforge.com`. To point them elsewhere (staging):

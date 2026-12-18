@@ -1,6 +1,7 @@
 from django.urls import path
 
 from .views import (
+    AndroidAppVersionView,
     AnnouncementsView,
     AnnouncementView,
     AppVersionView,
@@ -18,4 +19,5 @@ urlpatterns = [
         name="platform-announcements",
     ),
     path("app/ios", AppVersionView.as_view(), name="app-version-ios"),
+    path("app/android", AndroidAppVersionView.as_view(), name="app-version-android"),
 ]

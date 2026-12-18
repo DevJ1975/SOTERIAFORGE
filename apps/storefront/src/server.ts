@@ -53,6 +53,49 @@ app.get('/.well-known/apple-app-site-association', (_req, res) => {
     .send(JSON.stringify({ webcredentials: { apps } }));
 });
 
+/**
+ * Android's twin of the file above (Digital Asset Links), so the Forge Android app can
+ * use the website's passkeys and open Forge links. Google checks this exact URL on the
+ * passkey domain, with no redirect.
+ *
+ * FORGE_ANDROID_CERT_SHA256 lists the app's signing certificate fingerprints as Play
+ * Console shows them ("AA:BB:..:FF", comma separated): the Play app-signing key, and the
+ * upload or debug key for test builds. The API reads the same variable to accept the
+ * app's passkey answers (backend/forge/settings.py). Unset means 404, and the app falls
+ * back to email code / password sign-in.
+ */
+app.get('/.well-known/assetlinks.json', (_req, res) => {
+  const fingerprints = (process.env['FORGE_ANDROID_CERT_SHA256'] ?? '')
+    .split(',')
+    .map((f) => f.trim().toUpperCase())
+    .filter((f) => /^([0-9A-F]{2}:){31}[0-9A-F]{2}$/.test(f));
+  const packageName = (process.env['FORGE_ANDROID_PACKAGE'] ?? 'com.soteriaforge.learner').trim();
+  if (!fingerprints.length) {
+    res.status(404).type('text/plain').send('Not found');
+    return;
+  }
+  res
+    .type('application/json')
+    .set('Cache-Control', 'public, max-age=3600')
+    .send(
+      JSON.stringify([
+        {
+          // get_login_creds: share passkeys and saved passwords with the app.
+          // handle_all_urls: let the app open Forge links (verified app links).
+          relation: [
+            'delegate_permission/common.handle_all_urls',
+            'delegate_permission/common.get_login_creds',
+          ],
+          target: {
+            namespace: 'android_app',
+            package_name: packageName,
+            sha256_cert_fingerprints: fingerprints,
+          },
+        },
+      ]),
+    );
+});
+
 /** Serve static browser assets. */
 app.use(
   express.static(browserDistFolder, {

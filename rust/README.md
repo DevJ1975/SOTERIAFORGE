@@ -58,8 +58,9 @@ are skipped. Like `forge_sim`, it is not in the API image yet.
 **Forge Immersive lessons (format 2)** live in `forge-deck/src/immersive`: scenes,
 beats, scene kits, hunts/sequences/inspections/votes, the edit ops and the beat plan.
 See `docs/forge-immersive.md`; tests in `forge-deck/tests/immersive.rs`.
-`forge-apple` exposes it (and `forge-sync`) to Swift with UniFFI for the Forge
-Immersive apps; `scripts/build-apple-xcframework.sh` builds it on a Mac (`apple/README.md`).
+`forge-native` exposes it (and `forge-sync`) to Swift and Kotlin with UniFFI for the Forge
+Immersive apps: `scripts/build-apple-xcframework.sh` builds it on a Mac (`apple/README.md`),
+and the Android build (`android/README.md`) builds it with Gradle and cargo-ndk.
 
 ## forge-live: the live classroom's rules
 

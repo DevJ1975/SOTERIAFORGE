@@ -243,6 +243,8 @@ services:
       NG_ALLOWED_HOSTS: ${ROOT_DOMAIN},www.${ROOT_DOMAIN}
       # The Forge iPad app's id for passkey sign-in (see apps/storefront/src/server.ts).
       FORGE_APPLE_APP_IDS: ${FORGE_APPLE_APP_IDS:-}
+      # The Forge Android app's signing certificates (assetlinks.json, same server.ts).
+      FORGE_ANDROID_CERT_SHA256: ${FORGE_ANDROID_CERT_SHA256:-}
     networks: [coolify]
     labels:
       - traefik.enable=true

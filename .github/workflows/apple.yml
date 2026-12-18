@@ -7,7 +7,7 @@ on:
   pull_request:
     paths:
       - 'apple/**'
-      - 'rust/forge-apple/**'
+      - 'rust/forge-native/**'
       - 'rust/forge-deck/**'
       - 'backend/data/immersive_demo/**'
       - 'rust/forge-sync/**'
@@ -18,7 +18,7 @@ on:
     branches: [feat/angular-22-upgrade]
     paths:
       - 'apple/**'
-      - 'rust/forge-apple/**'
+      - 'rust/forge-native/**'
       - 'rust/forge-deck/**'
       - 'backend/data/immersive_demo/**'
       - 'rust/forge-sync/**'
