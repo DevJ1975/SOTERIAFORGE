@@ -119,6 +119,7 @@ struct LearnerShell: View {
                     ForEach(LearnerSection.allCases) { item in
                         Label(item.title, systemImage: item.icon)
                             .badge(badge(for: item))
+                            .accessibilityIdentifier("sidebar.\(item.rawValue)")
                             .tag(item)
                     }
                 } header: {

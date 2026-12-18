@@ -233,9 +233,10 @@ final class ForgeImmersiveUITests: XCTestCase {
         if isIPad {
             // The sidebar is always showing in landscape; in portrait it hides.
             XCUIDevice.shared.orientation = .landscapeLeft
-            let row = app.staticTexts[section]
-            XCTAssertTrue(row.waitForExistence(timeout: 5))
+            let row = element("sidebar.\(section.lowercased())")
+            XCTAssertTrue(row.waitForExistence(timeout: 5), "sidebar row for \(section)")
             row.tap()
+            XCTAssertTrue(app.navigationBars[section].waitForExistence(timeout: 5), "\(section) opened")
             return
         }
         let tab = app.tabBars.buttons[section]
