@@ -101,7 +101,11 @@ private struct DeleteAccountSection: View {
         } footer: {
             Text("Your company's Forge admin deletes the account and confirms it with you. Some training records may have to be kept by law.")
         }
-        .confirmationDialog("Ask to delete your Forge account?", isPresented: $confirming, titleVisibility: .visible) {
+        // An alert rather than a confirmation dialog: on iPad a dialog turns
+        // into a popover pinned to whatever it is attached to, and pinned to
+        // a whole Form section it never showed. An alert sits in the middle
+        // of the screen the same way on every device.
+        .alert("Ask to delete your Forge account?", isPresented: $confirming) {
             Button("Send request", role: .destructive) { Task { await send() } }
             Button("Cancel", role: .cancel) {}
         } message: {
