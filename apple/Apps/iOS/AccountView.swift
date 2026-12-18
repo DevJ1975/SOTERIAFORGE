@@ -3,9 +3,11 @@ import AuthenticationServices
 import ForgeAPI
 import ForgeAuth
 import ForgeBrand
+import ForgeLearn
 
-/// Account: who is signed in, their profile picture, Face ID sign-in (passkeys), and
-/// sign out. Certificates and badges are on My progress.
+/// Account: who is signed in, their profile picture, Face ID sign-in (passkeys), sign
+/// out, the privacy policy, and asking for the account to be deleted. Certificates and
+/// badges are on My progress.
 struct AccountView: View {
     @Environment(AppModel.self) private var app
     @Environment(\.forgeTheme) private var theme
@@ -39,6 +41,15 @@ struct AccountView: View {
                     PasskeySection()
                 }
 
+                // One row per link: in a Form, two links side by side become a single
+                // row that VoiceOver reads (and taps) as one.
+                Section {
+                    Link("Privacy policy", destination: ForgePages.url("privacy", webOrigin: app.webOrigin))
+                    Link("Terms of use", destination: ForgePages.url("terms", webOrigin: app.webOrigin))
+                }
+
+                DeleteAccountSection(me: me)
+
                 Section {
                     Button("Sign out", role: .destructive) {
                         Task { await app.signOut() }
@@ -52,6 +63,73 @@ struct AccountView: View {
             .scrollContentBackground(.hidden)
             .background(theme.cream.ignoresSafeArea())
             .navigationTitle("Account")
+        }
+    }
+}
+
+/// "Delete my account". App Review guideline 5.1.1(v) asks apps with accounts to let
+/// people start deleting theirs from inside the app.
+///
+/// A Forge account belongs to the learner's employer: the company created it, and its
+/// training records are the company's compliance record. So the app doesn't delete
+/// anything itself. It opens a support ticket, which lands with the company's Forge
+/// admins (the same people who answer every other ticket), and they carry it out with
+/// the data-erasure tools on their side. The learner gets the ticket number to follow.
+private struct DeleteAccountSection: View {
+    @Environment(AppModel.self) private var app
+    @Environment(\.forgeTheme) private var theme
+    let me: Me
+
+    @State private var confirming = false
+    @State private var sending = false
+    /// The ticket number once the request went through.
+    @State private var sentAs: String?
+    @State private var error: String?
+
+    var body: some View {
+        Section {
+            if let sentAs {
+                Label("Request \(sentAs) sent. You'll find the answer in Help & support.", systemImage: "checkmark.circle")
+                    .foregroundStyle(theme.ink2)
+            } else {
+                Button("Delete my account", role: .destructive) { confirming = true }
+                    .disabled(sending)
+                    // An alert rather than a confirmation dialog, and on the
+                    // button rather than the section: on iPad a dialog turns
+                    // into a popover, and pinned to a whole Form section it
+                    // never showed. An alert looks the same on every device.
+                    .alert("Ask to delete your Forge account?", isPresented: $confirming) {
+                        Button("Send request", role: .destructive) { Task { await send() } }
+                        Button("Cancel", role: .cancel) {}
+                    } message: {
+                        Text("Once it's deleted you can't sign in or see your certificates here. Download any you need from My progress first.")
+                    }
+            }
+            if let error {
+                Text(error).font(BrandFont.small).foregroundStyle(theme.danger)
+            }
+        } footer: {
+            Text("Your company's Forge admin deletes the account and confirms it with you. Some training records may have to be kept by law.")
+        }
+    }
+
+    private func send() async {
+        sending = true
+        defer { sending = false }
+        let who = [me.member.displayName, me.member.email, me.member.username].compactMap { $0 }.joined(separator: ", ")
+        do {
+            let ticket = try await app.learn.openTicket(
+                subject: "Please delete my Forge account",
+                body: "Please delete my Forge account (\(who)) and tell me when it's done. Sent from Account in the Forge Immersive app.",
+                category: "other",
+                priority: "normal"
+            )
+            sentAs = ticket.number
+            error = nil
+        } catch {
+            self.error = isOffline(error)
+                ? "You're offline. Try again when you have a connection."
+                : error.localizedDescription
         }
     }
 }

@@ -43,6 +43,19 @@ public struct APIError: Error, Sendable, Equatable, LocalizedError {
     public var errorDescription: String? { message }
 
     public static let signedOut = APIError(status: 401, message: "Please sign in again.")
+
+    /// The server answered, but not in a shape this build understands. In practice that
+    /// means the server is newer than the app (a renamed field), so the message points
+    /// people at the App Store instead of showing Swift's "data couldn't be read" text.
+    public static let unreadableAnswer = APIError(
+        status: 0,
+        message: "Forge sent something this version of the app can't read. Updating the app usually fixes it."
+    )
+
+    /// 401 and 403 mean the server knows who this is and won't let them in (signed out,
+    /// account switched off, organization suspended). Anything else, a 500 while the
+    /// server restarts or no connection at all, says nothing about the session.
+    public var endsSession: Bool { status == 401 || status == 403 }
 }
 
 /// One request to the API, relative to `/api/`.
@@ -78,6 +91,9 @@ public actor APIClient {
     private let session: URLSession
     private let store: TokenStore
     private var refreshing: Task<Tokens, Error>?
+    /// Called once the refresh token is refused, so the app can go back to its sign-in
+    /// screen instead of leaving every open screen to fail on its own.
+    private var sessionEnded: (@Sendable () async -> Void)?
 
     /// `baseURL` is the API origin, e.g. `https://api.soteriaforge.online`.
     public init(baseURL: URL, tenant: String? = nil, store: TokenStore, session: URLSession = .shared) {
@@ -91,10 +107,21 @@ public actor APIClient {
         self.tenant = tenant
     }
 
+    /// `handler` runs when the server refuses the refresh token: the session is over
+    /// (revoked on another device, the member was switched off, it simply expired).
+    /// It does not run for an outage; those keep the session, see `refreshTokens()`.
+    public func onSessionEnded(_ handler: @escaping @Sendable () async -> Void) {
+        sessionEnded = handler
+    }
+
     /// Send a request and decode the JSON answer.
     public func send<T: Decodable & Sendable>(_ endpoint: Endpoint, as type: T.Type = T.self) async throws -> T {
         let data = try await sendRaw(endpoint)
-        return try JSONDecoder().decode(type, from: data)
+        do {
+            return try JSONDecoder().decode(type, from: data)
+        } catch is DecodingError {
+            throw APIError.unreadableAnswer
+        }
     }
 
     /// Send a request and return the raw answer body.
@@ -195,6 +222,9 @@ public actor APIClient {
                 // treated as a brand-new device (same as a normal sign-out).
                 let device = await store.load()?.device
                 await store.save(device.map { Tokens(access: "", refresh: nil, device: $0) })
+                // Told from its own task: the app may well call the API while it tidies
+                // up, and that call must not wait on this refresh, which is still running.
+                if let handler = self.sessionEnded { Task { await handler() } }
                 throw APIError.signedOut
             }
             guard (200..<300).contains(status) else {

@@ -12,7 +12,10 @@ options:
 settings:
   base:
     SWIFT_VERSION: '6.0'
-    MARKETING_VERSION: '0.1.0'
+    # 1.0.0 is the first App Store version. Raise CURRENT_PROJECT_VERSION for every
+    # upload (App Store Connect refuses a build number it has seen), and
+    # MARKETING_VERSION when the release is one learners should notice.
+    MARKETING_VERSION: '1.0.0'
     CURRENT_PROJECT_VERSION: '1'
     DEVELOPMENT_TEAM: '' # set to the Apple team id once the org account exists
 packages:
@@ -63,7 +66,9 @@ targets:
   ForgeImmersive:
     type: application
     platform: iOS
-    scheme: {}
+    scheme:
+      testTargets:
+        - ForgeImmersiveUITests
     sources:
       - Shared
       - iOS
@@ -106,7 +111,11 @@ targets:
           UIColorName: LaunchBackground
         ITSAppUsesNonExemptEncryption: false
         LSApplicationCategoryType: public.app-category.education
-        NSCameraUsageDescription: Scan the join code on the big screen to join your class.
+        # No camera, microphone, photo-library or location prompts: the app never asks.
+        # Class join codes are scanned with the Camera app (it opens forgeimmersive://),
+        # and profile pictures come through the system photo picker, which needs no
+        # permission. App Review rejects permission strings for features that don't
+        # exist, so don't add one back without the feature.
         CFBundleURLTypes:
           - CFBundleURLName: com.soteriaforge.learner.join
             CFBundleURLSchemes:
@@ -129,3 +138,23 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         TARGETED_DEVICE_FAMILY: '1,2'
+
+  # End-to-end tests of the iPhone / iPad app: sign-in, Home, Account, the shared-iPad
+  # flow, offline launch, an expired session, a forced update. They run the real app
+  # against the pretend server in iOS/UITestServer.swift (launch argument -ForgeUITest),
+  # so no Forge backend is needed. CI runs them on an iPhone and an iPad simulator.
+  ForgeImmersiveUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - UITests
+    dependencies:
+      - target: ForgeImmersive
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.soteriaforge.learner.uitests
+        TARGETED_DEVICE_FAMILY: '1,2'
+        GENERATE_INFOPLIST_FILE: YES
+        # XCTest's UI API isn't annotated for Swift 6 concurrency yet; the app itself
+        # stays on Swift 6.
+        SWIFT_VERSION: '5.0'

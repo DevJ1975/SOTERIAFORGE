@@ -40,11 +40,14 @@ struct ForgeImmersiveApp: App {
                     guard phase == .active else { return }
                     Task {
                         await model.checkForUpdate()
+                        await model.confirmSessionIfOffline()
                         await model.loadMessages()
                     }
                 }
                 .onChange(of: model.me?.member.uid) { _, id in
-                    if id != nil { Task { await PushDelegate.requestPermission() } }
+                    // UI test runs skip the system permission alert: it would sit on top
+                    // of every screen the tests need to tap.
+                    if id != nil, !UITestServer.isRunning { Task { await PushDelegate.requestPermission() } }
                 }
         }
     }

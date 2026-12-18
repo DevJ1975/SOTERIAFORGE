@@ -71,7 +71,7 @@ final class AppModel {
     private(set) var assets: AssetStore
     /// A shared iPad's organization (set once with its 6-digit Tenant ID): the sign-in
     /// screen then asks for username and PIN.
-    var deviceTenant: DeviceTenant? = DeviceTenant.saved {
+    var deviceTenant: DeviceTenant? = DeviceTenant.saved() {
         didSet { DeviceTenant.save(deviceTenant) }
     }
 
@@ -87,6 +87,10 @@ final class AppModel {
     private(set) var update: AppUpdateStatus = .current
     private(set) var updateInfo: AppVersionInfo?
 
+    /// True when the app opened without reaching the server and is running on the saved
+    /// profile. Cleared as soon as `me` gets through again.
+    private(set) var openedOffline = false
+
     /// The live class this device is following (iPhone/iPad), if any.
     var liveSession: LiveSession?
 
@@ -97,15 +101,53 @@ final class AppModel {
 
     let auth: Auth
 
-    static let productionAPI = "https://api.soteriaforge.online"
-
     init() {
-        // Production lives on soteriaforge.online (the .com domain is parked). An MDM can
-        // point the app at another deployment; a developer can override it in defaults.
-        let base = URL(string: ManagedConfig.apiBase ?? UserDefaults.standard.string(forKey: "forgeAPI") ?? AppModel.productionAPI)!
+        // An MDM can point the app at a company's own Forge; a developer can set
+        // `forgeAPI` in defaults. Everyone else gets production.
+        let base = APIAddress.resolve(
+            managed: ManagedConfig.current().apiBase,
+            override: UserDefaults.standard.string(forKey: "forgeAPI")
+        )
+        #if DEBUG && os(iOS)
+        if let stub = UITestServer.configuration() {
+            // UI test runs (`-ForgeUITest`): canned answers, nothing kept between launches.
+            let api = APIClient(baseURL: base, store: stub.tokens, session: stub.session)
+            auth = Auth(api: api, store: stub.tokens, profiles: stub.profiles)
+            assets = AssetStore(tenant: "none", api: LearnAPI(client: api))
+            // Read again: the property's default ran before the test run wiped defaults.
+            deviceTenant = DeviceTenant.saved()
+            lastTenant = ""
+            listenForSessionEnd()
+            return
+        }
+        #endif
         let store = KeychainTokenStore()
-        auth = Auth(api: APIClient(baseURL: base, store: store), store: store)
+        auth = Auth(api: APIClient(baseURL: base, store: store), store: store, profiles: KeychainProfileStore())
         assets = AssetStore(tenant: "none", api: LearnAPI(client: auth.api))
+        listenForSessionEnd()
+    }
+
+    /// When the server refuses the refresh token mid-use, every screen would otherwise
+    /// sit there showing "Please sign in again." on its own. Go to the sign-in screen
+    /// once, and say why.
+    private func listenForSessionEnd() {
+        let api = auth.api
+        Task {
+            await api.onSessionEnded { [weak self] in
+                await self?.sessionDidEnd()
+            }
+        }
+    }
+
+    private func sessionDidEnd() async {
+        guard me != nil else { return }
+        leaveClass()
+        // Same tidy-up as signing out on a shared iPad, minus the server calls (the
+        // session is already gone): the next person mustn't see this one's courses.
+        if deviceTenant != nil { await library.forgetMember() }
+        await auth.profiles.save(nil)
+        state = .signedOut
+        error = "Your session ended. Please sign in again. Anything you finished offline is still saved."
     }
 
     var me: Me? {
@@ -158,9 +200,28 @@ final class AppModel {
         _ = await library.flush(using: learn)
     }
 
+    /// On launch: carry on as whoever was signed in. With no connection the app opens on
+    /// the saved profile (see `Auth.restore`) so offline lessons are still reachable.
     func restore() async {
-        await run { self.state = .signedIn(try await self.auth.me()) }
-        if case .signedIn = state {} else { error = nil }
+        switch await auth.restore() {
+        case .signedIn(let me):
+            openedOffline = false
+            state = .signedIn(me)
+        case .offline(let me):
+            openedOffline = true
+            state = .signedIn(me)
+        case .signedOut:
+            break
+        }
+    }
+
+    /// Back in the foreground after opening offline: check the session with the server
+    /// now that there may be a signal. A refused session ends through `sessionDidEnd`.
+    func confirmSessionIfOffline() async {
+        guard openedOffline, me != nil else { return }
+        guard let fresh = try? await auth.me() else { return }
+        openedOffline = false
+        state = .signedIn(fresh)
     }
 
     /// The organization (Forge site name, e.g. "acme" for acme.soteriaforge.online) of
@@ -196,6 +257,8 @@ final class AppModel {
     }
 
     func signIn(email: String, password: String, tenant: String) async {
+        let email = email.trimmingCharacters(in: .whitespacesAndNewlines)
+        let tenant = tenant.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         await run {
             switch try await self.auth.signIn(email: email, password: password, tenant: tenant.isEmpty ? nil : tenant) {
             case .needsMFA(let challenge): self.state = .needsMFA(challenge: challenge)
@@ -207,35 +270,53 @@ final class AppModel {
     /// A device enrolled in MDM with forgeTenantNumber set: become that organization's
     /// shared device without anyone typing the Tenant ID. A changed number re-points it.
     func applyManagedTenant() async {
-        guard let number = ManagedConfig.tenantNumber, number != deviceTenant?.number else { return }
+        guard let number = ManagedConfig.current().tenantNumber, number != deviceTenant?.number else { return }
         await setUpDevice(number: number)
     }
 
     /// Shared iPad: find the organization by its 6-digit Tenant ID and remember it.
     func setUpDevice(number: String) async {
+        guard let digits = DeviceTenant.normalizedNumber(number) else {
+            error = "A Tenant ID is 6 digits. Your Forge admin can find it in Settings."
+            return
+        }
         await run {
-            let found = try await self.auth.api.lookupTenant(number: number)
-            self.deviceTenant = DeviceTenant(id: found.id, name: found.name, number: number.filter(\.isNumber))
+            do {
+                let found = try await self.auth.api.lookupTenant(number: digits)
+                self.deviceTenant = DeviceTenant(id: found.id, name: found.name, number: digits)
+            } catch let failure as APIError where failure.status == 404 {
+                // The server's own 404 text is a generic "Not found."
+                throw APIError(status: 404, message: "No organization has that Tenant ID. Check it with your Forge admin.")
+            }
         }
     }
 
     /// Shared iPad: username and PIN in the device's organization.
     func signIn(username: String, pin: String) async {
         guard let tenant = deviceTenant else { return }
+        // Usernames are stored lowercase without spaces, but people type "Pat.Lee " with
+        // the autocorrect space still on the end.
+        let name = username.trimmingCharacters(in: .whitespacesAndNewlines)
         await run {
-            try await self.auth.signIn(username: username, pin: pin, tenant: tenant.id)
+            try await self.auth.signIn(username: name, pin: pin.westernDigits, tenant: tenant.id)
             self.state = .signedIn(try await self.auth.me())
         }
     }
 
     func verifyMFA(challenge: String, code: String) async {
         await run {
-            try await self.auth.verifyMFA(challenge: challenge, code: code)
+            // An authenticator code is all digits (maybe typed on an Arabic number pad);
+            // a recovery code has letters and is sent as typed, minus any spaces.
+            let typed = code.filter { !$0.isWhitespace }
+            let digitsOnly = typed.allSatisfy { $0.wholeNumberValue != nil }
+            try await self.auth.verifyMFA(challenge: challenge, code: digitsOnly ? typed.westernDigits : typed)
             self.state = .signedIn(try await self.auth.me())
         }
     }
 
     func sendCode(email: String) async {
+        // The keyboard's autocomplete leaves a trailing space after the address.
+        let email = email.trimmingCharacters(in: .whitespacesAndNewlines)
         await run {
             try await self.auth.startEmailCode(email: email)
             self.state = .codeSent(email: email)
@@ -244,7 +325,7 @@ final class AppModel {
 
     func verifyCode(email: String, code: String) async {
         await run {
-            switch try await self.auth.verifyEmailCode(email: email, code: code) {
+            switch try await self.auth.verifyEmailCode(email: email, code: code.westernDigits) {
             case .chooseTenant(let ticket, let tenants): self.state = .choosingTenant(ticket: ticket, tenants: tenants)
             default: self.state = .signedIn(try await self.auth.me())
             }
@@ -320,47 +401,5 @@ final class AppModel {
         } catch {
             self.error = error.localizedDescription
         }
-    }
-}
-
-/// The organization a shared iPad is set up for.
-struct DeviceTenant: Codable, Equatable {
-    var id: String
-    var name: String
-    var number: String
-
-    private static let key = "forgeDeviceTenant"
-
-    static var saved: DeviceTenant? {
-        UserDefaults.standard.data(forKey: key).flatMap { try? JSONDecoder().decode(DeviceTenant.self, from: $0) }
-    }
-
-    static func save(_ value: DeviceTenant?) {
-        if let value, let data = try? JSONEncoder().encode(value) {
-            UserDefaults.standard.set(data, forKey: key)
-        } else {
-            UserDefaults.standard.removeObject(forKey: key)
-        }
-    }
-}
-
-/// Managed app configuration pushed by an MDM (Jamf, Intune, Apple Business Essentials…).
-/// Keys are documented in docs/apple-mdm.md.
-enum ManagedConfig {
-    private static var values: [String: Any] {
-        UserDefaults.standard.dictionary(forKey: "com.apple.configuration.managed") ?? [:]
-    }
-
-    /// The 6-digit Tenant ID that makes this a shared device for one organization.
-    static var tenantNumber: String? {
-        let raw = (values["forgeTenantNumber"] as? String) ?? (values["forgeTenantNumber"] as? Int).map(String.init)
-        let digits = raw?.filter(\.isNumber) ?? ""
-        return digits.count == 6 ? digits : nil
-    }
-
-    /// Another Forge API, for a private deployment. HTTPS only.
-    static var apiBase: String? {
-        guard let value = values["forgeAPI"] as? String, value.hasPrefix("https://"), URL(string: value) != nil else { return nil }
-        return value
     }
 }

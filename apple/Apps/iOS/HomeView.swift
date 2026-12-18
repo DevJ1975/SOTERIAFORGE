@@ -7,7 +7,11 @@ import ForgeLearn
 /// and what's due. Mirrors the web Home (apps/learner/src/app/pages/dashboard.component.ts)
 /// and, like it, shows only real data: an empty state beats a made-up schedule.
 ///
-/// Layout: two columns on an iPad (Continue beside the score card), one on a phone.
+/// Layout: Continue beside the score card when the page is wide enough for both (most
+/// iPads, a Mac-sized window), one under the other otherwise. It goes by the page's
+/// own width, not the size class: an unfolded iPhone Duo and half of a 13-inch iPad in
+/// Split View both report "regular" with only about 600 points to share, and the
+/// Continue card was squeezed to a sliver next to the fixed-width score card.
 struct HomeView: View {
     @Environment(AppModel.self) private var app
     @Environment(\.forgeTheme) private var theme
@@ -20,6 +24,13 @@ struct HomeView: View {
     @State private var score: ScoreCard?
     @State private var loaded = false
     @State private var offline = false
+    /// The server answered with an error (not "no connection"): say so, not "no training".
+    @State private var loadFailed = false
+    /// Width of the page's content column, measured, for the one- or two-column choice.
+    @State private var contentWidth: CGFloat = 0
+
+    /// Continue needs ~340 pt to read well, the score card 320, plus the gap.
+    private static let sideBySideWidth: CGFloat = 690
 
     var body: some View {
         NavigationStack {
@@ -33,7 +44,7 @@ struct HomeView: View {
                     }
                     updateBanner
                     messagesCard
-                    if sizeClass == .regular {
+                    if contentWidth >= Self.sideBySideWidth {
                         HStack(alignment: .top, spacing: BrandMetric.space6) {
                             continueCard.frame(maxWidth: .infinity)
                             scoreCard.frame(width: 320)
@@ -43,6 +54,11 @@ struct HomeView: View {
                         scoreCard
                     }
                     dueSoon
+                }
+                .onGeometryChange(for: CGFloat.self) { proxy in
+                    proxy.size.width
+                } action: { width in
+                    contentWidth = width
                 }
                 .padding(BrandMetric.space6)
                 .frame(maxWidth: 1100, alignment: .leading)
@@ -110,6 +126,7 @@ struct HomeView: View {
                 .foregroundStyle(theme.ink2)
         }
         .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("home.greeting")
     }
 
     /// "Good morning, Pat". The time of day comes from the device clock, like the web.
@@ -164,7 +181,13 @@ struct HomeView: View {
     }
 
     private var emptyMessage: String {
-        enrollments.isEmpty
+        if loadFailed && enrollments.isEmpty {
+            return "Your training couldn't be loaded just now. Pull down to try again."
+        }
+        if offline && enrollments.isEmpty {
+            return "No training is saved on this device yet. It will show up when you're back online."
+        }
+        return enrollments.isEmpty
             ? "No training assigned yet. When your company assigns a course, it shows up here."
             : "You're all caught up. Nice work."
     }
@@ -242,11 +265,17 @@ struct HomeView: View {
             enrollments = try await list
             try? await app.library.save(enrollments: enrollments)
             offline = false
+            loadFailed = false
+        } catch let error where isOffline(error) {
+            // Say "offline" even when nothing is saved yet. Before, an empty device
+            // showed "No training assigned yet", which reads as if the company had
+            // taken the learner's courses away.
+            enrollments = await app.library.enrollments() ?? []
+            offline = true
+            loadFailed = false
         } catch {
-            if isOffline(error), let saved = await app.library.enrollments() {
-                enrollments = saved
-                offline = true
-            }
+            // The server answered with an error. Keep whatever was on screen.
+            loadFailed = true
         }
         // The score card is extra: without it Home still works.
         score = try? await card

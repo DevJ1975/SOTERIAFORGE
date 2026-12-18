@@ -25,15 +25,12 @@ public actor MemoryTokenStore: TokenStore {
 }
 
 #if canImport(Security)
-/// Tokens in the Keychain, readable only on this device after first unlock.
-public actor KeychainTokenStore: TokenStore {
-    private let service: String
-    private let account: String
-
-    public init(service: String = "com.soteriaforge.immersive", account: String = "tokens") {
-        self.service = service
-        self.account = account
-    }
+/// One generic-password item in the Keychain, readable only on this device after the
+/// first unlock (so a background push can still use it). Tokens and the cached profile
+/// each get their own `account` under the same service.
+struct KeychainSlot: Sendable {
+    let service: String
+    let account: String
 
     private var query: [String: Any] {
         [
@@ -43,24 +40,41 @@ public actor KeychainTokenStore: TokenStore {
         ]
     }
 
-    public func load() async -> Tokens? {
+    func read() -> Data? {
         var q = query
         q[kSecReturnData as String] = true
         q[kSecMatchLimit as String] = kSecMatchLimitOne
         var item: CFTypeRef?
-        guard SecItemCopyMatching(q as CFDictionary, &item) == errSecSuccess,
-              let data = item as? Data
-        else { return nil }
-        return try? JSONDecoder().decode(Tokens.self, from: data)
+        guard SecItemCopyMatching(q as CFDictionary, &item) == errSecSuccess else { return nil }
+        return item as? Data
     }
 
-    public func save(_ tokens: Tokens?) async {
+    /// Nil deletes the item. Delete-then-add is simpler than SecItemUpdate and the
+    /// window between the two calls doesn't matter for one app on one device.
+    func write(_ data: Data?) {
         SecItemDelete(query as CFDictionary)
-        guard let tokens, let data = try? JSONEncoder().encode(tokens) else { return }
+        guard let data else { return }
         var q = query
         q[kSecValueData as String] = data
         q[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
         SecItemAdd(q as CFDictionary, nil)
+    }
+}
+
+/// Tokens in the Keychain, readable only on this device after first unlock.
+public actor KeychainTokenStore: TokenStore {
+    private let slot: KeychainSlot
+
+    public init(service: String = "com.soteriaforge.immersive", account: String = "tokens") {
+        slot = KeychainSlot(service: service, account: account)
+    }
+
+    public func load() async -> Tokens? {
+        slot.read().flatMap { try? JSONDecoder().decode(Tokens.self, from: $0) }
+    }
+
+    public func save(_ tokens: Tokens?) async {
+        slot.write(tokens.flatMap { try? JSONEncoder().encode($0) })
     }
 }
 #endif
@@ -74,13 +88,47 @@ public enum SignInStep: Sendable, Equatable {
     case chooseTenant(ticket: String, tenants: [EmailVerifyAnswer.TenantChoice])
 }
 
+/// What `Auth.restore()` found when the app opened.
+public enum RestoredSession: Sendable, Equatable {
+    /// The server confirmed who is signed in.
+    case signedIn(Me)
+    /// The server couldn't be asked (no signal, or it's down), but this device has a
+    /// session and remembers whose it is. Open the app on that, with what's saved.
+    case offline(Me)
+    /// Nobody is signed in, or the server said the session is over.
+    case signedOut
+}
+
 public struct Auth: Sendable {
     public let api: APIClient
     public let store: TokenStore
+    /// The last `me()` answer, kept so the app can open without a connection.
+    public let profiles: ProfileStore
 
-    public init(api: APIClient, store: TokenStore) {
+    public init(api: APIClient, store: TokenStore, profiles: ProfileStore = MemoryProfileStore()) {
         self.api = api
         self.store = store
+        self.profiles = profiles
+    }
+
+    /// Pick up where the app left off. Learners open Forge in warehouses and on job sites
+    /// with no signal, and their saved lessons only show once they're signed in, so a
+    /// failed network call must not sign them out. Only the server saying no (401/403)
+    /// does that.
+    public func restore() async -> RestoredSession {
+        guard let tokens = await store.load(), !tokens.access.isEmpty else { return .signedOut }
+        do {
+            return .signedIn(try await me())
+        } catch let error as APIError where error.endsSession {
+            await profiles.save(nil)
+            return .signedOut
+        } catch {
+            guard let saved = await profiles.load() else { return .signedOut }
+            if let tenant = saved.tenant?.id {
+                await api.setTenant(tenant)
+            }
+            return .offline(saved)
+        }
     }
 
     /// Email and password (staff, and learners who have a password).
@@ -180,6 +228,7 @@ public struct Auth: Sendable {
         if let tenant = me.tenant?.id {
             await api.setTenant(tenant)
         }
+        await profiles.save(me)
         return me
     }
 
@@ -197,6 +246,7 @@ public struct Auth: Sendable {
         }
         let device = await store.load()?.device
         await store.save(device.map { Tokens(access: "", refresh: nil, device: $0) })
+        await profiles.save(nil)
     }
 
     private func keep(access: String?, refresh: String?, expiresIn: Int?, device: String?) async throws {
