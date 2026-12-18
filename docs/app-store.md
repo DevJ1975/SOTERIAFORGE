@@ -55,7 +55,7 @@ you", none "used to track you", purpose "App functionality".
 - [ ] Apple Developer Program organization account; team id in `DEVELOPMENT_TEAM`.
 - [ ] `FORGE_APPLE_APP_IDS=<TEAMID>.com.soteriaforge.learner` on the storefront, so
       `/.well-known/apple-app-site-association` lists the app (Face ID sign-in).
-- [ ] APNs key on the API server (`APNS_KEY_ID`, `APNS_TEAM_ID`, `APNS_KEY`).
+- [x] APNs key on the API server (`APNS_KEY_ID`, `APNS_TEAM_ID`, `APNS_KEY`), set 2026-12-16.
 - [ ] Privacy policy and terms pages live (they are drafts for counsel, see
       `docs/legal-pages.md`), and the same privacy URL in App Store Connect.
 - [ ] Support URL in App Store Connect: `https://www.soteriaforge.online/support/help`.
