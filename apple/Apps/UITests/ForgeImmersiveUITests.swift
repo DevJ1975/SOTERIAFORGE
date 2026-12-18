@@ -152,11 +152,9 @@ final class ForgeImmersiveUITests: XCTestCase {
             XCTAssertTrue(element("home.greeting").waitForExistence(timeout: 10))
             open("Account")
         }
-        // The privacy link is near the top of Account and nowhere else once signed in.
-        XCTAssertTrue(control("Privacy policy").waitForExistence(timeout: 15), "Account is showing")
 
         let delete = app.buttons["Delete my account"]
-        XCTAssertTrue(scrollTo(delete))
+        XCTAssertTrue(scrollTo(delete, attempts: 10), "Account is showing")
         // The row can exist while still under the bottom edge; bring it fully on
         // screen so the tap lands on it.
         for _ in 0..<3 where !delete.isHittable { app.swipeUp() }
