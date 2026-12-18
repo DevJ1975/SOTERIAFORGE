@@ -235,7 +235,18 @@ final class ForgeImmersiveUITests: XCTestCase {
             XCUIDevice.shared.orientation = .landscapeLeft
             let row = element("sidebar.\(section.lowercased())")
             XCTAssertTrue(row.waitForExistence(timeout: 5), "sidebar row for \(section)")
-            row.tap()
+            // The identifier lands on the row's icon, and inside a List cell
+            // XCUITest reports that icon as "not hittable" even when it is on
+            // screen. Tapping its point on the screen goes to the cell, which
+            // is what a finger would do.
+            row.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+            if !app.navigationBars[section].waitForExistence(timeout: 5) {
+                // A narrow Split View window can still fold the sidebar away;
+                // open it with the toolbar button and try once more.
+                let toggle = app.buttons["ToggleSidebar"]
+                if toggle.exists { toggle.tap() }
+                row.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+            }
             XCTAssertTrue(app.navigationBars[section].waitForExistence(timeout: 5), "\(section) opened")
             return
         }
