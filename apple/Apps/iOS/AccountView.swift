@@ -94,22 +94,22 @@ private struct DeleteAccountSection: View {
             } else {
                 Button("Delete my account", role: .destructive) { confirming = true }
                     .disabled(sending)
+                    // An alert rather than a confirmation dialog, and on the
+                    // button rather than the section: on iPad a dialog turns
+                    // into a popover, and pinned to a whole Form section it
+                    // never showed. An alert looks the same on every device.
+                    .alert("Ask to delete your Forge account?", isPresented: $confirming) {
+                        Button("Send request", role: .destructive) { Task { await send() } }
+                        Button("Cancel", role: .cancel) {}
+                    } message: {
+                        Text("Once it's deleted you can't sign in or see your certificates here. Download any you need from My progress first.")
+                    }
             }
             if let error {
                 Text(error).font(BrandFont.small).foregroundStyle(theme.danger)
             }
         } footer: {
             Text("Your company's Forge admin deletes the account and confirms it with you. Some training records may have to be kept by law.")
-        }
-        // An alert rather than a confirmation dialog: on iPad a dialog turns
-        // into a popover pinned to whatever it is attached to, and pinned to
-        // a whole Form section it never showed. An alert sits in the middle
-        // of the screen the same way on every device.
-        .alert("Ask to delete your Forge account?", isPresented: $confirming) {
-            Button("Send request", role: .destructive) { Task { await send() } }
-            Button("Cancel", role: .cancel) {}
-        } message: {
-            Text("Once it's deleted you can't sign in or see your certificates here. Download any you need from My progress first.")
         }
     }
 

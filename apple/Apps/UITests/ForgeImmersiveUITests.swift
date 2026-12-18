@@ -158,7 +158,13 @@ final class ForgeImmersiveUITests: XCTestCase {
             // that arrives while the column is still settling can miss it.
             delete.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
         }
-        XCTAssertTrue(confirm.waitForExistence(timeout: 5), "the delete question appears")
+        if !confirm.waitForExistence(timeout: 5) {
+            // CI can't hand back screenshots, so print what is on screen
+            // instead; the element tree shows where the tap went.
+            print(app.debugDescription)
+            XCTFail("the delete question appears")
+            return
+        }
         confirm.tap()
         XCTAssertTrue(text(containing: "Request GPD-1001 sent").waitForExistence(timeout: 5))
         XCTAssertTrue(scrollTo(control("Privacy policy")), "privacy policy link in Account")
