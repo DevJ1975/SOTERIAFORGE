@@ -54,6 +54,20 @@ class SignInFlowTest {
     }
 
     @Test
+    fun `a new profile picture shows at once, and nothing changes when signed out`() = runBlocking {
+        flow.updateAvatar("preset:welder", null)
+        assertEquals(SignInState.SignedOut, flow.state.value, "no one to update")
+        server.enqueue(json(200, """{"access":"a","refresh":"r"}"""))
+        server.enqueue(json(200, ME))
+        flow.signIn("pat@acme.com", "pw-12345", "acme")
+        flow.updateAvatar("photo", "https://cdn.example/p.jpg")
+        val me = (flow.state.value as SignInState.SignedIn).me
+        assertEquals("photo", me.member.avatar)
+        assertEquals("https://cdn.example/p.jpg", me.avatarUrl)
+        assertEquals("Pat Lee", me.member.displayName, "the rest of the profile is kept")
+    }
+
+    @Test
     fun `two-step sign-in goes through the code screen`() = runBlocking {
         server.enqueue(json(200, """{"mfaRequired":true,"challenge":"c1"}"""))
         flow.signIn("pat@acme.com", "pw-12345", "acme")

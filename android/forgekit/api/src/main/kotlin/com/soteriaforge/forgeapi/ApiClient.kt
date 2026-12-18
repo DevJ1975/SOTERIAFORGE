@@ -13,8 +13,10 @@ import kotlinx.serialization.serializer
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.MultipartBody
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import okhttp3.RequestBody
 import okhttp3.RequestBody.Companion.toRequestBody
 import java.io.IOException
 
@@ -122,6 +124,31 @@ class ApiClient(
         sendRaw(endpoint)
     }
 
+    /**
+     * Sends one file as a form upload (`multipart/form-data`, field [field]), the way a
+     * browser's file input does. Used for the profile photo; the answer is decoded like
+     * [send]. A 401 refreshes once and tries again, same as every other call.
+     */
+    suspend inline fun <reified T> upload(path: String, field: String, fileName: String, mediaType: String, bytes: ByteArray): T =
+        forgeJson.decodeFromString(serializer<T>(), uploadRaw(path, field, fileName, mediaType, bytes))
+
+    suspend fun uploadRaw(path: String, field: String, fileName: String, mediaType: String, bytes: ByteArray): String {
+        val tokens = store.load()
+        if (tokens == null || tokens.access.isEmpty()) throw ApiException.signedOut()
+        // Built fresh for each try: an OkHttp body can only be written once.
+        fun form() = MultipartBody.Builder()
+            .setType(MultipartBody.FORM)
+            .addFormDataPart(field, fileName, bytes.toRequestBody(mediaType.toMediaType()))
+            .build()
+        val endpoint = Endpoint("POST", path)
+        val first = perform(endpoint, tokens.access, form())
+        if (first.status == 401) {
+            val fresh = refreshTokens(usedAccess = tokens.access)
+            return check(perform(endpoint, fresh.access, form()))
+        }
+        return check(first)
+    }
+
     /** An absolute URL for a path the API returned (e.g. `/api/engage/events?ticket=...`). */
     fun absoluteUrl(path: String): String = base.resolve(path)?.toString() ?: (baseUrl + path)
 
@@ -176,14 +203,16 @@ class ApiClient(
 
     private class Answer(val status: Int, val body: String)
 
-    private suspend fun perform(endpoint: Endpoint, access: String?): Answer = withContext(Dispatchers.IO) {
+    // [bodyOverride] carries a body that isn't JSON (the photo upload's form).
+    private suspend fun perform(endpoint: Endpoint, access: String?, bodyOverride: RequestBody? = null): Answer = withContext(Dispatchers.IO) {
         val builder = Request.Builder()
             .url(urlFor(endpoint.path))
             .header("Accept", "application/json")
         tenant?.takeIf { it.isNotEmpty() }?.let { builder.header("X-Forge-Tenant", it) }
         access?.let { builder.header("Authorization", "Bearer $it") }
         endpoint.headers.forEach { (name, value) -> builder.header(name, value) }
-        val body = endpoint.body?.toRequestBody(JSON)
+        val body = bodyOverride
+            ?: endpoint.body?.toRequestBody(JSON)
             ?: if (endpoint.method in METHODS_WITH_BODY) ByteArray(0).toRequestBody(JSON) else null
         builder.method(endpoint.method, body)
         try {

@@ -121,6 +121,7 @@ fun CourseScreen(
                         Text(stringResource(R.string.progress_pct, pct.toInt()), style = MaterialTheme.typography.bodySmall)
                     }
                     if (offline) Text(stringResource(R.string.offline_copy), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    WhatsNew(course.version, course.changelog, course.enrollment?.completedVersion.orEmpty())
                     if (course.availableOffline == true && !offline && env.library != null && env.assets != null) {
                         SecondaryButton(stringResource(if (saving) R.string.saving_course else R.string.save_offline), enabled = !saving) {
                             scope.launch {

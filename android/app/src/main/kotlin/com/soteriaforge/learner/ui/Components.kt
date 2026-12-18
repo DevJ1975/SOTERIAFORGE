@@ -1,5 +1,16 @@
 package com.soteriaforge.learner.ui
 
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.Dp
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -149,4 +160,56 @@ fun ForgeCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.()
 @Composable
 fun Eyebrow(text: String) {
     Text(text, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+}
+
+/**
+ * Cards in as many columns as fit, each at least [minItemWidth] wide: one column on a
+ * phone, two or three on a tablet or an open Fold. Used for badges and arcade cabinets.
+ * Rows are plain Columns rather than a lazy grid because these lists are short and sit
+ * inside a screen that already scrolls.
+ */
+@Composable
+fun <T> AdaptiveGrid(
+    items: List<T>,
+    minItemWidth: Dp = 260.dp,
+    spacing: Dp = 12.dp,
+    content: @Composable (T) -> Unit,
+) {
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val columns = ((maxWidth + spacing) / (minItemWidth + spacing)).toInt().coerceAtLeast(1)
+        Column(verticalArrangement = Arrangement.spacedBy(spacing)) {
+            items.chunked(columns).forEach { row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(spacing), modifier = Modifier.height(IntrinsicSize.Min)) {
+                    row.forEach { item -> Box(Modifier.weight(1f).fillMaxHeight()) { content(item) } }
+                    // Keep the last row's cards the same width as the rows above.
+                    repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
+                }
+            }
+        }
+    }
+}
+
+/** A section heading inside a screen ("Certificates"), marked as a heading for TalkBack. */
+@Composable
+fun SectionTitle(text: String) {
+    Text(text, style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
+}
+
+/** Grey help text under a heading. */
+@Composable
+fun HelpText(text: String) {
+    Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
+/** A small rounded label ("Your crew", "Credential", "Clean run"). */
+@Composable
+fun Tag(text: String, color: Color = MaterialTheme.colorScheme.primary) {
+    Text(
+        text,
+        style = MaterialTheme.typography.labelMedium,
+        color = color,
+        modifier = Modifier
+            .border(1.dp, color, RoundedCornerShape(50))
+            .padding(horizontal = 8.dp, vertical = 2.dp),
+    )
 }

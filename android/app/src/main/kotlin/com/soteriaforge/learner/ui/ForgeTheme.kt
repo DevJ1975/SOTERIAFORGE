@@ -6,6 +6,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import com.soteriaforge.forgebrand.BrandToken
 import com.soteriaforge.forgebrand.ForgeTheme as BrandTheme
@@ -47,11 +49,23 @@ fun BrandTheme.colorScheme(dark: Boolean): ColorScheme = if (dark) {
     )
 }
 
+/**
+ * The brand in use, for the few colors Material's scheme has no slot for (the Arcade's
+ * charcoal daily card, the green "Clean run" tag). Read with [brandColor].
+ */
+val LocalBrand = staticCompositionLocalOf { BrandTheme.Forge }
+
+/** A brand token in the current organization's colors. */
+@Composable
+fun brandColor(token: BrandToken): Color = LocalBrand.current.color(token)
+
 @Composable
 fun ForgeTheme(
     brand: BrandTheme = BrandTheme.Forge,
     dark: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit,
 ) {
-    MaterialTheme(colorScheme = brand.colorScheme(dark), content = content)
+    CompositionLocalProvider(LocalBrand provides brand) {
+        MaterialTheme(colorScheme = brand.colorScheme(dark), content = content)
+    }
 }
