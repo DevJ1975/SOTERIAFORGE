@@ -99,6 +99,9 @@ jobs:
               # nothing would end it before the useful part is printed.
               grep -iE "^Test case .*(failed|passed|skipped)|error:" "$RUNNER_TEMP/ui.log" | sort -u | head -80 || true
               tail -30 "$RUNNER_TEMP/ui.log" || true
+              # A test that can't find something prints the screen's element
+              # tree; show it, since the screenshots stay inside the xcresult.
+              grep -A150 "Element subtree:" "$RUNNER_TEMP/ui.log" | head -300 || true
               # The assertion messages live in the result bundle, not in xcodebuild's output.
               xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/ui-tests.xcresult" --compact \
                 | python3 -c "import json,sys; [print(f['testName'], '-', f['failureText']) for f in json.load(sys.stdin).get('testFailures', [])]" || true
