@@ -147,9 +147,18 @@ final class ForgeImmersiveUITests: XCTestCase {
 
         let delete = app.buttons["Delete my account"]
         XCTAssertTrue(scrollTo(delete))
+        // On an iPad the Account form sits in the narrower right-hand column,
+        // and the row can exist while still under the bottom edge. Bring it
+        // fully on screen so the tap lands on it and not on the edge.
+        for _ in 0..<3 where !delete.isHittable { app.swipeUp() }
         delete.tap()
         let confirm = app.buttons["Send request"]
-        XCTAssertTrue(confirm.waitForExistence(timeout: 5))
+        if !confirm.waitForExistence(timeout: 5) {
+            // iPad shows the question as a popover pinned to the row; a tap
+            // that arrives while the column is still settling can miss it.
+            delete.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        }
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5), "the delete question appears")
         confirm.tap()
         XCTAssertTrue(text(containing: "Request GPD-1001 sent").waitForExistence(timeout: 5))
         XCTAssertTrue(scrollTo(control("Privacy policy")), "privacy policy link in Account")
