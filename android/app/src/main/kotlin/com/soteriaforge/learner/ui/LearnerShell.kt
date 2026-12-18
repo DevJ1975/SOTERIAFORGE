@@ -3,12 +3,15 @@ package com.soteriaforge.learner.ui
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
@@ -19,6 +22,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -33,6 +37,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.soteriaforge.forgeapi.Me
 import com.soteriaforge.forgelearn.AppUpdateStatus
+import com.soteriaforge.forgelearn.AvatarState
 import com.soteriaforge.forgelearn.CourseFolder
 import com.soteriaforge.forgelearn.CourseOutline
 import com.soteriaforge.forgelearn.PackageKind
@@ -44,6 +49,8 @@ import com.soteriaforge.learner.R
 enum class Section(val label: Int, val icon: Int) {
     Home(R.string.nav_home, R.drawable.ic_home),
     Training(R.string.nav_training, R.drawable.ic_training),
+    Progress(R.string.nav_progress, R.drawable.ic_progress),
+    Arcade(R.string.nav_arcade, R.drawable.ic_arcade),
     Account(R.string.nav_account, R.drawable.ic_account),
 }
 
@@ -62,6 +69,7 @@ fun LearnerShell(
     onRefresh: () -> Unit,
     onOpenStore: () -> Unit,
     onSignOut: () -> Unit,
+    onAvatarChanged: (AvatarState) -> Unit,
 ) {
     var section by rememberSaveable { mutableStateOf(Section.Home) }
     // What's open on top of the sections: a course outline, then a lesson from it. Plain
@@ -69,6 +77,23 @@ fun LearnerShell(
     // survives folding and rotation (configChanges), so nothing is lost.
     var courseId by rememberSaveable { mutableStateOf<String?>(null) }
     var open by remember { mutableStateOf<Pair<CourseOutline.LessonSummary, CourseOutline>?>(null) }
+    // A game started from the Arcade, with "daily" for today's challenge run. Kept apart
+    // from [open] because it has no course outline around it (no "Next lesson").
+    var playing by remember { mutableStateOf<Pair<CourseOutline.LessonSummary, String?>?>(null) }
+    // Bumped when a game closes, so the Arcade loads the new best score.
+    var arcadeReload by remember { mutableIntStateOf(0) }
+
+    playing?.let { (game, challenge) ->
+        val close = { playing = null; arcadeReload++; onRefresh() }
+        val kind = PackageKind.of(game.contentType)
+        if (kind != null) {
+            PackagePlayer(game, kind, challenge = challenge, onClose = close)
+        } else {
+            // A lightning-round quiz or card game plays on the ordinary lesson screen.
+            LessonScreen(game, next = null, onNext = {}, onClose = close)
+        }
+        return
+    }
 
     val lesson = open
     if (lesson != null) {
@@ -105,7 +130,13 @@ fun LearnerShell(
             when (section) {
                 Section.Home -> HomeScreen(me, home, update, updateNote, onRefresh, onOpenStore) { courseId = it }
                 Section.Training -> TrainingScreen(home) { courseId = it }
-                Section.Account -> AccountScreen(me, versionName, onSignOut)
+                Section.Progress -> ProgressScreen(home.enrollments)
+                Section.Arcade -> ArcadeScreen(
+                    reloadKey = arcadeReload,
+                    onOpenCourse = { courseId = it },
+                    onPlay = { lesson, challenge -> playing = lesson to challenge },
+                )
+                Section.Account -> AccountScreen(me, versionName, onSignOut, onAvatarChanged)
             }
         }
     }
@@ -165,18 +196,28 @@ fun TrainingScreen(home: HomeData, onOpenCourse: (String) -> Unit) {
     }
 }
 
+/**
+ * Account: who is signed in, their profile picture, and sign-out. Scrolls, because the
+ * picture picker is tall on a folded phone.
+ */
 @Composable
-fun AccountScreen(me: Me, versionName: String, onSignOut: () -> Unit) {
+fun AccountScreen(me: Me, versionName: String, onSignOut: () -> Unit, onAvatarChanged: (AvatarState) -> Unit) {
     Column(
-        Modifier.fillMaxSize().safeDrawingPadding().padding(24.dp),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).safeDrawingPadding().padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(stringResource(R.string.nav_account), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.semantics { heading() })
         ForgeCard(Modifier.widthIn(max = 560.dp)) {
-            val name = me.member.displayName ?: me.member.email ?: me.member.username ?: ""
-            Text(stringResource(R.string.signed_in_as, name), style = MaterialTheme.typography.titleMedium)
-            me.tenant?.let { Text(stringResource(R.string.organization, it.name), color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                AvatarImage(me, size = 64.dp)
+                Column {
+                    val name = me.member.displayName ?: me.member.email ?: me.member.username ?: ""
+                    Text(stringResource(R.string.signed_in_as, name), style = MaterialTheme.typography.titleMedium)
+                    me.tenant?.let { Text(stringResource(R.string.organization, it.name), color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                }
+            }
         }
+        ForgeCard(Modifier.widthIn(max = 560.dp)) { AvatarPicker(me, onAvatarChanged) }
         Column(Modifier.widthIn(max = 560.dp)) { SecondaryButton(stringResource(R.string.sign_out), onClick = onSignOut) }
         Text(stringResource(R.string.app_version, versionName), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }

@@ -14,6 +14,7 @@ import com.soteriaforge.forgelearn.OfflineLibrary
 import com.soteriaforge.forgelearn.MyEnrollment
 import com.soteriaforge.forgelearn.ScoreCard
 import com.soteriaforge.forgelearn.status
+import com.soteriaforge.learner.ui.Sharing
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -149,6 +150,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         // On a shared tablet the next person mustn't see this person's course list. Their
         // unsent progress (if still offline) stays for their next sign-in.
         if (signIn.deviceTenant.value != null) _stores.value?.library?.forgetMember()
+        // Certificates and credential files handed to other apps were copied into the
+        // cache; they belong to this person, so they go too.
+        Sharing.clear(getApplication())
         signIn.signOut()
     }
 

@@ -3,6 +3,37 @@
 Each Play upload raises `versionCode` and `versionName` in `app/build.gradle.kts`
 and gets an entry here. The repository-wide log is the root `CHANGELOG.md`.
 
+## 0.3.0 (versionCode 3), unreleased
+
+Not on Google Play yet.
+
+Phase 3: progress and rewards. Two new places in the navigation, My progress and
+Arcade, and a profile picture on Account.
+
+- My progress: level and XP (today and in total), the Pulse streak with the last 14
+  days, and the crew leaderboard for today, this week or all time. Only crews are
+  ranked; a learner's own score stays between them and their instructor.
+- Certificates: every finished course lists its Certificate of Completion. Tapping it
+  downloads the PDF and opens it in the phone's PDF viewer (or the share sheet when
+  there is none), so it can be saved, printed or sent.
+- Badges: earned badges and credentials, each with "Share link" (the public page an
+  employer can check) and "Save file" (the signed credential a badge wallet imports),
+  plus "Almost there" with progress bars for the four nearest badges.
+- Arcade: today's daily challenge (one ranked run, then practice), the cabinets by
+  category with this season's best score and clean-run tag, season standings and your
+  place. Joining the public boards is opt-in, needs the 18-or-over box, and shows only
+  first initial and last name; leaving can also delete your arcade results. A game
+  opens in the same player a course uses.
+- Profile picture: the 18 preset pictures (people and icons, shipped in the app so the
+  picker works offline), a photo from the phone's photo picker (cropped square and
+  shrunk to 512 px before upload, no storage permission), or back to initials.
+- Course versions: a course page shows its version and "What's new". Someone who
+  finished an older version sees everything that changed since, already open.
+- Certificates and credential files handed to other apps are deleted on sign-out, so
+  a shared tablet never keeps the last person's files.
+- Wallet card: not yet. It waits on the server's wallet card endpoint, as on iPad.
+- 124 tests (15 new for progress, arcade, pictures and versions; 13 new screen tests).
+
 ## 0.2.0 (versionCode 2), unreleased
 
 Not on Google Play yet.

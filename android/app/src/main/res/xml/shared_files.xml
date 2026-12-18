@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  What the app's FileProvider may hand to other apps: only cache/shared/, where
+  ui/Sharing.kt writes certificate PDFs and badge credential files just before sharing
+  them. Nothing else in the app's storage (saved lessons, tokens) is reachable.
+-->
+<paths>
+    <cache-path name="shared" path="shared/" />
+</paths>

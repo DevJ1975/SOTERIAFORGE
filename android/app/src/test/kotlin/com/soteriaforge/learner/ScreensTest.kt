@@ -1,5 +1,6 @@
 package com.soteriaforge.learner
 
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertCountEquals
@@ -10,17 +11,23 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import com.soteriaforge.forgeapi.ApiClient
 import com.soteriaforge.forgeapi.EmailVerifyAnswer
 import com.soteriaforge.forgeapi.Me
 import com.soteriaforge.forgeauth.DeviceTenant
+import com.soteriaforge.forgeauth.MemoryTokenStore
 import com.soteriaforge.forgeauth.PasskeyRequest
 import com.soteriaforge.forgeauth.SignInState
 import com.soteriaforge.forgelearn.AppUpdateStatus
+import com.soteriaforge.forgelearn.LearnApi
 import com.soteriaforge.forgelearn.MyEnrollment
 import com.soteriaforge.forgelearn.ScoreCard
 import com.soteriaforge.learner.ui.ForgeTheme
+import com.soteriaforge.learner.ui.LearnEnv
 import com.soteriaforge.learner.ui.LearnerShell
+import com.soteriaforge.learner.ui.LocalLearn
 import com.soteriaforge.learner.ui.SignInActions
 import com.soteriaforge.learner.ui.SignInRoot
 import org.junit.Assert.assertEquals
@@ -147,7 +154,14 @@ class ScreensTest {
     private fun shell(home: HomeData, update: AppUpdateStatus = AppUpdateStatus.Current) {
         compose.setContent {
             ForgeTheme(dark = false) {
-                LearnerShell(me, home, update, "Faster sign-in.", "0.2.0", onRefresh = {}, onOpenStore = {}, onSignOut = {})
+                // No server: the API points at a dead address, so screens behave as offline.
+                val env = LearnEnv(
+                    learn = LearnApi(ApiClient("http://127.0.0.1:1/", store = MemoryTokenStore(null))),
+                    library = null, assets = null, sharedDevice = false, webOrigin = null,
+                )
+                CompositionLocalProvider(LocalLearn provides env) {
+                    LearnerShell(me, home, update, "Faster sign-in.", "0.2.0", onRefresh = {}, onOpenStore = {}, onSignOut = {}, onAvatarChanged = {})
+                }
             }
         }
     }
@@ -177,6 +191,8 @@ class ScreensTest {
         compose.onNodeWithText("You're all caught up. New training your company assigns shows up here.").assertIsDisplayed()
         compose.onNodeWithText("Account").performClick()
         compose.onNodeWithText("Signed in as Pat Lee").assertIsDisplayed()
-        compose.onNodeWithText("Forge Immersive 0.2.0").assertIsDisplayed()
+        compose.onNodeWithText("Profile picture").assertExists()
+        // Further down the scrolling Account page, under the picture picker.
+        compose.onNodeWithText("Forge Immersive 0.2.0").performScrollTo().assertIsDisplayed()
     }
 }

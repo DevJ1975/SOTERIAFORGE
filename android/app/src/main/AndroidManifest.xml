@@ -33,6 +33,21 @@
             android:resource="@xml/app_restrictions" />
 
         <!--
+          Lets a PDF viewer or the share sheet read a certificate or credential file the
+          app just wrote (see ui/Sharing.kt). Not exported: other apps only get the one
+          file they are handed, through a temporary grant.
+        -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/shared_files" />
+        </provider>
+
+        <!--
           One activity for the whole app (Compose handles the screens). resizeableActivity
           and the configChanges list let a foldable open, a tablet rotate, or a DeX window
           resize without restarting the activity and losing the lesson the learner is in.
