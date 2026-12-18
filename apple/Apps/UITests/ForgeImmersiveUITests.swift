@@ -141,9 +141,17 @@ final class ForgeImmersiveUITests: XCTestCase {
     // MARK: Account
 
     func testAccountOffersPrivacyAndDeletion() throws {
-        // Starts on Account directly. Getting there through the sidebar or tab bar is
-        // covered by testSignOutReturnsToSignIn; this test is about what Account offers.
-        launch("-ForgeUITestSignedIn", "-ForgeUITestOpen", "account")
+        // This test is about what Account offers; getting there through the sidebar is
+        // covered by testSignOutReturnsToSignIn. So an iPad starts on Account directly.
+        // A phone goes through More: Account is past the fifth tab, and a section chosen
+        // from code behind More shows the More list rather than the section.
+        if isIPad {
+            launch("-ForgeUITestSignedIn", "-ForgeUITestOpen", "account")
+        } else {
+            launch("-ForgeUITestSignedIn")
+            XCTAssertTrue(element("home.greeting").waitForExistence(timeout: 10))
+            open("Account")
+        }
         // The privacy link is near the top of Account and nowhere else once signed in.
         XCTAssertTrue(control("Privacy policy").waitForExistence(timeout: 15), "Account is showing")
 
