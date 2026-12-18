@@ -61,8 +61,7 @@ final class ForgeImmersiveUITests: XCTestCase {
 
     func testThePrivacyPolicyIsReachableBeforeSignIn() throws {
         launch()
-        XCTAssertTrue(app.links["Privacy policy"].waitForExistence(timeout: 10)
-            || app.buttons["Privacy policy"].exists)
+        XCTAssertTrue(control("Privacy policy").waitForExistence(timeout: 10))
     }
 
     // MARK: Shared iPad
@@ -153,7 +152,7 @@ final class ForgeImmersiveUITests: XCTestCase {
         XCTAssertTrue(confirm.waitForExistence(timeout: 5))
         confirm.tap()
         XCTAssertTrue(text(containing: "Request GPD-1001 sent").waitForExistence(timeout: 5))
-        XCTAssertTrue(scrollTo(app.links["Privacy policy"]) || scrollTo(app.buttons["Privacy policy"]))
+        XCTAssertTrue(scrollTo(control("Privacy policy")), "privacy policy link in Account")
     }
 
     func testSignOutReturnsToSignIn() throws {
@@ -250,6 +249,16 @@ final class ForgeImmersiveUITests: XCTestCase {
         }
     }
 
+    /// A link or button by its title. SwiftUI's `Link` shows up as either, depending on
+    /// where it sits (a Form row is a button, a link in a stack is a link).
+    private func control(_ title: String) -> XCUIElement {
+        app.descendants(matching: .any)
+            .matching(NSPredicate(format: "(elementType == %d OR elementType == %d) AND label == %@",
+                                  XCUIElement.ElementType.link.rawValue,
+                                  XCUIElement.ElementType.button.rawValue, title))
+            .firstMatch
+    }
+
     private func element(_ identifier: String) -> XCUIElement {
         app.descendants(matching: .any).matching(identifier: identifier).firstMatch
     }
@@ -262,13 +271,16 @@ final class ForgeImmersiveUITests: XCTestCase {
 
     /// Forms build their rows lazily, so a row further down may not exist until the
     /// list has been scrolled to it.
+    ///
+    /// Only existence is checked: `isHittable` is unreliable for Form rows on iPad (it
+    /// can say false for a row that taps fine), and `tap()` scrolls a row into view.
     @discardableResult
     private func scrollTo(_ element: XCUIElement, attempts: Int = 6) -> Bool {
         for _ in 0..<attempts {
-            if element.waitForExistence(timeout: 1), element.isHittable { return true }
+            if element.waitForExistence(timeout: 1) { return true }
             app.swipeUp()
         }
-        return element.exists && element.isHittable
+        return element.exists
     }
 
     private func attachScreenshot(named name: String) {

@@ -75,24 +75,33 @@ jobs:
           tail -5 "$RUNNER_TEMP/ios.log"
       - name: End-to-end UI tests (iPhone and iPad simulators)
         # apple/Apps/UITests against the app's built-in pretend server (-ForgeUITest), so
-        # no backend is needed. Both simulators run at once; iPad-only and iPhone-only
-        # tests skip themselves on the other device.
+        # no backend is needed. The two simulators run one after the other: booting both
+        # at once on a hosted runner made the second one's test runner time out before
+        # it started. iPad-only and iPhone-only tests skip themselves on the other device.
         run: |
           pick() {
             xcrun simctl list devices available -j | python3 -c "
           import json, sys
           devices = json.load(sys.stdin)['devices']
-          match = [d['udid'] for runtime, ds in sorted(devices.items()) if 'iOS' in runtime for d in ds if d['name'].startswith('$1')]
-          print(match[-1])"
+          match = [d for runtime, ds in sorted(devices.items()) if 'iOS' in runtime for d in ds if d['name'].startswith('$1')]
+          # Skip the small SE (an old 4.7-inch screen) when a full-size phone is installed.
+          full = [d for d in match if ' SE' not in d['name']] or match
+          print(full[-1]['udid'])"
           }
           iphone=$(pick iPhone)
           ipad=$(pick iPad)
           xcodebuild test -project apple/Apps/ForgeImmersive.xcodeproj -scheme ForgeImmersive \
-            -destination "id=$iphone" -destination "id=$ipad" \
+            -destination "id=$iphone" -destination "id=$ipad" -disable-concurrent-destination-testing \
             -resultBundlePath "$RUNNER_TEMP/ui-tests.xcresult" \
             CODE_SIGNING_ALLOWED=NO > "$RUNNER_TEMP/ui.log" 2>&1 \
-            || { grep -E "error:|failed|XCTAssert" "$RUNNER_TEMP/ui.log" | sort -u | head -80; tail -60 "$RUNNER_TEMP/ui.log"; exit 1; }
-          grep -E "Test Suite .* (passed|failed)|Executed" "$RUNNER_TEMP/ui.log" | tail -10
+            || {
+              grep -E "^Test case .*(failed|passed)" "$RUNNER_TEMP/ui.log" | sort -u
+              # The assertion messages live in the result bundle, not in xcodebuild's output.
+              xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/ui-tests.xcresult" --compact \
+                | python3 -c "import json,sys; [print(f['testName'], '-', f['failureText']) for f in json.load(sys.stdin).get('testFailures', [])]" || true
+              exit 1
+            }
+          grep -iE "^Test (case|suite) .*(passed|failed|skipped)|Executed" "$RUNNER_TEMP/ui.log" | sort -u | tail -40 || true
       - name: Keep the UI test results
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

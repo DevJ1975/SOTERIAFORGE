@@ -41,8 +41,11 @@ struct AccountView: View {
                     PasskeySection()
                 }
 
+                // One row per link: in a Form, two links side by side become a single
+                // row that VoiceOver reads (and taps) as one.
                 Section {
-                    LegalLinks()
+                    Link("Privacy policy", destination: ForgePages.url("privacy", webOrigin: app.webOrigin))
+                    Link("Terms of use", destination: ForgePages.url("terms", webOrigin: app.webOrigin))
                 }
 
                 DeleteAccountSection(me: me)
