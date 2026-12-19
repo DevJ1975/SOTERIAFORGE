@@ -52,6 +52,10 @@ targets:
       path: Mac/Info.plist
       properties:
         CFBundleDisplayName: Forge Immersive
+        # xcodegen writes 1.0 and 1 unless told otherwise; read the numbers from the
+        # settings above so raising them there is all a release needs.
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSApplicationCategoryType: public.app-category.education
         # Only HTTPS and Apple's own crypto: exempt, so no export paperwork per upload.
         ITSAppUsesNonExemptEncryption: false
@@ -103,6 +107,10 @@ targets:
       path: iOS/Info.plist
       properties:
         CFBundleDisplayName: Forge Immersive
+        # xcodegen writes 1.0 and 1 unless told otherwise; read the numbers from the
+        # settings above so raising them there is all a release needs.
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         # More than one window on iPad (Split View, Stage Manager): a lesson beside the
         # help center or a ticket. Each window keeps its own section (SceneStorage);
         # sign-in, offline saves and the outbox are shared through the one AppModel.
