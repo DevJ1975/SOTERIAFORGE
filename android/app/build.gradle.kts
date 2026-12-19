@@ -48,8 +48,27 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    // The upload key. Google Play re-signs the app with its own app-signing key (Play App
+    // Signing), so this key only proves an upload came from us, and Google can reset it
+    // if it's lost. It never goes in git: the four values come from
+    // ~/.gradle/gradle.properties (or -P on the command line), and the .jks file sits
+    // outside the repository. Without them `bundleRelease` still builds, unsigned, which
+    // is what CI does. Making the key: docs/play-store.md, "Upload key".
+    val upload = providers.gradleProperty("forge.upload.storeFile").orNull
+    signingConfigs {
+        if (upload != null) {
+            create("upload") {
+                storeFile = file(upload)
+                storePassword = providers.gradleProperty("forge.upload.storePassword").get()
+                keyAlias = providers.gradleProperty("forge.upload.keyAlias").orElse("upload").get()
+                keyPassword = providers.gradleProperty("forge.upload.keyPassword").get()
+            }
+        }
+    }
+
     buildTypes {
         release {
+            if (upload != null) signingConfig = signingConfigs.getByName("upload")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")

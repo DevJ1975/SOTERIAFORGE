@@ -222,5 +222,8 @@ phone and open-Fold sizes, English and Spanish) and Android lint. Both jobs must
 ## Releasing
 
 Raise `versionCode` and `versionName` in `app/build.gradle.kts` and add an entry to
-[CHANGELOG.md](CHANGELOG.md). Play Console uploads need the organization developer
-account and the upload key; the release checklist is in the plan doc.
+[CHANGELOG.md](CHANGELOG.md), run the device checks in
+[docs/android-app.md](../docs/android-app.md), then `./gradlew :app:bundleRelease` with
+the upload key set up as in [docs/play-store.md](../docs/play-store.md). That page also
+has the store listing (English and Spanish), the Data safety answers and the closed
+test plan. Company devices: [docs/android-emm.md](../docs/android-emm.md).

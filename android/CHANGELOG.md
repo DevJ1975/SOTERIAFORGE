@@ -7,6 +7,11 @@ and gets an entry here. The repository-wide log is the root `CHANGELOG.md`.
 
 Not on Google Play yet.
 
+Phase 7 (store readiness) rides on this version: release builds are signed with the
+upload key when `forge.upload.*` is set (`docs/play-store.md`), and the Play listing,
+Data safety answers, closed test plan and company-device guide are written
+(`docs/play-store.md`, `docs/android-emm.md`).
+
 Phase 6: big screens, keyboards, company tablets and budget phones.
 
 - Chromebook and Samsung DeX: the app opens in a 1024 x 720 window and can be resized
