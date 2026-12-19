@@ -240,7 +240,8 @@ def spot_url(context: dict, member) -> str:
     when we don't know the page (the phone apps report the lesson, not a web path)."""
     path = context.get("path")
     app = context.get("app")
-    if not path and app in ("ios", "android") and context.get("courseId") and context.get("lessonId"):
+    from_app = app in ("ios", "android")
+    if not path and from_app and context.get("courseId") and context.get("lessonId"):
         # The same lesson in the web portal: support can open it from any desk.
         path = f"/courses/{context['courseId']}/lessons/{context['lessonId']}"
         app = "learner"
