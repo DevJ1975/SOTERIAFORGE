@@ -78,6 +78,8 @@ fun LearnerShell(
     // The join screen is a page of its own, opened from Home or Training (a sixth tab
     // would crowd a phone's bottom bar), or straight away by a join link.
     var joinOpen by rememberSaveable { mutableStateOf(false) }
+    // "Check this device" (camera, microphone, class video), opened from the join page.
+    var checkOpen by rememberSaveable { mutableStateOf(false) }
     // What's open on top of the sections: a course outline, then a lesson from it. Plain
     // state rather than a navigation library: the app has three levels, and the activity
     // survives folding and rotation (configChanges), so nothing is lost.
@@ -95,9 +97,19 @@ fun LearnerShell(
         ClassScreen(liveSession, live.api, onLeave = { live.onLeave(); joinOpen = false })
         return
     }
+    if (checkOpen && live.api != null) {
+        DeviceCheckScreen(live.api, onBack = { checkOpen = false })
+        return
+    }
     LaunchedEffect(live.pendingJoin) { if (live.pendingJoin != null) joinOpen = true }
     if (joinOpen || live.pendingJoin != null) {
-        JoinClassScreen(live.join, live.pendingJoin, live.onJoin, onBack = { joinOpen = false; live.onClearError() })
+        JoinClassScreen(
+            live.join,
+            live.pendingJoin,
+            live.onJoin,
+            onBack = { joinOpen = false; live.onClearError() },
+            onCheckDevice = if (live.api != null) ({ checkOpen = true }) else null,
+        )
         return
     }
 

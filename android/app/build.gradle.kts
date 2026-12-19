@@ -24,8 +24,8 @@ android {
         // Google Play has required API 36 for new apps and updates since 31 Aug 2026.
         targetSdk = 36
         // Raise both for every upload, and add an entry to android/CHANGELOG.md.
-        versionCode = 3
-        versionName = "0.3.0"
+        versionCode = 4
+        versionName = "0.4.0"
 
         // The API the app talks to. A debug build can be pointed at staging from the
         // command line: ./gradlew installDebug -Pforge.api=https://api-staging.example
@@ -147,6 +147,8 @@ dependencies {
     implementation(libs.coil.network.okhttp)
     implementation(libs.androidx.window)
     implementation(libs.play.code.scanner)
+    // Class video (LiveKit). Only the live class screen touches it.
+    implementation(libs.livekit.android)
 
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)

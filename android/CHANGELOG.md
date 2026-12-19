@@ -3,6 +3,42 @@
 Each Play upload raises `versionCode` and `versionName` in `app/build.gradle.kts`
 and gets an entry here. The repository-wide log is the root `CHANGELOG.md`.
 
+## 0.4.0 (versionCode 4), unreleased
+
+Not on Google Play yet.
+
+Phase 4: live classes. A learner can join the trainer's class from the phone and
+follow along, answer, play the crew games and see and hear the class.
+
+- Join a class: type the six-letter code, scan the QR code on the big screen (Google's
+  scanner, so the app needs no camera permission for it), or open a
+  `forgeimmersive://join?code=...` link. "Join a live class" is on Home and My training.
+- Follow mode: the phone shows the trainer's beat of the Immersive lesson (stage,
+  captions, panels), planned by the same Rust core as the iPad and the web. In free
+  mode the learner steps through on their own and can jump back to the class; in eyes-up
+  mode the phone dims and points at the big screen.
+- Answering: vote, put in order (up and down buttons, so it works with TalkBack and
+  gloves), inspect and hunt (tap the stage or pick from a list). A countdown from the
+  server's clock, the result card, and the answer reveal when the trainer shows it.
+  An answer sent before a dropped connection comes back after reconnecting.
+- Hazard Board clues and the crew games (quick rounds, Hazard Bingo, tug of war).
+- Live updates over the server's event stream, with a 2-second poll while it reconnects.
+- Folding phones: half open on a table, the stage sits on the top half and the answer
+  buttons on the bottom; open like a book, they sit side by side.
+- Class video (Forge's own classroom on LiveKit): joins with the microphone and camera
+  off, shows a shared screen or the trainer big and the rest of the class in a row,
+  waits in the lobby until the trainer lets the learner in, raises and lowers a hand.
+  Microphone and camera buttons only appear when the trainer allows them, and Android
+  asks for permission the first time one is turned on. Classes on Zoom get an "Open
+  Zoom" button instead.
+- "Check this device" from the join page: internet, camera and microphone as three
+  plain answers, in a private room nobody else can see.
+- New permissions: microphone and camera (asked only when used, as above).
+- New library: LiveKit's Android SDK 2.32.0. One of its parts is only published on
+  JitPack, so `settings.gradle.kts` adds JitPack for that one group only.
+- 50 new tests: 27 for the class logic in `forgekit/live` (the beat plans come from
+  the real Rust core) and 23 screen tests.
+
 ## 0.3.0 (versionCode 3), unreleased
 
 Not on Google Play yet.

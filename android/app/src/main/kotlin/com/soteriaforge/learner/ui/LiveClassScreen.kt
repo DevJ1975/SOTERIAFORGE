@@ -26,6 +26,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
@@ -58,6 +59,7 @@ import com.google.mlkit.vision.barcode.common.Barcode
 import com.google.mlkit.vision.codescanner.GmsBarcodeScannerOptions
 import com.google.mlkit.vision.codescanner.GmsBarcodeScanning
 import com.soteriaforge.forgeapi.ApiException
+import com.soteriaforge.forgelive.MediaLobby
 import com.soteriaforge.forgebrand.BrandToken
 import com.soteriaforge.forgelive.BeatAnswerBody
 import com.soteriaforge.forgelive.BeatPlan
@@ -118,6 +120,7 @@ fun JoinClassScreen(
     pendingCode: String?,
     onJoin: (String) -> Unit,
     onBack: () -> Unit,
+    onCheckDevice: (() -> Unit)? = null,
 ) {
     BackHandler(onBack = onBack)
     val context = LocalContext.current
@@ -159,6 +162,12 @@ fun JoinClassScreen(
         }
         if (ui.joining) CircularProgressIndicator()
         ErrorText(ui.error ?: scanError)
+        if (onCheckDevice != null) {
+            TextButton(onClick = onCheckDevice) {
+                Icon(painterResource(R.drawable.ic_videocam), contentDescription = null)
+                Text(stringResource(R.string.check_device), modifier = Modifier.padding(start = 6.dp))
+            }
+        }
     }
 }
 
@@ -194,6 +203,18 @@ fun ClassScreen(session: LiveSession, api: LiveApi, onLeave: () -> Unit) {
         )
     }
 
+    // Forge's own class video. It joins as soon as the class is known, with the
+    // learner's microphone and camera off, so they hear the trainer without a tap.
+    val context = LocalContext.current
+    val video = remember(api) { ClassVideo(context, MediaLobby(api), scope) }
+    DisposableEffect(video) { onDispose { video.leave() } }
+    val videoUi by video.ui.collectAsStateWithLifecycle()
+    val classroomId = now.state?.classroomId
+    val usesForgeVideo = now.state?.provider == "livekit" && !now.ended
+    LaunchedEffect(classroomId, usesForgeVideo) {
+        if (usesForgeVideo && classroomId != null) video.join(classroomId) else video.leave()
+    }
+
     Column(Modifier.fillMaxSize().safeDrawingPadding()) {
         ClassHeader(
             title = now.state?.title.orEmpty(),
@@ -204,6 +225,15 @@ fun ClassScreen(session: LiveSession, api: LiveApi, onLeave: () -> Unit) {
             api = api,
             onLeave = { if (now.ended) onLeave() else confirmLeave = true },
         )
+        if (!now.ended && now.state != null) {
+            ClassVideoPanel(
+                ui = videoUi,
+                video = video,
+                handRaised = now.state?.me?.handRaised == true,
+                onHand = { raised -> scope.launch { session.setHand(raised) } },
+                onRetry = { classroomId?.let { video.leave(); video.join(it) } },
+            )
+        }
         val game = now.state?.game
         val board = now.state?.board
         val clue = board?.clue

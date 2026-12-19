@@ -367,4 +367,38 @@
     </plurals>
     <string name="live_rope_even">The rope is even</string>
     <string name="live_rope_ahead">%1$s is ahead by %2$d</string>
+
+    <!-- Class video (LiveKit) and "Check this device" -->
+    <string name="video_waiting">Waiting for the trainer to let you in…</string>
+    <string name="video_connecting">Connecting to the class video…</string>
+    <string name="video_reconnecting">Video lost. Reconnecting…</string>
+    <string name="video_failed">The class video didn\'t start. Check your internet, then try again.</string>
+    <string name="video_try_again">Try video again</string>
+    <string name="video_hide">Hide video</string>
+    <string name="video_show">Show video</string>
+    <string name="video_hand_up">Raise hand</string>
+    <string name="video_hand_down">Lower hand</string>
+    <string name="video_mic_on">Turn on microphone</string>
+    <string name="video_mic_off">Turn off microphone</string>
+    <string name="video_camera_on">Turn on camera</string>
+    <string name="video_camera_off">Turn off camera</string>
+    <string name="video_someone">Class member</string>
+    <string name="video_you">You</string>
+    <string name="video_trainer">%1$s (trainer)</string>
+    <string name="video_screen_of">%1$s\'s screen</string>
+    <string name="check_device">Check this device</string>
+    <string name="check_title">Check this device</string>
+    <string name="check_help">See that your internet, camera and microphone work before a class. Nobody else can see or hear this.</string>
+    <string name="check_start">Start the check</string>
+    <string name="check_again">Check again</string>
+    <string name="check_connection">Internet</string>
+    <string name="check_camera">Camera</string>
+    <string name="check_microphone">Microphone</string>
+    <string name="check_good">Working</string>
+    <string name="check_checking">Checking…</string>
+    <string name="check_say_something">Say something out loud</string>
+    <string name="check_not_allowed">Not allowed. You can turn it on in Settings.</string>
+    <string name="check_connection_problem">Can\'t reach the class video. Try Wi-Fi, or ask your IT team.</string>
+    <string name="check_camera_problem">No picture. Close other apps using the camera, then check again.</string>
+    <string name="check_microphone_problem">Can\'t hear you. Close other apps using the microphone, then check again.</string>
 </resources>

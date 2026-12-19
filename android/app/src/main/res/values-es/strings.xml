@@ -363,4 +363,38 @@
     </plurals>
     <string name="live_rope_even">La cuerda está pareja</string>
     <string name="live_rope_ahead">%1$s va ganando por %2$d</string>
+
+    <!-- Class video (LiveKit) and "Check this device" -->
+    <string name="video_waiting">Esperando a que el instructor te deje entrar…</string>
+    <string name="video_connecting">Conectando al video de la clase…</string>
+    <string name="video_reconnecting">Se perdió el video. Reconectando…</string>
+    <string name="video_failed">El video de la clase no inició. Revisa tu internet e inténtalo de nuevo.</string>
+    <string name="video_try_again">Intentar video otra vez</string>
+    <string name="video_hide">Ocultar video</string>
+    <string name="video_show">Mostrar video</string>
+    <string name="video_hand_up">Levantar la mano</string>
+    <string name="video_hand_down">Bajar la mano</string>
+    <string name="video_mic_on">Encender micrófono</string>
+    <string name="video_mic_off">Apagar micrófono</string>
+    <string name="video_camera_on">Encender cámara</string>
+    <string name="video_camera_off">Apagar cámara</string>
+    <string name="video_someone">Miembro de la clase</string>
+    <string name="video_you">Tú</string>
+    <string name="video_trainer">%1$s (instructor)</string>
+    <string name="video_screen_of">Pantalla de %1$s</string>
+    <string name="check_device">Revisar este dispositivo</string>
+    <string name="check_title">Revisar este dispositivo</string>
+    <string name="check_help">Verifica que tu internet, cámara y micrófono funcionen antes de una clase. Nadie más puede verte ni oírte aquí.</string>
+    <string name="check_start">Iniciar la revisión</string>
+    <string name="check_again">Revisar otra vez</string>
+    <string name="check_connection">Internet</string>
+    <string name="check_camera">Cámara</string>
+    <string name="check_microphone">Micrófono</string>
+    <string name="check_good">Funciona</string>
+    <string name="check_checking">Revisando…</string>
+    <string name="check_say_something">Di algo en voz alta</string>
+    <string name="check_not_allowed">No permitido. Puedes activarlo en Ajustes.</string>
+    <string name="check_connection_problem">No se puede conectar al video de la clase. Prueba con Wi-Fi o pregunta a tu equipo de TI.</string>
+    <string name="check_camera_problem">No hay imagen. Cierra otras apps que usen la cámara y revisa otra vez.</string>
+    <string name="check_microphone_problem">No se te oye. Cierra otras apps que usen el micrófono y revisa otra vez.</string>
 </resources>

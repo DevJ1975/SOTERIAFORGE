@@ -7,11 +7,22 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <!--
+      Live class video. Asked for only when the learner turns their microphone or camera
+      on (and the trainer has allowed it), or runs "Check this device". Watching and
+      listening to the class need neither. MODIFY_AUDIO_SETTINGS lets the call route sound
+      to the speaker or a headset.
+    -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+
+    <!--
       Not a phone-only app: tablets, Chromebooks and DeX desktops have no camera or
       touchscreen guarantees, and Play hides apps whose required features a device lacks.
     -->
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
 
     <application
         android:name=".ForgeApp"

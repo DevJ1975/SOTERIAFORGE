@@ -29,8 +29,9 @@ written after the fact from the git history.
 
 ### Added
 
+- Forge Immersive for Android, phase 4: live classes on Android phones and tablets: join by code, QR or link, follow the trainer's Immersive lesson, answer (vote, order, inspect, hunt), Hazard Board and crew games, tabletop layout on folding phones, class video on LiveKit with lobby, hand raise and trainer-controlled mic/camera, and "Check this device". Android app 0.4.0; see `android/CHANGELOG.md`
 - iPhone/iPad app, App Store readiness: privacy policy and terms links on sign-in and Account, "Delete my account" request in Account (opens a ticket to the company's admins), fuller privacy manifest (profile photo, support tickets, diagnostics, arcade scores), version 1.0.0, end-to-end UI tests on iPhone and iPad simulators in the `apple` CI workflow against a pretend server built into debug builds; submission checklist in `docs/app-store.md` (#172)
-- Forge Immersive for Android, phase 3: My progress (level, streak, crew leaderboard, certificates as PDFs, badges with shareable signed credentials), Arcade (daily challenge, cabinets, season standings, opt-in public boards), profile pictures (presets or a photo) and course "What's new". Android app 0.3.0; see `android/CHANGELOG.md`
+- Forge Immersive for Android, phase 3: My progress (level, streak, crew leaderboard, certificates as PDFs, badges with shareable signed credentials), Arcade (daily challenge, cabinets, season standings, opt-in public boards), profile pictures (presets or a photo) and course "What's new". Android app 0.3.0; see `android/CHANGELOG.md` (#173)
 
 - Forge Immersive for Android, phase 1: every sign-in path (passkeys, email code, password, authenticator code, shared-tablet PIN with Tenant ID or managed config), adaptive navigation for phones, tablets and foldables, Home, My training and Account (#171)
 - Android passkeys and app links on the server: the API accepts passkey answers from the Forge Android app's signing certificates and the storefront serves `/.well-known/assetlinks.json`, both from `FORGE_ANDROID_CERT_SHA256`; `GET /api/app/android` update check from `FORGE_ANDROID_*` (#171)

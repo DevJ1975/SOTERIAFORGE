@@ -17,6 +17,7 @@ called through generated Kotlin bindings, so a lesson behaves the same everywher
 | `forgekit/api`   | HTTP client for the Forge API: tenant header, tokens, one refresh on 401, friendly errors                | No                     |
 | `forgekit/auth`  | Every sign-in path (password, authenticator code, email code, tablet PIN) and the encrypted token store  | No                     |
 | `forgekit/learn` | Courses, lessons, quizzes, card games, SCORM/cmi5, offline outbox, progress, arcade, pictures, versions  | No                     |
+| `forgekit/live`  | Live classes: join, the class state and event stream, answers, Hazard Board, crew games, video rules     | No                     |
 | `forgekit/brand` | Brand colors and sizes, the same tokens as `libs/ui/.../tokens.css` (a test checks they match)           | No                     |
 | `app`            | The Android app: Compose screens, Keystore key, manifest                                                 | Yes                    |
 
@@ -148,6 +149,42 @@ ImageMagick). A new preset also needs adding to `AvatarPreset.all` in
 web's `sf-course-changelog` component: newest notes for most learners, every release
 since theirs for someone who finished an older version, and nothing for courses built
 in the admin app. See `docs/course-versioning.md` for how versions are set.
+
+## Live classes (how it works)
+
+A class is run from the trainer's Mac or the web; the phone follows it.
+
+| Piece                    | File                                                           | Server endpoints (under `engage/`)                                                     |
+| ------------------------ | -------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Join by code, QR or link | `ui/LiveClassScreen.kt`, `AppViewModel.joinClass`              | `join`                                                                                 |
+| Following the class      | `forgekit/live/.../LiveSession.kt`                             | `sessions/<id>/state`, `/lesson`, `/events-ticket` then the event stream, `/heartbeat` |
+| Answers                  | `ui/LiveAnswers.kt`                                            | `sessions/<id>/answers`, `/board/answer`, `/game/move`, `/hand`                        |
+| Stage drawing            | `ui/StageView.kt` (kits from `rust/forge-deck/tests/fixtures`) | none: the Rust core plans each beat from the lesson                                    |
+| Folding phones           | `ui/AdaptiveStage.kt`                                          | none                                                                                   |
+| Class video              | `ui/ClassVideo.kt`, `forgekit/live/.../ClassVideo.kt`          | `classrooms/<id>/join` (LiveKit token), `sessions/<id>/zoom` for Zoom classes          |
+| Check this device        | `ui/DeviceCheckScreen.kt`                                      | `connection-check`                                                                     |
+
+**Staying in step.** `LiveSession` keeps one `Snapshot` of the class. Every update
+carries the session `version` and the pointer `seq`; anything older than what the phone
+already has is dropped, so a slow poll can never move a learner backwards. While the
+event stream is down the phone polls every 2 seconds, and the header says
+"Reconnecting".
+
+**Join links.** The QR code on the big screen holds `forgeimmersive://join?code=ABC123`
+(and the company's tenant). `MainActivity` takes the
+link, the app checks it is for the company the learner is signed in to, then joins.
+
+**Video.** The phone joins the class video as soon as the class is known, with the
+microphone and camera off, so the learner hears the trainer without a tap. The trainer
+decides who may talk or show their camera (`me.sources` in the session state, and the
+same grants on the video server); the buttons follow that. Who is a trainer comes from
+the `role` the server puts in each person's video token metadata, as on the web.
+LiveKit's SDK needs `com.github.davidliu:audioswitch` from JitPack; `settings.gradle.kts`
+only lets that one group come from there.
+
+**Trying it.** Start a class on the web (`/engage`) or the Mac presenter, then join from
+the emulator with the code. For video, the server needs the LiveKit settings in
+`docs/forge-live-classroom.md`.
 
 ## Tests
 
