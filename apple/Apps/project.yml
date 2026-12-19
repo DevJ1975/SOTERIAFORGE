@@ -17,7 +17,9 @@ settings:
     # MARKETING_VERSION when the release is one learners should notice.
     MARKETING_VERSION: '1.0.0'
     CURRENT_PROJECT_VERSION: '1'
-    DEVELOPMENT_TEAM: '' # set to the Apple team id once the org account exists
+    # The Apple Developer team that signs and ships the apps
+    # (developer.apple.com/account, Membership details).
+    DEVELOPMENT_TEAM: '8V5XV2A6KE'
 packages:
   ForgeKit:
     path: ../ForgeKit

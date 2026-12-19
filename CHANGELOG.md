@@ -208,6 +208,7 @@ written after the fact from the git history.
 
 ### Changed
 
+- Apple apps are signed with the Forge Apple Developer team (`8V5XV2A6KE`), ready for the first App Store upload.
 - iPhone/iPad app: shared-iPad, MDM, API-address and cached-profile code moved from the app into ForgeKit (`ForgeAuth/DeviceSettings.swift`) so it has unit tests; removed the unused camera permission text (#172)
 - `rust/forge-apple` is now `rust/forge-native` (library `forge_native`): the same UniFFI crate now generates Kotlin bindings for Android as well as Swift. Its error type is a flat error so Kotlin's `message` works (#171)
 - The Unity project `games/forge-unity` (all the Forge 3D sims) now opens and
