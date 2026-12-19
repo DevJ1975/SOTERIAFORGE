@@ -2,6 +2,7 @@ package com.soteriaforge.learner.ui
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -21,6 +22,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -70,8 +72,12 @@ fun LearnerShell(
     onOpenStore: () -> Unit,
     onSignOut: () -> Unit,
     onAvatarChanged: (AvatarState) -> Unit,
+    live: LiveControls = LiveControls(),
 ) {
     var section by rememberSaveable { mutableStateOf(Section.Home) }
+    // The join screen is a page of its own, opened from Home or Training (a sixth tab
+    // would crowd a phone's bottom bar), or straight away by a join link.
+    var joinOpen by rememberSaveable { mutableStateOf(false) }
     // What's open on top of the sections: a course outline, then a lesson from it. Plain
     // state rather than a navigation library: the app has three levels, and the activity
     // survives folding and rotation (configChanges), so nothing is lost.
@@ -82,6 +88,18 @@ fun LearnerShell(
     var playing by remember { mutableStateOf<Pair<CourseOutline.LessonSummary, String?>?>(null) }
     // Bumped when a game closes, so the Arcade loads the new best score.
     var arcadeReload by remember { mutableIntStateOf(0) }
+
+    // In a live class, the class has the whole screen until the learner leaves.
+    val liveSession = live.session
+    if (liveSession != null && live.api != null) {
+        ClassScreen(liveSession, live.api, onLeave = { live.onLeave(); joinOpen = false })
+        return
+    }
+    LaunchedEffect(live.pendingJoin) { if (live.pendingJoin != null) joinOpen = true }
+    if (joinOpen || live.pendingJoin != null) {
+        JoinClassScreen(live.join, live.pendingJoin, live.onJoin, onBack = { joinOpen = false; live.onClearError() })
+        return
+    }
 
     playing?.let { (game, challenge) ->
         val close = { playing = null; arcadeReload++; onRefresh() }
@@ -128,8 +146,8 @@ fun LearnerShell(
     ) {
         Surface(color = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
             when (section) {
-                Section.Home -> HomeScreen(me, home, update, updateNote, onRefresh, onOpenStore) { courseId = it }
-                Section.Training -> TrainingScreen(home) { courseId = it }
+                Section.Home -> HomeScreen(me, home, update, updateNote, onRefresh, onOpenStore, { courseId = it }, onJoinClass = { joinOpen = true })
+                Section.Training -> TrainingScreen(home, onJoinClass = { joinOpen = true }) { courseId = it }
                 Section.Progress -> ProgressScreen(home.enrollments)
                 Section.Arcade -> ArcadeScreen(
                     reloadKey = arcadeReload,
@@ -147,7 +165,7 @@ fun LearnerShell(
  * folders) so they can start something new. A tap opens the course outline.
  */
 @Composable
-fun TrainingScreen(home: HomeData, onOpenCourse: (String) -> Unit) {
+fun TrainingScreen(home: HomeData, onJoinClass: (() -> Unit)? = null, onOpenCourse: (String) -> Unit) {
     val env = LocalLearn.current
     val folders by produceState(emptyList<CourseFolder>(), env) {
         value = env?.let { runCatching { it.learn.courseFolders() }.getOrNull() }.orEmpty()
@@ -163,6 +181,7 @@ fun TrainingScreen(home: HomeData, onOpenCourse: (String) -> Unit) {
         item {
             Text(stringResource(R.string.nav_training), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.semantics { heading() })
         }
+        onJoinClass?.let { join -> item { Box(Modifier.widthIn(max = 900.dp)) { JoinClassCard(join) } } }
         if (home.loaded && home.enrollments.isEmpty()) {
             item { Text(stringResource(R.string.training_empty), color = MaterialTheme.colorScheme.onSurfaceVariant) }
         }

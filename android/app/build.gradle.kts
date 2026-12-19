@@ -108,6 +108,19 @@ val buildRustAndroid = tasks.register<Exec>("buildRustAndroid") {
 }
 tasks.named("preBuild") { dependsOn(buildRustAndroid) }
 
+// ---------------------------------------------------------------- scene kits
+
+// The scene kits a live class is drawn on (the forklift bay, the 360 loading dock). The
+// app reads the Rust test fixtures themselves, so the server, the Rust tests, the iPad
+// and Android can never disagree about where an anchor is.
+val kitsDir = layout.buildDirectory.dir("generated/kits")
+val copyKits = tasks.register<Sync>("copyKits") {
+    from(rootDir.resolve("../rust/forge-deck/tests/fixtures/immersive")) { include("*.kit.json") }
+    into(kitsDir.map { it.dir("kits") })
+}
+android.sourceSets.getByName("main").assets.directories.add(kitsDir.get().asFile.absolutePath)
+tasks.named("preBuild") { dependsOn(copyKits) }
+
 dependencies {
     // The core's JNA is the desktop jar; on Android we need JNA's .aar instead.
     implementation(project(":forgekit:core")) { exclude(group = "net.java.dev.jna") }
@@ -116,6 +129,7 @@ dependencies {
     implementation(project(":forgekit:auth"))
     implementation(project(":forgekit:brand"))
     implementation(project(":forgekit:learn"))
+    implementation(project(":forgekit:live")) { exclude(group = "net.java.dev.jna") }
 
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.androidx.core.ktx)
@@ -131,6 +145,8 @@ dependencies {
     implementation(libs.androidx.webkit)
     implementation(libs.coil.compose)
     implementation(libs.coil.network.okhttp)
+    implementation(libs.androidx.window)
+    implementation(libs.play.code.scanner)
 
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)

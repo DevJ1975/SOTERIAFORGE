@@ -14,6 +14,9 @@ import com.soteriaforge.forgelearn.OfflineLibrary
 import com.soteriaforge.forgelearn.MyEnrollment
 import com.soteriaforge.forgelearn.ScoreCard
 import com.soteriaforge.forgelearn.status
+import com.soteriaforge.forgelive.JoinLink
+import com.soteriaforge.forgelive.LiveSession
+import com.soteriaforge.learner.ui.JoinUi
 import com.soteriaforge.learner.ui.Sharing
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -88,6 +91,70 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    // ---- live classes -------------------------------------------------------------
+    // The class a learner is in lives here, not in a screen: rotating, folding or
+    // resizing a DeX window rebuilds screens, and none of that may drop anyone out of a
+    // class or make them answer again.
+
+    val liveApi get() = forge.live
+
+    private val _liveSession = MutableStateFlow<LiveSession?>(null)
+    val liveSession: StateFlow<LiveSession?> = _liveSession.asStateFlow()
+
+    private val _join = MutableStateFlow(JoinUi())
+    val join: StateFlow<JoinUi> = _join.asStateFlow()
+
+    /** A join link the app was opened with (a QR code scanned with the phone's camera). */
+    private val _pendingJoin = MutableStateFlow<String?>(null)
+    val pendingJoin: StateFlow<String?> = _pendingJoin.asStateFlow()
+
+    fun openJoinLink(link: String) {
+        _pendingJoin.value = link
+    }
+
+    /** Join by a typed code, a scanned QR code or a join link. */
+    fun joinClass(text: String) = viewModelScope.launch {
+        _pendingJoin.value = null
+        val app = getApplication<Application>()
+        val link = JoinLink.parse(text)
+        if (link == null) {
+            _join.value = JoinUi(error = app.getString(R.string.live_not_a_code))
+            return@launch
+        }
+        val me = (signIn.state.value as? SignInState.SignedIn)?.me ?: return@launch
+        // A QR code carries the company it is for: don't send another company's code to
+        // this company's server (it would only say "not found").
+        val mine = me.tenant?.id
+        if (link.tenant != null && mine != null && link.tenant != mine) {
+            _join.value = JoinUi(error = app.getString(R.string.live_other_org))
+            return@launch
+        }
+        _join.value = JoinUi(joining = true)
+        try {
+            val answer = forge.live.join(link.code)
+            val session = LiveSession(answer.sessionId, forge.live, viewModelScope)
+            if (session.start()) {
+                _liveSession.value?.stop()
+                _liveSession.value = session
+                _join.value = JoinUi()
+            } else {
+                _join.value = JoinUi(error = session.snapshot.value.error)
+            }
+        } catch (e: ApiException) {
+            _join.value = JoinUi(error = e.message)
+        }
+    }
+
+    fun leaveClass() {
+        _liveSession.value?.stop()
+        _liveSession.value = null
+        _join.value = JoinUi()
+    }
+
+    fun clearJoinError() {
+        _join.value = _join.value.copy(error = null)
+    }
+
     /** Runs on launch and when the app comes back to the front, before sign-in too. */
     fun checkForUpdate() = viewModelScope.launch {
         val info = try { forge.learn.appVersion() } catch (e: ApiException) { return@launch }
@@ -153,6 +220,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         // Certificates and credential files handed to other apps were copied into the
         // cache; they belong to this person, so they go too.
         Sharing.clear(getApplication())
+        leaveClass()
         signIn.signOut()
     }
 

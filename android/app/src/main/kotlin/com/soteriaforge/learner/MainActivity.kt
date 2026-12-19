@@ -18,9 +18,11 @@ import com.soteriaforge.forgeauth.PasskeyRequest
 import com.soteriaforge.forgeauth.SignInFlow
 import com.soteriaforge.forgeauth.SignInState
 import com.soteriaforge.forgelearn.AppUpdateStatus
+import com.soteriaforge.forgelive.JoinLink
 import com.soteriaforge.learner.ui.ForgeTheme
 import com.soteriaforge.learner.ui.LearnEnv
 import com.soteriaforge.learner.ui.LearnerShell
+import com.soteriaforge.learner.ui.LiveControls
 import com.soteriaforge.learner.ui.LocalLearn
 import com.soteriaforge.learner.ui.SignInActions
 import com.soteriaforge.learner.ui.SignInRoot
@@ -36,6 +38,21 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         setContent { ForgeAppContent(model, ::openStore) }
+        if (savedInstanceState == null) handleLink(intent)
+    }
+
+    // The activity is singleTop, so a join link tapped while the app is open lands here.
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        handleLink(intent)
+    }
+
+    /** `forgeimmersive://join?code=...`: a class QR code scanned with the phone's camera. */
+    private fun handleLink(intent: Intent?) {
+        val data = intent?.data ?: return
+        if (intent.action == Intent.ACTION_VIEW && data.scheme == JoinLink.SCHEME && data.host == "join") {
+            model.openJoinLink(data.toString())
+        }
     }
 
     /** Google Play's page for this app (the server can name another store link). */
@@ -60,6 +77,9 @@ private fun ForgeAppContent(model: AppViewModel, openStore: () -> Unit) {
     val deviceTenant by model.signIn.deviceTenant.collectAsStateWithLifecycle()
     val home by model.home.collectAsStateWithLifecycle()
     val stores by model.stores.collectAsStateWithLifecycle()
+    val liveSession by model.liveSession.collectAsStateWithLifecycle()
+    val join by model.join.collectAsStateWithLifecycle()
+    val pendingJoin by model.pendingJoin.collectAsStateWithLifecycle()
 
     // Coming back to the app (after a day on the shelf, or from Google Play): ask again
     // whether this build is current.
@@ -93,6 +113,15 @@ private fun ForgeAppContent(model: AppViewModel, openStore: () -> Unit) {
                 onOpenStore = openStore,
                     onSignOut = { model.signOut() },
                     onAvatarChanged = { model.signIn.updateAvatar(it.avatar, it.avatarUrl) },
+                    live = LiveControls(
+                        session = liveSession,
+                        api = model.liveApi,
+                        join = join,
+                        pendingJoin = pendingJoin,
+                        onJoin = { model.joinClass(it) },
+                        onLeave = { model.leaveClass() },
+                        onClearError = { model.clearJoinError() },
+                    ),
                 )
             }
             else -> SignInRoot(state, deviceTenant, busy, error, model.signIn.lastTenant, actionsFor(model))

@@ -59,6 +59,7 @@ fun HomeScreen(
     onRefresh: () -> Unit,
     onOpenStore: () -> Unit,
     onOpenCourse: (String) -> Unit,
+    onJoinClass: (() -> Unit)? = null,
 ) {
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val wide = maxWidth >= 840.dp
@@ -92,6 +93,7 @@ fun HomeScreen(
                 ContinueCard(next, home.loaded, onOpenCourse)
                 home.score?.let { ScoreCardView(it) }
             }
+            onJoinClass?.let { JoinClassCard(it) }
             DueSoon(home.enrollments.dueSoon(), onOpenCourse)
             TextButton(onClick = onRefresh) { Text(stringResource(R.string.refresh)) }
         }
