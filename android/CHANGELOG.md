@@ -3,6 +3,34 @@
 Each Play upload raises `versionCode` and `versionName` in `app/build.gradle.kts`
 and gets an entry here. The repository-wide log is the root `CHANGELOG.md`.
 
+## 0.5.0 (versionCode 5), unreleased
+
+Not on Google Play yet.
+
+Phase 5: notifications, messages, help and "Report a problem", the same as the iPhone
+app has.
+
+- Notifications through Firebase Cloud Messaging (delivery only, no Firebase
+  Analytics). The phone registers after sign-in and unregisters at sign-out, so a
+  shared tablet stops getting the last person's notifications. Android 13 and up ask
+  once. A tap opens the right page: the class, the course, or the message. Server
+  setup and the Firebase project: `docs/android-push.md`.
+- Messages: a bell on Home with the unread count, and a Messages page with news from
+  the company and from Soteria Forge. Which ones were read is kept on the phone, per
+  person.
+- Help and support (from Account): the help center, the tour again, my questions
+  (support tickets: ask, reply, mark sorted, open again), privacy policy, terms, and
+  "Delete my account", which sends a request to support.
+- Report a problem: a flag on every lesson and package player. Six picture choices
+  (low-literacy friendly), an optional note and "I can't keep going". The page,
+  course, lesson and slide go with it automatically.
+- The Trainovations intro plays once when the app opens (tap or Skip to end it; a
+  still logo when Android's "Remove animations" is on), then a five-card tour the
+  first time each person signs in on that phone.
+- New permission: notifications (Android 13 and up, asked once).
+- New library: Firebase Cloud Messaging (firebase-bom 35.3.0).
+- 19 new tests: 8 for messages, links and support in `forgekit/learn`, 11 screen tests.
+
 ## 0.4.0 (versionCode 4), unreleased
 
 Not on Google Play yet.

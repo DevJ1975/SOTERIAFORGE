@@ -31,7 +31,7 @@ from apps.tenants import rls
 from .models import ProblemReason
 
 # The apps that can file a report; each knows where its own pages live.
-APPS = ("learner", "admin", "ios")
+APPS = ("learner", "admin", "ios", "android")
 
 # key -> longest string kept. Anything else the client sends is dropped.
 TEXT_KEYS = {
@@ -44,7 +44,7 @@ TEXT_KEYS = {
     "gameTitle": 200,
     # A Unity sim or game build's own version (docs/versioning.md), e.g. "1.4.2".
     "buildVersion": 40,
-    # The web app build or the iOS app version ("2.3 (41)").
+    # The web app build, or the iOS or Android app version ("2.3 (41)", "0.5.0 (5)").
     "appVersion": 40,
     "screen": 20,
     "lang": 10,
@@ -237,10 +237,10 @@ def details(context: dict) -> list[str]:
 
 def spot_url(context: dict, member) -> str:
     """A link straight back to the page, and slide, the learner reported from. Empty
-    when we don't know the page (the iOS app reports the lesson, not a web path)."""
+    when we don't know the page (the phone apps report the lesson, not a web path)."""
     path = context.get("path")
     app = context.get("app")
-    if not path and app == "ios" and context.get("courseId") and context.get("lessonId"):
+    if not path and app in ("ios", "android") and context.get("courseId") and context.get("lessonId"):
         # The same lesson in the web portal: support can open it from any desk.
         path = f"/courses/{context['courseId']}/lessons/{context['lessonId']}"
         app = "learner"

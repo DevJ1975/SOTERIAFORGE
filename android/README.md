@@ -78,6 +78,10 @@ redeploy. None are secret; until they are set the app still works, minus passkey
 | `FORGE_ANDROID_MINIMUM_VERSION` | Only when old apps must stop (an API change they can't handle): they show "Please update Forge" and nothing else.                                                                                                                                                                                             |
 | `FORGE_ANDROID_UPDATE_NOTE`     | Optional one line under the update card.                                                                                                                                                                                                                                                                      |
 
+Notifications also need `FCM_SERVICE_ACCOUNT` (a secret) on the server and four
+Firebase values when building the app; both are in
+[docs/android-push.md](../docs/android-push.md).
+
 Google reads `assetlinks.json` from the passkey domain itself (`soteriaforge.online`),
 with no redirect, just like Apple's file.
 
@@ -185,6 +189,26 @@ only lets that one group come from there.
 **Trying it.** Start a class on the web (`/engage`) or the Mac presenter, then join from
 the emulator with the code. For video, the server needs the LiveKit settings in
 `docs/forge-live-classroom.md`.
+
+## Notifications, messages and help (how it works)
+
+- `push/Push.kt` makes the "Training and messages" channel and gets the Firebase token;
+  `ForgeApp` sends it to the server after sign-in (`forgekit/learn` `registerPush`) and
+  `AppViewModel.signOut` deletes it first. Without the `forge.fcm.*` build values the
+  app never starts Firebase, so CI and most developer builds run without it.
+- A notification's `link` (`forgeimmersive://messages?id=..`, `..training?course=..`,
+  `..join?code=..`) goes through `MainActivity.handleLink` to `AppViewModel.openLink`.
+  Join links go to the join screen; the others become a `route` that `LearnerShell`
+  opens and then clears.
+- Messages come from `GET announcements`. `ReadMessages` keeps the opened ids per person
+  in SharedPreferences; the unread count is the bell's badge.
+- Help and support (`ui/SupportScreens.kt`) uses the same support API as the web. The
+  delete-account button opens a ticket; support does the deletion, because a company may
+  have to keep training records.
+- `ReportProblemButton` sits in the lesson and package player top bars and fills in a
+  `ProblemContext` (course, lesson, slide) so the learner only picks a picture.
+- `IntroSplash` plays `res/raw/trainovations_intro.mp4` (the web's copy) once per launch;
+  `AppTour` shows once per person per phone (`TourSeen`), and again from Help.
 
 ## Tests
 

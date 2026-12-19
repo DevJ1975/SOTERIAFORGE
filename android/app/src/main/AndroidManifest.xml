@@ -16,6 +16,9 @@
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
 
+    <!-- Android 13+: asked once after sign-in, for new training, due dates, classes and messages. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
     <!--
       Not a phone-only app: tablets, Chromebooks and DeX desktops have no camera or
       touchscreen guarantees, and Play hides apps whose required features a device lacks.
@@ -86,5 +89,27 @@
                 <data android:scheme="forgeimmersive" android:host="join" />
             </intent-filter>
         </activity>
+        <!--
+          Notifications through Firebase Cloud Messaging (push/ForgeMessagingService.kt).
+          The two meta-data lines are what Android uses for a message that arrives while
+          the app is closed: our status-bar icon and our one channel.
+        -->
+        <service
+            android:name=".push.ForgeMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/ic_notification" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="forge" />
+        <!-- Firebase is used to deliver notifications and nothing else. -->
+        <meta-data
+            android:name="firebase_analytics_collection_deactivated"
+            android:value="true" />
     </application>
 </manifest>

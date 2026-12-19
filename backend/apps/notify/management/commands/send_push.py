@@ -4,7 +4,7 @@ from apps.notify import push
 
 
 class Command(BaseCommand):
-    help = "Send due push notifications to Apple (run from a cron every few minutes)."
+    help = "Send due push notifications to Apple and Android phones (run from a cron every minute)."
 
     def handle(self, *args, **options):
         counts = push.send_due()

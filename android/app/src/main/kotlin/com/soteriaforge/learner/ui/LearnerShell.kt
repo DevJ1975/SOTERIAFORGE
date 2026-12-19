@@ -32,12 +32,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.soteriaforge.forgeapi.Me
+import com.soteriaforge.forgelearn.AppLink
 import com.soteriaforge.forgelearn.AppUpdateStatus
 import com.soteriaforge.forgelearn.AvatarState
 import com.soteriaforge.forgelearn.CourseFolder
@@ -73,8 +75,18 @@ fun LearnerShell(
     onSignOut: () -> Unit,
     onAvatarChanged: (AvatarState) -> Unit,
     live: LiveControls = LiveControls(),
+    inbox: Inbox = Inbox(),
+    route: AppLink? = null,
+    onRouteHandled: () -> Unit = {},
 ) {
+    val context = LocalContext.current
     var section by rememberSaveable { mutableStateOf(Section.Home) }
+    // Messages: null when closed, "" for the list, or the id of the message to open.
+    var messagesOpen by rememberSaveable { mutableStateOf<String?>(null) }
+    var helpOpen by rememberSaveable { mutableStateOf(false) }
+    // The intro plays once per launch, then the tour once per person on this phone.
+    var introDone by rememberSaveable { mutableStateOf(IntroGate.played) }
+    var tourOpen by rememberSaveable { mutableStateOf(false) }
     // The join screen is a page of its own, opened from Home or Training (a sixth tab
     // would crowd a phone's bottom bar), or straight away by a join link.
     var joinOpen by rememberSaveable { mutableStateOf(false) }
@@ -90,6 +102,36 @@ fun LearnerShell(
     var playing by remember { mutableStateOf<Pair<CourseOutline.LessonSummary, String?>?>(null) }
     // Bumped when a game closes, so the Arcade loads the new best score.
     var arcadeReload by remember { mutableIntStateOf(0) }
+
+    // A notification tap or a forgeimmersive:// link: close whatever is open on top and go
+    // there. Join links never get here (the join screen takes them, through [live]).
+    LaunchedEffect(route) {
+        when (route) {
+            is AppLink.Training -> {
+                open = null; playing = null; helpOpen = false; messagesOpen = null
+                section = Section.Training
+                courseId = route.course
+            }
+            is AppLink.Messages -> {
+                open = null; playing = null; helpOpen = false; courseId = null
+                messagesOpen = route.id.orEmpty()
+            }
+            else -> Unit
+        }
+        if (route != null) onRouteHandled()
+    }
+
+    if (!introDone) {
+        IntroSplash(onDone = {
+            introDone = true
+            if (!TourSeen.get(context, me.member.uid)) tourOpen = true
+        })
+        return
+    }
+    if (tourOpen) {
+        AppTour(onDone = { TourSeen.set(context, me.member.uid); tourOpen = false })
+        return
+    }
 
     // In a live class, the class has the whole screen until the learner leaves.
     val liveSession = live.session
@@ -143,6 +185,15 @@ fun LearnerShell(
         CourseScreen(id, onOpenLesson = { l, c -> open = l to c }, onBack = { courseId = null })
         return
     }
+    messagesOpen?.let { id ->
+        MessagesScreen(inbox, openId = id.ifEmpty { null }, onBack = { messagesOpen = null })
+        return
+    }
+    if (helpOpen) {
+        val name = me.member.displayName ?: me.member.email ?: me.member.username ?: ""
+        HelpSupportScreen(onBack = { helpOpen = false }, onTour = { tourOpen = true }, accountName = name)
+        return
+    }
 
     NavigationSuiteScaffold(
         navigationSuiteItems = {
@@ -158,7 +209,12 @@ fun LearnerShell(
     ) {
         Surface(color = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
             when (section) {
-                Section.Home -> HomeScreen(me, home, update, updateNote, onRefresh, onOpenStore, { courseId = it }, onJoinClass = { joinOpen = true })
+                Section.Home -> HomeScreen(
+                    me, home, update, updateNote, onRefresh, onOpenStore, { courseId = it },
+                    onJoinClass = { joinOpen = true },
+                    unread = inbox.unread,
+                    onOpenMessages = { messagesOpen = "" },
+                )
                 Section.Training -> TrainingScreen(home, onJoinClass = { joinOpen = true }) { courseId = it }
                 Section.Progress -> ProgressScreen(home.enrollments)
                 Section.Arcade -> ArcadeScreen(
@@ -166,7 +222,7 @@ fun LearnerShell(
                     onOpenCourse = { courseId = it },
                     onPlay = { lesson, challenge -> playing = lesson to challenge },
                 )
-                Section.Account -> AccountScreen(me, versionName, onSignOut, onAvatarChanged)
+                Section.Account -> AccountScreen(me, versionName, onSignOut, onAvatarChanged, onHelp = { helpOpen = true })
             }
         }
     }
@@ -232,7 +288,13 @@ fun TrainingScreen(home: HomeData, onJoinClass: (() -> Unit)? = null, onOpenCour
  * picture picker is tall on a folded phone.
  */
 @Composable
-fun AccountScreen(me: Me, versionName: String, onSignOut: () -> Unit, onAvatarChanged: (AvatarState) -> Unit) {
+fun AccountScreen(
+    me: Me,
+    versionName: String,
+    onSignOut: () -> Unit,
+    onAvatarChanged: (AvatarState) -> Unit,
+    onHelp: () -> Unit = {},
+) {
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).safeDrawingPadding().padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -249,7 +311,10 @@ fun AccountScreen(me: Me, versionName: String, onSignOut: () -> Unit, onAvatarCh
             }
         }
         ForgeCard(Modifier.widthIn(max = 560.dp)) { AvatarPicker(me, onAvatarChanged) }
-        Column(Modifier.widthIn(max = 560.dp)) { SecondaryButton(stringResource(R.string.sign_out), onClick = onSignOut) }
+        Column(Modifier.widthIn(max = 560.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            SecondaryButton(stringResource(R.string.support_title), onClick = onHelp)
+            SecondaryButton(stringResource(R.string.sign_out), onClick = onSignOut)
+        }
         Text(stringResource(R.string.app_version, versionName), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

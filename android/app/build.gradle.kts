@@ -24,13 +24,26 @@ android {
         // Google Play has required API 36 for new apps and updates since 31 Aug 2026.
         targetSdk = 36
         // Raise both for every upload, and add an entry to android/CHANGELOG.md.
-        versionCode = 4
-        versionName = "0.4.0"
+        versionCode = 5
+        versionName = "0.5.0"
 
         // The API the app talks to. A debug build can be pointed at staging from the
         // command line: ./gradlew installDebug -Pforge.api=https://api-staging.example
         val api = providers.gradleProperty("forge.api").orElse("https://api.soteriaforge.online").get()
         buildConfigField("String", "FORGE_API", "\"$api\"")
+
+        // Firebase Cloud Messaging, for notifications only. These four values come from
+        // the Firebase console (Project settings > Your apps > Android). They are not
+        // secrets (Google ships them inside every app), but they belong to the Play
+        // release, so they are passed in rather than committed:
+        //   ./gradlew bundleRelease -Pforge.fcm.appId=1:...:android:... -Pforge.fcm.projectId=...
+        //       -Pforge.fcm.apiKey=AIza... -Pforge.fcm.senderId=1234567890
+        // Or put them in ~/.gradle/gradle.properties. Without them the app simply has no
+        // push; everything else works. docs/android-push.md has the steps.
+        listOf("appId", "projectId", "apiKey", "senderId").forEach { name ->
+            val value = providers.gradleProperty("forge.fcm.$name").orElse("").get()
+            buildConfigField("String", "FCM_${name.replace(Regex("([A-Z])"), "_$1").uppercase()}", "\"$value\"")
+        }
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -147,6 +160,10 @@ dependencies {
     implementation(libs.coil.network.okhttp)
     implementation(libs.androidx.window)
     implementation(libs.play.code.scanner)
+    // Notifications through Firebase Cloud Messaging (delivery only: no Analytics,
+    // no Crashlytics). The BOM keeps the Firebase libraries in step.
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.messaging)
     // Class video (LiveKit). Only the live class screen touches it.
     implementation(libs.livekit.android)
 

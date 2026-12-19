@@ -1,9 +1,15 @@
 package com.soteriaforge.learner
 
+import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import androidx.core.net.toUri
+import android.os.Build
 import android.os.Bundle
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.platform.LocalContext
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -19,7 +25,9 @@ import com.soteriaforge.forgeauth.SignInFlow
 import com.soteriaforge.forgeauth.SignInState
 import com.soteriaforge.forgelearn.AppUpdateStatus
 import com.soteriaforge.forgelive.JoinLink
+import com.soteriaforge.learner.push.Push
 import com.soteriaforge.learner.ui.ForgeTheme
+import com.soteriaforge.learner.ui.Inbox
 import com.soteriaforge.learner.ui.LearnEnv
 import com.soteriaforge.learner.ui.LearnerShell
 import com.soteriaforge.learner.ui.LiveControls
@@ -47,11 +55,23 @@ class MainActivity : ComponentActivity() {
         handleLink(intent)
     }
 
-    /** `forgeimmersive://join?code=...`: a class QR code scanned with the phone's camera. */
+    /**
+     * Links into the app:
+     * - `forgeimmersive://join?code=...` opened from outside (a class QR code scanned with
+     *   the phone's camera), as the intent's data;
+     * - a tapped notification, whose `link` (join, training or messages) rides in the
+     *   intent's extras, whether Android showed it or the app did (push/Push.kt).
+     */
     private fun handleLink(intent: Intent?) {
-        val data = intent?.data ?: return
-        if (intent.action == Intent.ACTION_VIEW && data.scheme == JoinLink.SCHEME && data.host == "join") {
-            model.openJoinLink(data.toString())
+        intent ?: return
+        val data = intent.data
+        if (intent.action == Intent.ACTION_VIEW && data != null && data.scheme == JoinLink.SCHEME) {
+            model.openLink(data.toString())
+        }
+        intent.getStringExtra(Push.EXTRA_LINK)?.let { link ->
+            model.openLink(link)
+            // Handled: rotating the screen mustn't open it again.
+            intent.removeExtra(Push.EXTRA_LINK)
         }
     }
 
@@ -87,14 +107,20 @@ private fun ForgeAppContent(model: AppViewModel, openStore: () -> Unit) {
         model.checkForUpdate()
         // Back in signal after a shift offline: send what was finished meanwhile.
         model.syncOutbox()
+        if (model.signIn.state.value is SignInState.SignedIn) model.loadMessages()
     }
+    val messages by model.messages.collectAsStateWithLifecycle()
+    val unread by model.unread.collectAsStateWithLifecycle()
+    val route by model.route.collectAsStateWithLifecycle()
 
     ForgeTheme(brand = theme) {
         val signedIn = state as? SignInState.SignedIn
         when {
             update == AppUpdateStatus.Required -> UpdateRequiredScreen(openStore)
             starting -> StartingScreen()
-            signedIn != null -> CompositionLocalProvider(
+            signedIn != null -> {
+                AskForNotifications()
+                CompositionLocalProvider(
                 LocalLearn provides LearnEnv(
                     learn = model.learn,
                     library = stores?.library,
@@ -122,7 +148,16 @@ private fun ForgeAppContent(model: AppViewModel, openStore: () -> Unit) {
                         onLeave = { model.leaveClass() },
                         onClearError = { model.clearJoinError() },
                     ),
+                    inbox = Inbox(
+                        messages = messages,
+                        unread = unread,
+                        onLoad = { model.loadMessages() },
+                        onRead = { model.markRead(it) },
+                    ),
+                    route = route,
+                    onRouteHandled = { model.routeHandled() },
                 )
+            }
             }
             else -> SignInRoot(state, deviceTenant, busy, error, model.signIn.lastTenant, actionsFor(model))
         }
@@ -147,5 +182,24 @@ private fun actionsFor(model: AppViewModel): SignInActions {
         override fun passkey(prompt: suspend (PasskeyRequest) -> String?) { model.signInWithPasskey(prompt) }
         override fun startOver() = flow.startOver()
         override fun clearError() = flow.clearError()
+    }
+}
+
+/**
+ * Android 13 and later ask before an app may post notifications. We ask once, the first
+ * time someone is signed in on this phone, rather than at first launch: by then the
+ * learner knows what the app is, and the answer means something. If they say no, Android
+ * won't let us ask again and the learner can turn it on in Settings.
+ */
+@Composable
+private fun AskForNotifications() {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || !Push.configured) return
+    val context = LocalContext.current
+    val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
+    LaunchedEffect(Unit) {
+        if (!Push.askedForPermission(context)) {
+            Push.markAskedForPermission(context)
+            ask.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
     }
 }

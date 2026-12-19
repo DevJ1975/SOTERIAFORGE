@@ -3,6 +3,11 @@
 `queue()` writes outbox rows inside the caller's transaction and, once it commits,
 sends them from a background thread. `manage.py send_push` (a cron) picks up anything
 that thread didn't finish.
+
+A message goes to every device the member has: iPhones and iPads through Apple (APNs),
+Android phones and tablets through Google (FCM). Each service is switched on by its own
+key; a device whose service has no key is left out, and a message with nowhere left to
+go is marked skipped.
 """
 
 import logging
@@ -15,7 +20,7 @@ from django.utils import timezone
 
 from apps.tenants.rls import bypass
 
-from . import apns
+from . import apns, fcm
 from .models import PushDevice, PushMessage
 
 logger = logging.getLogger(__name__)
@@ -71,12 +76,13 @@ def _send_in_thread() -> None:
 def send_due(limit: int = 200) -> dict:
     """Send up to `limit` due messages. Safe to run from several places at once."""
     counts = {"sent": 0, "skipped": 0, "failed": 0}
-    if not apns.enabled():
+    if not apns.enabled() and not fcm.enabled():
         with bypass():
             counts["skipped"] = PushMessage.objects.filter(
                 sent_at__isnull=True, skipped=False
-            ).update(skipped=True, last_error="APNs is not configured")
+            ).update(skipped=True, last_error="Push is not configured")
         return counts
+    # One HTTP/2 client serves both: Apple needs HTTP/2, and Google is happy with it.
     with bypass(), apns.client() as http:
         for _ in range(limit):
             with transaction.atomic():
@@ -94,24 +100,47 @@ def send_due(limit: int = 200) -> dict:
     return counts
 
 
+def _platforms() -> set[str]:
+    """The push services that have a key on this server."""
+    on = set()
+    if apns.enabled():
+        on.add(PushDevice.Platform.IOS)
+    if fcm.enabled():
+        on.add(PushDevice.Platform.ANDROID)
+    return on
+
+
+def _send_one(http, device: PushDevice, message: PushMessage) -> apns.Result:
+    if device.platform == PushDevice.Platform.ANDROID:
+        return fcm.send(
+            http,
+            token=device.token,
+            body=fcm.payload(device.token, message.title, message.body, message.link),
+        )
+    return apns.send(
+        http,
+        token=device.token,
+        environment=device.environment,
+        topic=device.bundle_id,
+        body=apns.payload(message.title, message.body, message.link),
+    )
+
+
 def _deliver(http, message: PushMessage) -> str:
-    devices = list(PushDevice.objects.filter(member_id=message.member_id, disabled_at__isnull=True))
+    devices = list(
+        PushDevice.objects.filter(
+            member_id=message.member_id, disabled_at__isnull=True, platform__in=_platforms()
+        )
+    )
     if not devices:
         message.skipped = True
         message.last_error = "No devices"
         message.save(update_fields=["skipped", "last_error"])
         return "skipped"
-    body = apns.payload(message.title, message.body, message.link)
     delivered = retry = False
     reason = ""
     for device in devices:
-        result = apns.send(
-            http,
-            token=device.token,
-            environment=device.environment,
-            topic=device.bundle_id,
-            body=body,
-        )
+        result = _send_one(http, device, message)
         if result.ok:
             delivered = True
         elif result.gone:

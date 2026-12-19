@@ -8,12 +8,18 @@ import com.soteriaforge.forgeapi.branding
 import com.soteriaforge.forgeauth.PasskeyRequest
 import com.soteriaforge.forgeauth.SignInState
 import com.soteriaforge.forgebrand.ForgeTheme
+import com.soteriaforge.forgelearn.Announcement
+import com.soteriaforge.forgelearn.AppLink
 import com.soteriaforge.forgelearn.AppUpdateStatus
 import com.soteriaforge.forgelearn.AssetStore
 import com.soteriaforge.forgelearn.OfflineLibrary
 import com.soteriaforge.forgelearn.MyEnrollment
+import com.soteriaforge.forgelearn.ReadMessages
 import com.soteriaforge.forgelearn.ScoreCard
+import com.soteriaforge.forgelearn.announcements
 import com.soteriaforge.forgelearn.status
+import com.soteriaforge.forgelearn.unregisterPush
+import com.soteriaforge.learner.push.Push
 import com.soteriaforge.forgelive.JoinLink
 import com.soteriaforge.forgelive.LiveSession
 import com.soteriaforge.learner.ui.JoinUi
@@ -23,6 +29,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import androidx.core.content.edit
 
 /** Home's data: what the learner is enrolled in and their score card. */
 data class HomeData(
@@ -80,15 +87,64 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                     val tenant = state.me.tenant?.id ?: "default"
                     _stores.value = OfflineStores(forge.library(tenant, state.me.member.uid), forge.assets(tenant))
                     loadBranding(state.me.tenant?.id)
+                    readMessages = ReadMessages(state.me.member.uid, PrefsStorage(app))
                     refreshHome()
                     syncOutbox()
+                    loadMessages()
+                    forge.registerPush()
                 } else {
                     _stores.value = null
                     _theme.value = signIn.deviceTenant.value?.let { brandingFor(it.id) } ?: ForgeTheme.Forge
                     _home.value = HomeData()
+                    _messages.value = emptyList()
+                    _unread.value = 0
+                    readMessages = null
                 }
             }
         }
+    }
+
+    // ---- messages and links from notifications -------------------------------------
+
+    private val _messages = MutableStateFlow<List<Announcement>>(emptyList())
+    val messages: StateFlow<List<Announcement>> = _messages.asStateFlow()
+
+    private val _unread = MutableStateFlow(0)
+    val unread: StateFlow<Int> = _unread.asStateFlow()
+
+    private var readMessages: ReadMessages? = null
+
+    /** Reloads Messages; on start, on sign-in, on return to the app and when Messages opens. */
+    fun loadMessages() = viewModelScope.launch {
+        val inbox = try { forge.learn.announcements() } catch (e: ApiException) { return@launch }
+        _messages.value = inbox
+        _unread.value = readMessages?.unread(inbox) ?: 0
+    }
+
+    fun markRead(ids: Collection<String>) {
+        val reads = readMessages ?: return
+        reads.markRead(ids, _messages.value)
+        _unread.value = reads.unread(_messages.value)
+    }
+
+    /** Where a tapped notification (or a link) wants the app to go, until the shell goes there. */
+    private val _route = MutableStateFlow<AppLink?>(null)
+    val route: StateFlow<AppLink?> = _route.asStateFlow()
+
+    /** A `forgeimmersive://` link from a notification or from outside the app. */
+    fun openLink(link: String) {
+        when (val target = AppLink.parse(link)) {
+            is AppLink.Join -> openJoinLink(target.url)
+            null -> Unit
+            else -> {
+                if (target is AppLink.Messages) loadMessages()
+                _route.value = target
+            }
+        }
+    }
+
+    fun routeHandled() {
+        _route.value = null
     }
 
     // ---- live classes -------------------------------------------------------------
@@ -221,6 +277,15 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         // cache; they belong to this person, so they go too.
         Sharing.clear(getApplication())
         leaveClass()
+        // This person's notifications stop coming to this phone once they've signed out.
+        // Done while their session still works.
+        Push.savedToken(getApplication())?.let { token ->
+            try {
+                forge.learn.unregisterPush(token)
+            } catch (e: ApiException) {
+                // Offline: the server moves the token to whoever signs in next anyway.
+            }
+        }
         signIn.signOut()
     }
 
@@ -235,4 +300,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     } catch (e: ApiException) {
         ForgeTheme.Forge
     }
+}
+
+/** Read-message ids in SharedPreferences (not secret: which announcements were opened). */
+private class PrefsStorage(app: Application) : ReadMessages.Storage {
+    private val prefs = app.getSharedPreferences("forge-messages", Application.MODE_PRIVATE)
+    override fun get(key: String): String? = prefs.getString(key, null)
+    override fun set(key: String, value: String) = prefs.edit { putString(key, value) }
 }

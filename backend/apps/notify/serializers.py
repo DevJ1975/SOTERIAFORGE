@@ -1,16 +1,37 @@
+import re
+
 from rest_framework import serializers
 
 from .models import PushDevice
 
 
 class PushDeviceSerializer(serializers.Serializer):
-    token = serializers.RegexField(
-        r"^[0-9a-fA-F]{32,200}$", help_text="The APNs device token, hex."
+    token = serializers.CharField(
+        max_length=500,
+        help_text="The APNs device token (hex) or the FCM registration token (Android).",
+    )
+    platform = serializers.ChoiceField(
+        choices=PushDevice.Platform.choices, default=PushDevice.Platform.IOS
     )
     environment = serializers.ChoiceField(
         choices=PushDevice.Environment.choices, default=PushDevice.Environment.PRODUCTION
     )
-    bundleId = serializers.RegexField(r"^[A-Za-z0-9.\-]{3,120}$")
+    bundleId = serializers.RegexField(r"^[A-Za-z0-9._\-]{3,120}$")
+
+    # APNs tokens are hex. FCM tokens are letters, digits and - _ : (about 160 long);
+    # their case matters, so only Apple's are lower-cased.
+    _apple = re.compile(r"^[0-9a-fA-F]{32,200}$")
+    _google = re.compile(r"^[A-Za-z0-9_:\-]{100,500}$")
+
+    def validate(self, data):
+        token = data["token"]
+        if data["platform"] == PushDevice.Platform.IOS:
+            if not self._apple.match(token):
+                raise serializers.ValidationError({"token": "Not an APNs device token."})
+            data["token"] = token.lower()
+        elif not self._google.match(token):
+            raise serializers.ValidationError({"token": "Not an FCM registration token."})
+        return data
 
 
 class AnnouncementSerializer(serializers.Serializer):

@@ -4,6 +4,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -60,6 +61,8 @@ fun HomeScreen(
     onOpenStore: () -> Unit,
     onOpenCourse: (String) -> Unit,
     onJoinClass: (() -> Unit)? = null,
+    unread: Int = 0,
+    onOpenMessages: (() -> Unit)? = null,
 ) {
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val wide = maxWidth >= 840.dp
@@ -72,7 +75,10 @@ fun HomeScreen(
                 .widthIn(max = 1100.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
-            Greeting(me)
+            Row(verticalAlignment = Alignment.Top) {
+                Box(Modifier.weight(1f)) { Greeting(me) }
+                onOpenMessages?.let { MessagesBell(unread, it) }
+            }
             if (home.offline) {
                 Text(stringResource(R.string.offline_banner), color = MaterialTheme.colorScheme.onSurfaceVariant)
             }

@@ -13,6 +13,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import androidx.test.core.app.ApplicationProvider
 import com.soteriaforge.forgeapi.ApiClient
 import com.soteriaforge.forgeapi.EmailVerifyAnswer
 import com.soteriaforge.forgeapi.Me
@@ -26,7 +27,9 @@ import com.soteriaforge.forgelearn.MyEnrollment
 import com.soteriaforge.forgelearn.ScoreCard
 import com.soteriaforge.learner.ui.ForgeTheme
 import com.soteriaforge.learner.ui.LearnEnv
+import com.soteriaforge.learner.ui.IntroGate
 import com.soteriaforge.learner.ui.LearnerShell
+import com.soteriaforge.learner.ui.TourSeen
 import com.soteriaforge.learner.ui.LocalLearn
 import com.soteriaforge.learner.ui.SignInActions
 import com.soteriaforge.learner.ui.SignInRoot
@@ -152,6 +155,10 @@ class ScreensTest {
     }
 
     private fun shell(home: HomeData, update: AppUpdateStatus = AppUpdateStatus.Current) {
+        // These check Home and the sections, so skip the launch intro and the first-run
+        // tour (SupportScreensTest covers the tour).
+        IntroGate.played = true
+        TourSeen.set(ApplicationProvider.getApplicationContext(), me.member.uid)
         compose.setContent {
             ForgeTheme(dark = false) {
                 // No server: the API points at a dead address, so screens behave as offline.
