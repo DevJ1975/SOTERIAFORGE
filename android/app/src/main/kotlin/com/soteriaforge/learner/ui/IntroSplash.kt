@@ -1,5 +1,7 @@
 package com.soteriaforge.learner.ui
 
+import android.app.ActivityManager
+import android.content.Context
 import android.provider.Settings
 import androidx.annotation.OptIn
 import androidx.compose.foundation.Image
@@ -43,7 +45,8 @@ import kotlinx.coroutines.delay
 // - a tap or Skip ends it; the video ends it on its own;
 // - its sound is "movie" audio that doesn't take over: music the learner was playing
 //   keeps going, and the phone's media volume governs it;
-// - with "Remove animations" on, the finished logo shows still for 1.5 seconds instead.
+// - with "Remove animations" on, or on a low-memory phone, the finished logo shows still
+//   for 1.5 seconds instead.
 // The video file is the web's copy (libs/ui/src/assets/forge/intro/), in res/raw.
 
 /** Charcoal, the launch screen's colour, so the hand-over from Android's splash is seamless. */
@@ -57,8 +60,12 @@ object IntroGate {
 @Composable
 fun IntroSplash(onDone: () -> Unit) {
     val context = LocalContext.current
+    // A still logo when the learner turned animations off, and on low-memory phones
+    // (Android Go), where starting a video decoder at launch costs more than it's worth.
     val still = remember {
-        Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
+        val noAnimations = Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
+        val lowMemory = (context.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager)?.isLowRamDevice == true
+        noAnimations || lowMemory
     }
     val finish = {
         IntroGate.played = true
@@ -68,7 +75,12 @@ fun IntroSplash(onDone: () -> Unit) {
         Modifier
             .fillMaxSize()
             .background(Charcoal)
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = finish),
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                onClickLabel = stringResource(R.string.intro_skip),
+                onClick = finish,
+            ),
         contentAlignment = Alignment.Center,
     ) {
         if (still || LocalInspectionMode.current) {

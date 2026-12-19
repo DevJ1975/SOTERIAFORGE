@@ -60,6 +60,7 @@ import com.soteriaforge.forgelive.VideoTile
 import com.soteriaforge.forgelive.VideoTiles
 import com.soteriaforge.learner.R
 import io.livekit.android.LiveKit
+import io.livekit.android.RoomOptions
 import io.livekit.android.events.RoomEvent
 import io.livekit.android.renderer.TextureViewRenderer
 import io.livekit.android.room.Room
@@ -171,7 +172,10 @@ class ClassVideo(
             _ui.update { it.copy(phase = VideoUi.Phase.Failed, error = context.getString(R.string.video_failed)) }
             return
         }
-        val joined = LiveKit.create(context.applicationContext)
+        // adaptiveStream: each tile gets video only as sharp as it is drawn, and none while
+        // it's off screen. dynacast: our own camera stops sending sizes nobody watches.
+        // Together they keep a class usable on a budget phone and on mobile data.
+        val joined = LiveKit.create(context.applicationContext, RoomOptions(adaptiveStream = true, dynacast = true))
         room = joined
         // Collect before connecting so no early event is missed.
         scope.launch {

@@ -3,6 +3,30 @@
 Each Play upload raises `versionCode` and `versionName` in `app/build.gradle.kts`
 and gets an entry here. The repository-wide log is the root `CHANGELOG.md`.
 
+## 0.6.0 (versionCode 6), unreleased
+
+Not on Google Play yet.
+
+Phase 6: big screens, keyboards, company tablets and budget phones.
+
+- Chromebook and Samsung DeX: the app opens in a 1024 x 720 window and can be resized
+  down to 360 x 480 without losing the lesson.
+- Keyboards and presenter clickers: right arrow, Page Down and Space go to the next
+  slide; left arrow and Page Up go back. Focus is only taken when a keyboard is
+  attached, so TalkBack on a phone still starts on the slide.
+- Kiosk mode for shared tablets: a device manager sets `forgeKiosk` and allows the app
+  in lock task mode, and Forge stays on screen. See `docs/android-emm.md`.
+- Training and messages links (`forgeimmersive://training?course=..`,
+  `forgeimmersive://messages`) now open the app from outside, not just from a
+  notification.
+- Budget phones: class video asks only for the size each tile is drawn at and nothing
+  for tiles off screen, and our camera stops sending sizes nobody watches. Low-memory
+  phones (Android Go) show a still logo instead of the intro video.
+- TalkBack: "I can't keep going" in Report a problem is one checkbox, not two stops;
+  message cards say "expanded" or "collapsed"; the intro says tapping skips it.
+- Device checklist for releases: `docs/android-app.md`.
+- 4 new tests: keys, kiosk rule, a desktop-size window and the Spanish Help page.
+
 ## 0.5.0 (versionCode 5), unreleased
 
 Not on Google Play yet.

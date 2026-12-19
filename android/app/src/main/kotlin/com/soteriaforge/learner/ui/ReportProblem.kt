@@ -1,7 +1,6 @@
 package com.soteriaforge.learner.ui
 
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -14,6 +13,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -177,8 +177,9 @@ internal fun ReportProblemChoices(
             }
         }
         OutlinedTextField(note, { onNote(it.take(500)) }, label = { Text(stringResource(R.string.problem_note)) }, modifier = Modifier.fillMaxWidth())
-        Row(Modifier.clickable { onBlocking(!blocking) }, verticalAlignment = Alignment.CenterVertically) {
-            Checkbox(checked = blocking, onCheckedChange = onBlocking)
+        // One toggle for the row, so TalkBack reads "I can't keep going, checkbox" once.
+        Row(Modifier.toggleable(value = blocking, role = Role.Checkbox, onValueChange = onBlocking), verticalAlignment = Alignment.CenterVertically) {
+            Checkbox(checked = blocking, onCheckedChange = null)
             Text(stringResource(R.string.problem_blocking))
         }
         ErrorText(error)

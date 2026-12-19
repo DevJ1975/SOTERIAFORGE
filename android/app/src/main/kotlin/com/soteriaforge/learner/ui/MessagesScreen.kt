@@ -39,6 +39,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import com.soteriaforge.forgebrand.BrandToken
@@ -107,7 +108,9 @@ fun MessagesScreen(inbox: Inbox, openId: String?, onBack: () -> Unit) {
 @Composable
 private fun MessageCard(message: Announcement, expanded: Boolean, onToggle: () -> Unit) {
     val context = LocalContext.current
-    ForgeCard(Modifier.widthIn(max = 720.dp).clickable(onClick = onToggle)) {
+    // TalkBack says "expanded" or "collapsed", as for any other fold-out.
+    val state = stringResource(if (expanded) R.string.expanded else R.string.collapsed)
+    ForgeCard(Modifier.widthIn(max = 720.dp).clickable(onClick = onToggle).semantics { stateDescription = state }) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (message.fromForge) {
                 Surface(shape = CircleShape, color = brandColor(BrandToken.Ember)) {

@@ -93,6 +93,9 @@ settings, the same keys as the iPhone app:
 - `forgeTenantNumber`: the organization's 6-digit Tenant ID. The tablet becomes that
   organization's shared tablet (username + PIN) with nobody typing anything.
 - `forgeAPI`: a private deployment's API address (https only).
+- `forgeKiosk` (Android only): keep Forge on screen (lock task mode). The device
+  manager must also allow the app in its kiosk settings; see `Kiosk.kt` and
+  [docs/android-emm.md](../docs/android-emm.md).
 
 ## Lessons and offline (how it works)
 

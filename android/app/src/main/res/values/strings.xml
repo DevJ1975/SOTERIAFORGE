@@ -5,6 +5,8 @@
     <string name="restriction_tenant_body">The organization\'s 6-digit Tenant ID. Set it to make this a shared tablet where people sign in with a username and PIN.</string>
     <string name="restriction_api_title">Forge API address</string>
     <string name="restriction_api_body">Only for a private Forge deployment: its API address, starting with https://.</string>
+    <string name="restriction_kiosk_title">Keep Forge on screen (kiosk)</string>
+    <string name="restriction_kiosk_body">Pins Forge on a shared tablet so people can\'t leave it. Also allow this app in the device manager\'s kiosk (lock task) settings.</string>
     <string name="sign_in">Sign in</string>
     <string name="sign_in_email_sub">Use your work email. We\'ll send you a code.</string>
     <string name="sign_in_password_sub">Use the email and password you set on Forge.</string>
@@ -467,4 +469,6 @@
     <string name="tour_next">Next</string>
     <string name="tour_skip">Skip</string>
     <string name="tour_done">Let\'s go</string>
+    <string name="expanded">Expanded</string>
+    <string name="collapsed">Collapsed</string>
 </resources>

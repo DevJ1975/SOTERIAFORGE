@@ -47,4 +47,11 @@ class ManagedConfig(context: Context) {
 
     /** A private deployment's API address (https only). Null means the normal Forge API. */
     val apiUrl: String? = bundle?.getString("forgeAPI")?.trim()?.takeIf { it.startsWith("https://") }
+
+    /**
+     * Pin the app on screen (Android's lock task mode), for a shared tablet on a stand.
+     * Android only allows it once the device manager has also put the app on its lock task
+     * list; see [Kiosk].
+     */
+    val kiosk: Boolean = bundle?.getBoolean("forgeKiosk", false) ?: false
 }

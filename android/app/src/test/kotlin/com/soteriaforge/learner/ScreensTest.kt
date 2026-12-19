@@ -9,6 +9,7 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -201,5 +202,24 @@ class ScreensTest {
         compose.onNodeWithText("Profile picture").assertExists()
         // Further down the scrolling Account page, under the picture picker.
         compose.onNodeWithText("Forge Immersive 0.2.0").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    @Config(qualifiers = "w1280dp-h720dp")
+    fun `a DeX or Chromebook window gets the side rail, Messages and Help`() {
+        shell(HomeData(emptyList(), null, loaded = true))
+        // The bell sits by the greeting; Help is on Account.
+        compose.onNodeWithContentDescription("Messages").assertIsDisplayed()
+        compose.onNodeWithText("Account").performClick()
+        compose.onNodeWithText("Help and support").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    @Config(qualifiers = "es-w411dp-h891dp")
+    fun `the Spanish phone shows Help in Spanish`() {
+        shell(HomeData(emptyList(), null, loaded = true))
+        compose.onNodeWithContentDescription("Mensajes").assertIsDisplayed()
+        compose.onNodeWithText("Cuenta").performClick()
+        compose.onNodeWithText("Ayuda y soporte").performScrollTo().assertIsDisplayed()
     }
 }

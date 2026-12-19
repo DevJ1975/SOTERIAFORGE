@@ -4,6 +4,8 @@
     <string name="restriction_tenant_body">El ID de 6 dígitos de la organización. Configúralo para que esta sea una tableta compartida donde se inicia sesión con usuario y PIN.</string>
     <string name="restriction_api_title">Dirección de la API de Forge</string>
     <string name="restriction_api_body">Solo para una instalación privada de Forge: la dirección de su API, que empieza con https://.</string>
+    <string name="restriction_kiosk_title">Mantener Forge en pantalla (quiosco)</string>
+    <string name="restriction_kiosk_body">Fija Forge en una tableta compartida para que no se pueda salir. También permite esta app en la configuración de quiosco (lock task) del administrador de dispositivos.</string>
     <string name="sign_in">Iniciar sesión</string>
     <string name="sign_in_email_sub">Usa tu correo del trabajo. Te enviaremos un código.</string>
     <string name="sign_in_password_sub">Usa el correo y la contraseña que configuraste en Forge.</string>
@@ -464,4 +466,6 @@
     <string name="tour_next">Siguiente</string>
     <string name="tour_skip">Saltar</string>
     <string name="tour_done">Vamos</string>
+    <string name="expanded">Expandido</string>
+    <string name="collapsed">Contraído</string>
 </resources>
