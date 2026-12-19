@@ -37,8 +37,8 @@ class PushDeviceView(APIView):
         body = PushDeviceSerializer(data=request.data)
         body.is_valid(raise_exception=True)
         data = body.validated_data
-        token = data["token"].lower()
-        # One install, one member: a shared iPad moves to whoever signed in last,
+        token = data["token"]
+        # One install, one member: a shared iPad or tablet moves to whoever signed in last,
         # even from another tenant, so the token is looked up across tenants.
         with bypass():
             PushDevice.objects.update_or_create(
@@ -46,6 +46,7 @@ class PushDeviceView(APIView):
                 defaults={
                     "tenant": request.tenant,
                     "member": request.user,
+                    "platform": data["platform"],
                     "environment": data["environment"],
                     "bundle_id": data["bundleId"],
                     "disabled_at": None,
@@ -55,8 +56,9 @@ class PushDeviceView(APIView):
 
     @extend_schema(request=PushDeviceSerializer, responses={204: None})
     def delete(self, request):
-        token = str(request.data.get("token", "")).lower()
-        PushDevice.objects.filter(member=request.user, token=token).update(
+        # Apple tokens were stored lower-cased; Android ones exactly as sent.
+        token = str(request.data.get("token", ""))
+        PushDevice.objects.filter(member=request.user, token__in={token, token.lower()}).update(
             disabled_at=timezone.now()
         )
         return Response(status=status.HTTP_204_NO_CONTENT)

@@ -24,19 +24,51 @@ android {
         // Google Play has required API 36 for new apps and updates since 31 Aug 2026.
         targetSdk = 36
         // Raise both for every upload, and add an entry to android/CHANGELOG.md.
-        versionCode = 3
-        versionName = "0.3.0"
+        versionCode = 6
+        versionName = "0.6.0"
 
         // The API the app talks to. A debug build can be pointed at staging from the
         // command line: ./gradlew installDebug -Pforge.api=https://api-staging.example
         val api = providers.gradleProperty("forge.api").orElse("https://api.soteriaforge.online").get()
         buildConfigField("String", "FORGE_API", "\"$api\"")
 
+        // Firebase Cloud Messaging, for notifications only. These four values come from
+        // the Firebase console (Project settings > Your apps > Android). They are not
+        // secrets (Google ships them inside every app), but they belong to the Play
+        // release, so they are passed in rather than committed:
+        //   ./gradlew bundleRelease -Pforge.fcm.appId=1:...:android:... -Pforge.fcm.projectId=...
+        //       -Pforge.fcm.apiKey=AIza... -Pforge.fcm.senderId=1234567890
+        // Or put them in ~/.gradle/gradle.properties. Without them the app simply has no
+        // push; everything else works. docs/android-push.md has the steps.
+        listOf("appId", "projectId", "apiKey", "senderId").forEach { name ->
+            val value = providers.gradleProperty("forge.fcm.$name").orElse("").get()
+            buildConfigField("String", "FCM_${name.replace(Regex("([A-Z])"), "_$1").uppercase()}", "\"$value\"")
+        }
+
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    // The upload key. Google Play re-signs the app with its own app-signing key (Play App
+    // Signing), so this key only proves an upload came from us, and Google can reset it
+    // if it's lost. It never goes in git: the four values come from
+    // ~/.gradle/gradle.properties (or -P on the command line), and the .jks file sits
+    // outside the repository. Without them `bundleRelease` still builds, unsigned, which
+    // is what CI does. Making the key: docs/play-store.md, "Upload key".
+    val upload = providers.gradleProperty("forge.upload.storeFile").orNull
+    signingConfigs {
+        if (upload != null) {
+            create("upload") {
+                storeFile = file(upload)
+                storePassword = providers.gradleProperty("forge.upload.storePassword").get()
+                keyAlias = providers.gradleProperty("forge.upload.keyAlias").orElse("upload").get()
+                keyPassword = providers.gradleProperty("forge.upload.keyPassword").get()
+            }
+        }
     }
 
     buildTypes {
         release {
+            if (upload != null) signingConfig = signingConfigs.getByName("upload")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
@@ -108,6 +140,19 @@ val buildRustAndroid = tasks.register<Exec>("buildRustAndroid") {
 }
 tasks.named("preBuild") { dependsOn(buildRustAndroid) }
 
+// ---------------------------------------------------------------- scene kits
+
+// The scene kits a live class is drawn on (the forklift bay, the 360 loading dock). The
+// app reads the Rust test fixtures themselves, so the server, the Rust tests, the iPad
+// and Android can never disagree about where an anchor is.
+val kitsDir = layout.buildDirectory.dir("generated/kits")
+val copyKits = tasks.register<Sync>("copyKits") {
+    from(rootDir.resolve("../rust/forge-deck/tests/fixtures/immersive")) { include("*.kit.json") }
+    into(kitsDir.map { it.dir("kits") })
+}
+android.sourceSets.getByName("main").assets.directories.add(kitsDir.get().asFile.absolutePath)
+tasks.named("preBuild") { dependsOn(copyKits) }
+
 dependencies {
     // The core's JNA is the desktop jar; on Android we need JNA's .aar instead.
     implementation(project(":forgekit:core")) { exclude(group = "net.java.dev.jna") }
@@ -116,6 +161,7 @@ dependencies {
     implementation(project(":forgekit:auth"))
     implementation(project(":forgekit:brand"))
     implementation(project(":forgekit:learn"))
+    implementation(project(":forgekit:live")) { exclude(group = "net.java.dev.jna") }
 
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.androidx.core.ktx)
@@ -131,6 +177,14 @@ dependencies {
     implementation(libs.androidx.webkit)
     implementation(libs.coil.compose)
     implementation(libs.coil.network.okhttp)
+    implementation(libs.androidx.window)
+    implementation(libs.play.code.scanner)
+    // Notifications through Firebase Cloud Messaging (delivery only: no Analytics,
+    // no Crashlytics). The BOM keeps the Firebase libraries in step.
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.messaging)
+    // Class video (LiveKit). Only the live class screen touches it.
+    implementation(libs.livekit.android)
 
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)

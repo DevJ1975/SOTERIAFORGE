@@ -5,3 +5,6 @@ build/
 *.iml
 .kotlin/
 captures/
+# Signing keys never go in git (see docs/play-store.md).
+*.jks
+*.keystore

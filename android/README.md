@@ -17,6 +17,7 @@ called through generated Kotlin bindings, so a lesson behaves the same everywher
 | `forgekit/api`   | HTTP client for the Forge API: tenant header, tokens, one refresh on 401, friendly errors                | No                     |
 | `forgekit/auth`  | Every sign-in path (password, authenticator code, email code, tablet PIN) and the encrypted token store  | No                     |
 | `forgekit/learn` | Courses, lessons, quizzes, card games, SCORM/cmi5, offline outbox, progress, arcade, pictures, versions  | No                     |
+| `forgekit/live`  | Live classes: join, the class state and event stream, answers, Hazard Board, crew games, video rules     | No                     |
 | `forgekit/brand` | Brand colors and sizes, the same tokens as `libs/ui/.../tokens.css` (a test checks they match)           | No                     |
 | `app`            | The Android app: Compose screens, Keystore key, manifest                                                 | Yes                    |
 
@@ -77,6 +78,10 @@ redeploy. None are secret; until they are set the app still works, minus passkey
 | `FORGE_ANDROID_MINIMUM_VERSION` | Only when old apps must stop (an API change they can't handle): they show "Please update Forge" and nothing else.                                                                                                                                                                                             |
 | `FORGE_ANDROID_UPDATE_NOTE`     | Optional one line under the update card.                                                                                                                                                                                                                                                                      |
 
+Notifications also need `FCM_SERVICE_ACCOUNT` (a secret) on the server and four
+Firebase values when building the app; both are in
+[docs/android-push.md](../docs/android-push.md).
+
 Google reads `assetlinks.json` from the passkey domain itself (`soteriaforge.online`),
 with no redirect, just like Apple's file.
 
@@ -88,6 +93,9 @@ settings, the same keys as the iPhone app:
 - `forgeTenantNumber`: the organization's 6-digit Tenant ID. The tablet becomes that
   organization's shared tablet (username + PIN) with nobody typing anything.
 - `forgeAPI`: a private deployment's API address (https only).
+- `forgeKiosk` (Android only): keep Forge on screen (lock task mode). The device
+  manager must also allow the app in its kiosk settings; see `Kiosk.kt` and
+  [docs/android-emm.md](../docs/android-emm.md).
 
 ## Lessons and offline (how it works)
 
@@ -149,6 +157,62 @@ web's `sf-course-changelog` component: newest notes for most learners, every rel
 since theirs for someone who finished an older version, and nothing for courses built
 in the admin app. See `docs/course-versioning.md` for how versions are set.
 
+## Live classes (how it works)
+
+A class is run from the trainer's Mac or the web; the phone follows it.
+
+| Piece                    | File                                                           | Server endpoints (under `engage/`)                                                     |
+| ------------------------ | -------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Join by code, QR or link | `ui/LiveClassScreen.kt`, `AppViewModel.joinClass`              | `join`                                                                                 |
+| Following the class      | `forgekit/live/.../LiveSession.kt`                             | `sessions/<id>/state`, `/lesson`, `/events-ticket` then the event stream, `/heartbeat` |
+| Answers                  | `ui/LiveAnswers.kt`                                            | `sessions/<id>/answers`, `/board/answer`, `/game/move`, `/hand`                        |
+| Stage drawing            | `ui/StageView.kt` (kits from `rust/forge-deck/tests/fixtures`) | none: the Rust core plans each beat from the lesson                                    |
+| Folding phones           | `ui/AdaptiveStage.kt`                                          | none                                                                                   |
+| Class video              | `ui/ClassVideo.kt`, `forgekit/live/.../ClassVideo.kt`          | `classrooms/<id>/join` (LiveKit token), `sessions/<id>/zoom` for Zoom classes          |
+| Check this device        | `ui/DeviceCheckScreen.kt`                                      | `connection-check`                                                                     |
+
+**Staying in step.** `LiveSession` keeps one `Snapshot` of the class. Every update
+carries the session `version` and the pointer `seq`; anything older than what the phone
+already has is dropped, so a slow poll can never move a learner backwards. While the
+event stream is down the phone polls every 2 seconds, and the header says
+"Reconnecting".
+
+**Join links.** The QR code on the big screen holds `forgeimmersive://join?code=ABC123`
+(and the company's tenant). `MainActivity` takes the
+link, the app checks it is for the company the learner is signed in to, then joins.
+
+**Video.** The phone joins the class video as soon as the class is known, with the
+microphone and camera off, so the learner hears the trainer without a tap. The trainer
+decides who may talk or show their camera (`me.sources` in the session state, and the
+same grants on the video server); the buttons follow that. Who is a trainer comes from
+the `role` the server puts in each person's video token metadata, as on the web.
+LiveKit's SDK needs `com.github.davidliu:audioswitch` from JitPack; `settings.gradle.kts`
+only lets that one group come from there.
+
+**Trying it.** Start a class on the web (`/engage`) or the Mac presenter, then join from
+the emulator with the code. For video, the server needs the LiveKit settings in
+`docs/forge-live-classroom.md`.
+
+## Notifications, messages and help (how it works)
+
+- `push/Push.kt` makes the "Training and messages" channel and gets the Firebase token;
+  `ForgeApp` sends it to the server after sign-in (`forgekit/learn` `registerPush`) and
+  `AppViewModel.signOut` deletes it first. Without the `forge.fcm.*` build values the
+  app never starts Firebase, so CI and most developer builds run without it.
+- A notification's `link` (`forgeimmersive://messages?id=..`, `..training?course=..`,
+  `..join?code=..`) goes through `MainActivity.handleLink` to `AppViewModel.openLink`.
+  Join links go to the join screen; the others become a `route` that `LearnerShell`
+  opens and then clears.
+- Messages come from `GET announcements`. `ReadMessages` keeps the opened ids per person
+  in SharedPreferences; the unread count is the bell's badge.
+- Help and support (`ui/SupportScreens.kt`) uses the same support API as the web. The
+  delete-account button opens a ticket; support does the deletion, because a company may
+  have to keep training records.
+- `ReportProblemButton` sits in the lesson and package player top bars and fills in a
+  `ProblemContext` (course, lesson, slide) so the learner only picks a picture.
+- `IntroSplash` plays `res/raw/trainovations_intro.mp4` (the web's copy) once per launch;
+  `AppTour` shows once per person per phone (`TourSeen`), and again from Help.
+
 ## Tests
 
 Every pull request runs `.github/workflows/android.yml`: the ForgeKit tests against
@@ -158,5 +222,8 @@ phone and open-Fold sizes, English and Spanish) and Android lint. Both jobs must
 ## Releasing
 
 Raise `versionCode` and `versionName` in `app/build.gradle.kts` and add an entry to
-[CHANGELOG.md](CHANGELOG.md). Play Console uploads need the organization developer
-account and the upload key; the release checklist is in the plan doc.
+[CHANGELOG.md](CHANGELOG.md), run the device checks in
+[docs/android-app.md](../docs/android-app.md), then `./gradlew :app:bundleRelease` with
+the upload key set up as in [docs/play-store.md](../docs/play-store.md). That page also
+has the store listing (English and Spanish), the Data safety answers and the closed
+test plan. Company devices: [docs/android-emm.md](../docs/android-emm.md).

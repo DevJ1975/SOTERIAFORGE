@@ -3,6 +3,99 @@
 Each Play upload raises `versionCode` and `versionName` in `app/build.gradle.kts`
 and gets an entry here. The repository-wide log is the root `CHANGELOG.md`.
 
+## 0.6.0 (versionCode 6), unreleased
+
+Not on Google Play yet.
+
+Phase 7 (store readiness) rides on this version: release builds are signed with the
+upload key when `forge.upload.*` is set (`docs/play-store.md`), and the Play listing,
+Data safety answers, closed test plan and company-device guide are written
+(`docs/play-store.md`, `docs/android-emm.md`).
+
+Phase 6: big screens, keyboards, company tablets and budget phones.
+
+- Chromebook and Samsung DeX: the app opens in a 1024 x 720 window and can be resized
+  down to 360 x 480 without losing the lesson.
+- Keyboards and presenter clickers: right arrow, Page Down and Space go to the next
+  slide; left arrow and Page Up go back. Focus is only taken when a keyboard is
+  attached, so TalkBack on a phone still starts on the slide.
+- Kiosk mode for shared tablets: a device manager sets `forgeKiosk` and allows the app
+  in lock task mode, and Forge stays on screen. See `docs/android-emm.md`.
+- Training and messages links (`forgeimmersive://training?course=..`,
+  `forgeimmersive://messages`) now open the app from outside, not just from a
+  notification.
+- Budget phones: class video asks only for the size each tile is drawn at and nothing
+  for tiles off screen, and our camera stops sending sizes nobody watches. Low-memory
+  phones (Android Go) show a still logo instead of the intro video.
+- TalkBack: "I can't keep going" in Report a problem is one checkbox, not two stops;
+  message cards say "expanded" or "collapsed"; the intro says tapping skips it.
+- Device checklist for releases: `docs/android-app.md`.
+- 4 new tests: keys, kiosk rule, a desktop-size window and the Spanish Help page.
+
+## 0.5.0 (versionCode 5), unreleased
+
+Not on Google Play yet.
+
+Phase 5: notifications, messages, help and "Report a problem", the same as the iPhone
+app has.
+
+- Notifications through Firebase Cloud Messaging (delivery only, no Firebase
+  Analytics). The phone registers after sign-in and unregisters at sign-out, so a
+  shared tablet stops getting the last person's notifications. Android 13 and up ask
+  once. A tap opens the right page: the class, the course, or the message. Server
+  setup and the Firebase project: `docs/android-push.md`.
+- Messages: a bell on Home with the unread count, and a Messages page with news from
+  the company and from Soteria Forge. Which ones were read is kept on the phone, per
+  person.
+- Help and support (from Account): the help center, the tour again, my questions
+  (support tickets: ask, reply, mark sorted, open again), privacy policy, terms, and
+  "Delete my account", which sends a request to support.
+- Report a problem: a flag on every lesson and package player. Six picture choices
+  (low-literacy friendly), an optional note and "I can't keep going". The page,
+  course, lesson and slide go with it automatically.
+- The Trainovations intro plays once when the app opens (tap or Skip to end it; a
+  still logo when Android's "Remove animations" is on), then a five-card tour the
+  first time each person signs in on that phone.
+- New permission: notifications (Android 13 and up, asked once).
+- New library: Firebase Cloud Messaging (firebase-bom 35.3.0).
+- 19 new tests: 8 for messages, links and support in `forgekit/learn`, 11 screen tests.
+
+## 0.4.0 (versionCode 4), unreleased
+
+Not on Google Play yet.
+
+Phase 4: live classes. A learner can join the trainer's class from the phone and
+follow along, answer, play the crew games and see and hear the class.
+
+- Join a class: type the six-letter code, scan the QR code on the big screen (Google's
+  scanner, so the app needs no camera permission for it), or open a
+  `forgeimmersive://join?code=...` link. "Join a live class" is on Home and My training.
+- Follow mode: the phone shows the trainer's beat of the Immersive lesson (stage,
+  captions, panels), planned by the same Rust core as the iPad and the web. In free
+  mode the learner steps through on their own and can jump back to the class; in eyes-up
+  mode the phone dims and points at the big screen.
+- Answering: vote, put in order (up and down buttons, so it works with TalkBack and
+  gloves), inspect and hunt (tap the stage or pick from a list). A countdown from the
+  server's clock, the result card, and the answer reveal when the trainer shows it.
+  An answer sent before a dropped connection comes back after reconnecting.
+- Hazard Board clues and the crew games (quick rounds, Hazard Bingo, tug of war).
+- Live updates over the server's event stream, with a 2-second poll while it reconnects.
+- Folding phones: half open on a table, the stage sits on the top half and the answer
+  buttons on the bottom; open like a book, they sit side by side.
+- Class video (Forge's own classroom on LiveKit): joins with the microphone and camera
+  off, shows a shared screen or the trainer big and the rest of the class in a row,
+  waits in the lobby until the trainer lets the learner in, raises and lowers a hand.
+  Microphone and camera buttons only appear when the trainer allows them, and Android
+  asks for permission the first time one is turned on. Classes on Zoom get an "Open
+  Zoom" button instead.
+- "Check this device" from the join page: internet, camera and microphone as three
+  plain answers, in a private room nobody else can see.
+- New permissions: microphone and camera (asked only when used, as above).
+- New library: LiveKit's Android SDK 2.32.0. One of its parts is only published on
+  JitPack, so `settings.gradle.kts` adds JitPack for that one group only.
+- 50 new tests: 27 for the class logic in `forgekit/live` (the beat plans come from
+  the real Rust core) and 23 screen tests.
+
 ## 0.3.0 (versionCode 3), unreleased
 
 Not on Google Play yet.

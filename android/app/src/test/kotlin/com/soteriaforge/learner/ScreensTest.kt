@@ -9,10 +9,12 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import androidx.test.core.app.ApplicationProvider
 import com.soteriaforge.forgeapi.ApiClient
 import com.soteriaforge.forgeapi.EmailVerifyAnswer
 import com.soteriaforge.forgeapi.Me
@@ -26,7 +28,9 @@ import com.soteriaforge.forgelearn.MyEnrollment
 import com.soteriaforge.forgelearn.ScoreCard
 import com.soteriaforge.learner.ui.ForgeTheme
 import com.soteriaforge.learner.ui.LearnEnv
+import com.soteriaforge.learner.ui.IntroGate
 import com.soteriaforge.learner.ui.LearnerShell
+import com.soteriaforge.learner.ui.TourSeen
 import com.soteriaforge.learner.ui.LocalLearn
 import com.soteriaforge.learner.ui.SignInActions
 import com.soteriaforge.learner.ui.SignInRoot
@@ -152,6 +156,10 @@ class ScreensTest {
     }
 
     private fun shell(home: HomeData, update: AppUpdateStatus = AppUpdateStatus.Current) {
+        // These check Home and the sections, so skip the launch intro and the first-run
+        // tour (SupportScreensTest covers the tour).
+        IntroGate.played = true
+        TourSeen.set(ApplicationProvider.getApplicationContext(), me.member.uid)
         compose.setContent {
             ForgeTheme(dark = false) {
                 // No server: the API points at a dead address, so screens behave as offline.
@@ -194,5 +202,24 @@ class ScreensTest {
         compose.onNodeWithText("Profile picture").assertExists()
         // Further down the scrolling Account page, under the picture picker.
         compose.onNodeWithText("Forge Immersive 0.2.0").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    @Config(qualifiers = "w1280dp-h720dp")
+    fun `a DeX or Chromebook window gets the side rail, Messages and Help`() {
+        shell(HomeData(emptyList(), null, loaded = true))
+        // The bell sits by the greeting; Help is on Account.
+        compose.onNodeWithContentDescription("Messages").assertIsDisplayed()
+        compose.onNodeWithText("Account").performClick()
+        compose.onNodeWithText("Help and support").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    @Config(qualifiers = "es-w411dp-h891dp")
+    fun `the Spanish phone shows Help in Spanish`() {
+        shell(HomeData(emptyList(), null, loaded = true))
+        compose.onNodeWithContentDescription("Mensajes").assertIsDisplayed()
+        compose.onNodeWithText("Cuenta").performClick()
+        compose.onNodeWithText("Ayuda y soporte").performScrollTo().assertIsDisplayed()
     }
 }

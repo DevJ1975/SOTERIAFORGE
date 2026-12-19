@@ -36,6 +36,13 @@ dependencyResolutionManagement {
             }
         }
         mavenCentral()
+        // LiveKit's Android SDK (class video) depends on one audio-routing library,
+        // com.github.davidliu:audioswitch, that is only published on JitPack. The
+        // filter keeps every other lookup off JitPack, so a JitPack outage can only
+        // ever break that one library.
+        maven("https://jitpack.io") {
+            content { includeGroup("com.github.davidliu") }
+        }
     }
 }
 
@@ -46,6 +53,7 @@ include(":forgekit:api")
 include(":forgekit:auth")
 include(":forgekit:brand")
 include(":forgekit:learn")
+include(":forgekit:live")
 
 if (providers.gradleProperty("forge.jvmOnly").orNull != "true") {
     include(":app")

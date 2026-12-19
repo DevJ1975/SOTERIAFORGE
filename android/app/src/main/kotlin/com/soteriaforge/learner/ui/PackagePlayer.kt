@@ -49,6 +49,7 @@ import com.soteriaforge.forgelearn.cmi5Launch
 import com.soteriaforge.forgelearn.cmi5Session
 import com.soteriaforge.forgelearn.scormCommit
 import com.soteriaforge.forgelearn.scormLaunch
+import com.soteriaforge.forgelearn.ProblemContext
 import com.soteriaforge.learner.R
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonObject
@@ -142,7 +143,10 @@ fun PackagePlayer(
             TopAppBar(
                 title = { Text(lesson.title, maxLines = 1) },
                 navigationIcon = { TextButton(onClick = { close() }) { Text(stringResource(R.string.done)) } },
-                actions = { status?.let { Text(it, style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(end = 12.dp)) } },
+                actions = {
+                    status?.let { Text(it, style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(end = 12.dp)) }
+                    ReportProblemButton { ProblemContext(lessonId = lesson.id, pageTitle = lesson.title, screen = kind.name.lowercase()) }
+                },
             )
         },
     ) { padding ->

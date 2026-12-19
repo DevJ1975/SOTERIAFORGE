@@ -7,11 +7,25 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <!--
+      Live class video. Asked for only when the learner turns their microphone or camera
+      on (and the trainer has allowed it), or runs "Check this device". Watching and
+      listening to the class need neither. MODIFY_AUDIO_SETTINGS lets the call route sound
+      to the speaker or a headset.
+    -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+
+    <!-- Android 13+: asked once after sign-in, for new training, due dates, classes and messages. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!--
       Not a phone-only app: tablets, Chromebooks and DeX desktops have no camera or
       touchscreen guarantees, and Play hides apps whose required features a device lacks.
     -->
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
 
     <application
         android:name=".ForgeApp"
@@ -51,17 +65,67 @@
           One activity for the whole app (Compose handles the screens). resizeableActivity
           and the configChanges list let a foldable open, a tablet rotate, or a DeX window
           resize without restarting the activity and losing the lesson the learner is in.
+          lockTaskMode: a company's device manager can pin the app on a shared tablet
+          (kiosk), and only if it has allowed this app; see ManagedConfig.kiosk.
         -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
+            android:launchMode="singleTop"
             android:resizeableActivity="true"
+            android:lockTaskMode="if_whitelisted"
             android:windowSoftInputMode="adjustResize"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|density|keyboard|keyboardHidden|navigation|uiMode">
+            <!--
+              Window size when opened on a Chromebook or a Samsung DeX desktop: big enough
+              for the side rail and a lesson. The minimums keep a squeezed window usable.
+            -->
+            <layout
+                android:defaultWidth="1024dp"
+                android:defaultHeight="720dp"
+                android:minWidth="360dp"
+                android:minHeight="480dp" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!--
+              Class QR codes hold forgeimmersive://join?code=K7M2QX&tenant=acme (the same
+              link the iPhone and iPad apps open), so the phone's own camera app can scan
+              one and land the learner on the join screen. Training and messages links
+              (in a reminder email, say) open that page the same way.
+            -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="forgeimmersive" />
+                <data android:host="join" />
+                <data android:host="training" />
+                <data android:host="messages" />
+            </intent-filter>
         </activity>
+        <!--
+          Notifications through Firebase Cloud Messaging (push/ForgeMessagingService.kt).
+          The two meta-data lines are what Android uses for a message that arrives while
+          the app is closed: our status-bar icon and our one channel.
+        -->
+        <service
+            android:name=".push.ForgeMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/ic_notification" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="forge" />
+        <!-- Firebase is used to deliver notifications and nothing else. -->
+        <meta-data
+            android:name="firebase_analytics_collection_deactivated"
+            android:value="true" />
     </application>
 </manifest>

@@ -15,20 +15,26 @@ class PushDevice(models.Model):
         PRODUCTION = "production"
         SANDBOX = "sandbox"
 
+    class Platform(models.TextChoices):
+        IOS = "ios"  # Apple (APNs)
+        ANDROID = "android"  # Google (Firebase Cloud Messaging)
+
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     tenant = models.ForeignKey("tenants.Tenant", on_delete=models.CASCADE)
     member = models.ForeignKey(
         "accounts.Member", on_delete=models.CASCADE, related_name="push_devices"
     )
-    # The APNs device token, hex. One install signs in as one member at a time.
-    token = models.CharField(max_length=200, unique=True)
+    # The device's push token: APNs hex on Apple, an FCM registration token on Android
+    # (case matters there). One install signs in as one member at a time.
+    token = models.CharField(max_length=500, unique=True)
+    platform = models.CharField(max_length=10, choices=Platform, default=Platform.IOS)
     environment = models.CharField(
         max_length=10, choices=Environment, default=Environment.PRODUCTION
     )
     bundle_id = models.CharField(max_length=120)
     created_at = models.DateTimeField(auto_now_add=True)
     last_seen_at = models.DateTimeField(auto_now=True)
-    # Set when Apple says the token is no longer valid (410), or on sign-out.
+    # Set when Apple or Google says the token is no longer valid, or on sign-out.
     disabled_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:

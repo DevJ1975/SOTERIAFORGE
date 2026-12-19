@@ -12,4 +12,10 @@
         android:title="@string/restriction_api_title"
         android:description="@string/restriction_api_body"
         android:restrictionType="string" />
+    <restriction
+        android:key="forgeKiosk"
+        android:title="@string/restriction_kiosk_title"
+        android:description="@string/restriction_kiosk_body"
+        android:restrictionType="bool"
+        android:defaultValue="false" />
 </restrictions>

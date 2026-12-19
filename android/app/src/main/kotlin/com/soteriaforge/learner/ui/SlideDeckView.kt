@@ -1,7 +1,9 @@
 package com.soteriaforge.learner.ui
 
+import android.content.res.Configuration
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -36,8 +38,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -99,7 +109,27 @@ fun SlideDeckView(
         Text(stringResource(R.string.no_slides))
         return
     }
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.widthIn(max = 920.dp)) {
+    // A keyboard (Chromebook, DeX, a tablet's keyboard case) or a presenter clicker moves
+    // through the slides. Focus is only taken when a hardware keyboard is there, so
+    // TalkBack on a plain phone starts on the slide's text as before.
+    val keys = remember { FocusRequester() }
+    val keyboard = LocalConfiguration.current.keyboard != Configuration.KEYBOARD_NOKEYS
+    LaunchedEffect(keyboard) { if (keyboard) runCatching { keys.requestFocus() } }
+    Column(
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+        modifier = Modifier
+            .widthIn(max = 920.dp)
+            .onPreviewKeyEvent { event ->
+                if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
+                when (slideStep(event.key)) {
+                    1 -> { if (!progress.isLast && progress.canAdvance) index = progress.next().index; true }
+                    -1 -> { if (index > 0) index = progress.previous().index; true }
+                    else -> false
+                }
+            }
+            .focusRequester(keys)
+            .focusable(),
+    ) {
         SlideCard(lessonId, slide, published.clips[slide.id], questions, answers, offline)
         // Narration bar: play/pause, auto-play, and the script as captions.
         val script = slide.narration?.script.orEmpty()
@@ -315,4 +345,15 @@ private fun parseHex(hex: String): Color? {
     val text = hex.removePrefix("#")
     val value = text.takeIf { it.length == 6 }?.toLongOrNull(16) ?: return null
     return Color(0xFF000000 or value)
+}
+
+/**
+ * Which way a key moves the deck: +1 forward, -1 back, 0 not ours. Right arrow, Page
+ * Down and Space go forward (Page Down is what most presenter clickers send); left arrow
+ * and Page Up go back. Same keys as the web player and the Mac presenter.
+ */
+internal fun slideStep(key: Key): Int = when (key) {
+    Key.DirectionRight, Key.PageDown, Key.Spacebar -> 1
+    Key.DirectionLeft, Key.PageUp -> -1
+    else -> 0
 }

@@ -543,6 +543,10 @@ ZOOM_HOST_USER = os.environ.get("ZOOM_HOST_USER", "").strip() or "me"
 APNS_KEY_ID = os.environ.get("APNS_KEY_ID", "")
 APNS_TEAM_ID = os.environ.get("APNS_TEAM_ID", "")
 APNS_KEY = os.environ.get("APNS_KEY", "").replace("\\n", "\n")
+# The Android app's notifications go through Firebase Cloud Messaging: the JSON key of a
+# Firebase service account (docs/android-push.md). Off (Android devices skipped) until set.
+# Like APNS_KEY, it may be given on one line with "\n" for the key's line breaks.
+FCM_SERVICE_ACCOUNT = os.environ.get("FCM_SERVICE_ACCOUNT", "").strip()
 # Send right after the commit from a background thread; `send_push` (cron) catches up.
 PUSH_SEND_ON_COMMIT = env_bool("PUSH_SEND_ON_COMMIT", True)
 

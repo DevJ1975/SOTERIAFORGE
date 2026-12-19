@@ -152,6 +152,14 @@ def test_ios_report_links_to_the_same_lesson_on_the_web(setup):
     assert any("app ios 2.3 (41)" in line for line in seen["report"]["details"])
 
 
+def test_android_report_also_links_to_the_lesson_on_the_web(setup):
+    ctx = {"app": "android", "lessonId": str(setup["lesson"].pk), "appVersion": "0.5.0 (5)"}
+    data = report(reason="other", context=ctx)
+    seen = as_("boss").get(f"/api/support/tickets/{data['number']}").data["ticket"]
+    assert seen["report"]["spotUrl"].endswith(f"/lessons/{setup['lesson'].pk}")
+    assert any("app android 0.5.0 (5)" in line for line in seen["report"]["details"])
+
+
 def test_admin_app_report_links_to_the_admin_site(setup, settings):
     data = report("boss", reason="broken", context={"app": "admin", "path": "/members"})
     seen = as_("root").get(f"/api/support/tickets/{data['number']}").data["ticket"]

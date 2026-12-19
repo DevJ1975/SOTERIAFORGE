@@ -48,6 +48,7 @@ import com.soteriaforge.forgelearn.LessonSession
 import com.soteriaforge.forgelearn.VideoLink
 import com.soteriaforge.forgelearn.seatTime
 import com.soteriaforge.forgelearn.slideDeck
+import com.soteriaforge.forgelearn.ProblemContext
 import com.soteriaforge.learner.R
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -99,6 +100,7 @@ fun LessonScreen(
             TopAppBar(
                 title = { Text(lesson.title, maxLines = 1) },
                 navigationIcon = { TextButton(onClick = onClose) { Text(stringResource(R.string.close)) } },
+                actions = { ReportProblemButton { ProblemContext(lessonId = lesson.id, pageTitle = lesson.title, screen = "lesson") } },
             )
         },
     ) { padding ->
