@@ -124,6 +124,20 @@ enum UITestServer {
             return (200, Fixtures.enrollments)
         case ("GET", "me/progress"):
             return (200, Fixtures.scoreCard)
+        case ("GET", "auth/passkeys"):
+            return (200, #"{"passkeys":[],"canAdd":true,"reason":"","needsPassword":true}"#)
+        case ("GET", "me/badges"):
+            return (200, Fixtures.badges)
+        case ("GET", "leaderboard/crews"):
+            return (200, Fixtures.crewBoard)
+        case ("GET", "arcade/games"):
+            return (200, Fixtures.arcadeGames)
+        case ("GET", "arcade/daily"):
+            return (200, Fixtures.arcadeDaily)
+        case ("GET", "arcade/standings"):
+            return (200, Fixtures.arcadeStandings)
+        case ("GET", "arcade/me"):
+            return (200, Fixtures.arcadeProfile)
         case ("GET", "support/tickets"):
             return (200, #"{"tickets":[]}"#)
         case ("POST", "support/tickets"):
@@ -209,14 +223,83 @@ enum Fixtures {
     static let announcements = """
     {"announcements":[{"id":"a1","title":"Dock 4 is closed Friday","body":"Use dock 2 for all \
     deliveries while the leveler is repaired.","link":"","fromForge":false,"audience":"everyone",\
-    "createdAt":"2026-12-17T15:00:00Z"}]}
+    "createdAt":"2026-12-17T15:00:00Z"},\
+    {"id":"a2","title":"Heat plan starts Monday","body":"Water, rest and shade breaks every \
+    hour on the yard. Tell your lead if you feel dizzy.","link":"","fromForge":false,\
+    "audience":"everyone","createdAt":"2026-12-16T15:00:00Z"},\
+    {"id":"a3","title":"New course: Hazard Communication","body":"Learn to read a label and a \
+    safety data sheet in 20 minutes.","link":"","fromForge":true,"audience":"everyone",\
+    "createdAt":"2026-12-15T15:00:00Z"}]}
     """
 
     static let enrollments = """
     [{"id":"e1","courseId":"c-forklift","progressPct":40,"dueAt":null,"completedAt":null,\
     "assigned":true,"lastActivityAt":"2026-12-17T15:00:00Z","createdAt":"2026-12-01T15:00:00Z",\
     "course":{"id":"c-forklift","title":"Forklift Operator Safety"},\
-    "nextLesson":{"id":"l3","title":"Pre-use inspection","moduleTitle":"Before you drive","estimatedMinutes":8}}]
+    "nextLesson":{"id":"l3","title":"Pre-use inspection","moduleTitle":"Before you drive","estimatedMinutes":8}},\
+    {"id":"e2","courseId":"c-heat","progressPct":0,"dueAt":"2026-12-31T23:00:00Z","completedAt":null,\
+    "assigned":true,"lastActivityAt":null,"createdAt":"2026-12-10T15:00:00Z",\
+    "course":{"id":"c-heat","title":"Heat Illness Prevention"},\
+    "nextLesson":{"id":"h1","title":"Why heat is dangerous","moduleTitle":"Know the signs","estimatedMinutes":6}},\
+    {"id":"e3","courseId":"c-fire","progressPct":70,"dueAt":null,"completedAt":null,\
+    "assigned":false,"lastActivityAt":"2026-12-15T15:00:00Z","createdAt":"2026-12-05T15:00:00Z",\
+    "course":{"id":"c-fire","title":"Fire Extinguisher PASS"},\
+    "nextLesson":{"id":"f4","title":"Practice in 3D","moduleTitle":"Hands on","estimatedMinutes":10}},\
+    {"id":"e4","courseId":"c-hazcom","progressPct":100,"dueAt":null,"completedAt":"2026-12-12T15:00:00Z",\
+    "assigned":true,"lastActivityAt":"2026-12-12T15:00:00Z","createdAt":"2026-11-20T15:00:00Z",\
+    "course":{"id":"c-hazcom","title":"Hazard Communication"},"nextLesson":null}]
+    """
+
+    static let badges = """
+    [{"id":"b1","key":"first-lesson","name":"First steps","description":"Finish your first lesson.",\
+    "icon":"badge-recruit","kind":"mission","state":"earned","progress":null,\
+    "earnedAt":"2026-12-02T15:00:00Z","awardId":"w1"},\
+    {"id":"b2","key":"streak-3","name":"Three in a row","description":"Train three days in a row.",\
+    "icon":"badge-streak","kind":"mission","state":"earned","progress":null,\
+    "earnedAt":"2026-12-18T15:00:00Z","awardId":"w2"},\
+    {"id":"b3","key":"hazcom","name":"HazCom certified","description":"Pass Hazard Communication.",\
+    "icon":"badge-credential","kind":"credential","state":"credential","progress":null,\
+    "earnedAt":"2026-12-12T15:00:00Z","awardId":"w3"},\
+    {"id":"b4","key":"courses-5","name":"Five courses","description":"Finish five courses.",\
+    "icon":"badge-books","kind":"mission","state":"progress","progress":{"current":1,"target":5},\
+    "earnedAt":null,"awardId":null}]
+    """
+
+    static let crewBoard = """
+    {"period":"weekly","scoring":"Average XP per crew member this week.","crews":[\
+    {"rank":1,"crewId":"cr1","name":"Night Shift Dock","score":420,"memberCount":12,"mine":false},\
+    {"rank":2,"crewId":"cr2","name":"Yard Crew","score":385,"memberCount":9,"mine":true},\
+    {"rank":3,"crewId":"cr3","name":"Receiving","score":310,"memberCount":15,"mine":false}]}
+    """
+
+    static let arcadeGames = """
+    {"season":"Winter 2026","games":[\
+    {"key":"fire-pass","title":"Fire Extinguisher PASS","category":"general-industry","ranked":true,\
+    "daily":true,"lessonId":"f4","courseId":"c-fire","enrolled":true,\
+    "best":{"score":8650,"clean":true,"passed":true,"rankedAttempts":3}},\
+    {"key":"forklift-yard","title":"Forklift Yard Run","category":"equipment","ranked":true,\
+    "daily":false,"lessonId":"l5","courseId":"c-forklift","enrolled":true,\
+    "best":{"score":7200,"clean":false,"passed":true,"rankedAttempts":2}},\
+    {"key":"hazard-hunt","title":"Storeroom Hazard Hunt","category":"cross-industry","ranked":true,\
+    "daily":false,"lessonId":"z2","courseId":"c-hazcom","enrolled":true,"best":null}]}
+    """
+
+    static let arcadeDaily = """
+    {"day":"2026-12-18","game":{"key":"fire-pass","title":"Fire Extinguisher PASS",\
+    "category":"general-industry"},"lessonId":"f4","rankedAttemptUsed":false}
+    """
+
+    static let arcadeStandings = """
+    {"season":"Winter 2026","top":[\
+    {"rank":1,"handle":"M. Ortiz","crew":"Granite Peak Distribution","points":24800,"cleanRuns":9,"games":3},\
+    {"rank":2,"handle":"P. Lee","crew":"Granite Peak Distribution","points":21950,"cleanRuns":7,"games":3},\
+    {"rank":3,"handle":"D. Nguyen","crew":"Desert Ridge Builders","points":19400,"cleanRuns":6,"games":2}],\
+    "me":{"rank":2,"band":null,"of":40,"onBoard":true,"points":21950,"score":null}}
+    """
+
+    static let arcadeProfile = """
+    {"name":"P. Lee","joined":true,"handle":"P. Lee","onBoards":true,"tenantAllowsBoards":true,\
+    "tenantInLeague":true}
     """
 
     static let scoreCard = """

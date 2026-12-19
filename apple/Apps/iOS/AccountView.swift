@@ -91,19 +91,23 @@ private struct DeleteAccountSection: View {
             if let sentAs {
                 Label("Request \(sentAs) sent. You'll find the answer in Help & support.", systemImage: "checkmark.circle")
                     .foregroundStyle(theme.ink2)
+            } else if confirming {
+                // The question is asked right here in the list, not in an alert. On
+                // iPad neither an alert nor a confirmation dialog would show from this
+                // Form (the UI tests caught it), and inline it reads the same on every
+                // device and stays on screen while the learner thinks it over.
+                Text("Ask to delete your Forge account?")
+                    .font(BrandFont.sectionTitle)
+                    .foregroundStyle(theme.ink)
+                Text("Once it's deleted you can't sign in or see your certificates here. Download any you need from My progress first.")
+                    .font(BrandFont.small)
+                    .foregroundStyle(theme.ink2)
+                Button("Send request", role: .destructive) { Task { await send() } }
+                    .disabled(sending)
+                Button("Cancel") { confirming = false }
+                    .disabled(sending)
             } else {
                 Button("Delete my account", role: .destructive) { confirming = true }
-                    .disabled(sending)
-                    // An alert rather than a confirmation dialog, and on the
-                    // button rather than the section: on iPad a dialog turns
-                    // into a popover, and pinned to a whole Form section it
-                    // never showed. An alert looks the same on every device.
-                    .alert("Ask to delete your Forge account?", isPresented: $confirming) {
-                        Button("Send request", role: .destructive) { Task { await send() } }
-                        Button("Cancel", role: .cancel) {}
-                    } message: {
-                        Text("Once it's deleted you can't sign in or see your certificates here. Download any you need from My progress first.")
-                    }
             }
             if let error {
                 Text(error).font(BrandFont.small).foregroundStyle(theme.danger)

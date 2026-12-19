@@ -52,8 +52,8 @@ you", none "used to track you", purpose "App functionality".
 
 ## Before you press Submit
 
-- [ ] Apple Developer Program organization account; team id in `DEVELOPMENT_TEAM`.
-- [ ] `FORGE_APPLE_APP_IDS=<TEAMID>.com.soteriaforge.learner` on the storefront, so
+- [x] Apple Developer Program account; team id `8V5XV2A6KE` in `DEVELOPMENT_TEAM`.
+- [ ] `FORGE_APPLE_APP_IDS=8V5XV2A6KE.com.soteriaforge.learner` on the storefront, so
       `/.well-known/apple-app-site-association` lists the app (Face ID sign-in).
 - [x] APNs key on the API server (`APNS_KEY_ID`, `APNS_TEAM_ID`, `APNS_KEY`), set 2026-12-16.
 - [ ] Privacy policy and terms pages live (they are drafts for counsel, see
