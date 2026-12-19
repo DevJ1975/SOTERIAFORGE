@@ -124,6 +124,8 @@ enum UITestServer {
             return (200, Fixtures.enrollments)
         case ("GET", "me/progress"):
             return (200, Fixtures.scoreCard)
+        case ("GET", "auth/passkeys"):
+            return (200, #"{"passkeys":[],"canAdd":true,"reason":"","needsPassword":true}"#)
         case ("GET", "me/badges"):
             return (200, Fixtures.badges)
         case ("GET", "leaderboard/crews"):
